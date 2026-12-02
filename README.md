@@ -109,17 +109,19 @@ The Power BI Semantic Model implements a star/snowflake dimensional model author
 
 ### 🧩 Table Catalog & Dimensional Schema
 
-| Table Name | Role | Primary Key | Foreign Keys | Columns | Record Count | Description & Key Attributes |
+| Table Name | Role | Grain / Identifier | Foreign Keys | Columns | Record Count | Description & Key Attributes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`DimCountry`** | Conformed Dimension | `iso3` | — | 5 | 80 | Standardized sovereign entities (`iso3`, `country`, `wb_country_name`), enriched with composite display labels (`country_display_label`) and cross-system alignment flags (`country_name_alignment`). |
 | **`DimIndustry`** | Natural Dimension | `industry` | — | 1 | 18 | Standardized global economic industry classifications deduplicated and cleaned via `fn_CleanText`. |
-| **`FactBillionaire`** | Transaction Fact | `rank` | `iso3` (Many-to-1) | 22 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, plus derived cohorts: `wealth_tier` ($100B+ down to Below $1B with sort key), `age_band` (7 demographic brackets), and `self_made_label`. |
-| **`FactCountrySnapshot`** | Macro Fact | `iso3` | `iso3` (1:1 Both) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: `gdp_vintage_status`, `wealth_gdp_comparison` ($\ge 100\%$), and `wealth_concentration_sort`. |
-| **`_Measures`** | Measure Container | — | — | — | — | Centralized repository for production DAX measures (`Billionaire Count`, `Total Billionaire Wealth USD`). |
+| **`FactBillionaire`** | Individual Fact | One row per billionaire; `forbes_uri` + `snapshot_date` is unique in this snapshot (`rank` is not unique) | `iso3` (Many-to-1) | 24 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, plus derived cohorts: `wealth_tier` ($100B+ down to Below $1B with sort key), `age_band` (7 demographic brackets plus undisclosed), and `self_made_label`. A hidden country display copy supports the requested Country > State > City hierarchy. |
+| **`FactCountrySnapshot`** | Macro Fact | `iso3` | `iso3` (Many-to-1) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: `gdp_vintage_status`, `wealth_gdp_comparison` ($\ge 100\%$), and `wealth_concentration_sort`. |
+| **`_Measures`** | Measure Container | — | — | — | — | Measure-only table with 62 documented DAX measures in Core, Concentration, Demographics, Industry, and Data Quality folders, including targets, variances, and status indicators. |
 
 #### 🔗 Model Relationships & Cardinality
 - **`FactBillionaire` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`.
-- **`FactCountrySnapshot` $\leftrightarrow$ `DimCountry`**: One-to-One (`1 : 1`) bidirectional cross-filtering on `iso3`.
+- **`FactCountrySnapshot` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`; country filters flow from the dimension to the macro fact.
+
+The fact tables retain separate grains: individual fortunes in `FactBillionaire` and one country snapshot per `iso3` in `FactCountrySnapshot`. Both local CSV connectors use the `p_DataFolderPath` Power Query parameter. It currently stores this workstation's absolute `data\raw` path; when moving the repository, update that parameter once in Power Query.
 
 ---
 
@@ -147,7 +149,7 @@ To ensure high data integrity and prevent many-to-many Cartesian explosion, the 
 
 ## 🔍 Power Query Engineering & QA Audit Framework
 
-The Power BI project incorporates a structured Power Query ETL pipeline authored across 7 organized query groups with 65 tracked expressions:
+The Power BI project incorporates a structured Power Query ETL pipeline authored across 9 organized query groups with 84 named expressions. Only the four dimension/fact tables are partitioned and loaded; staging, intermediate, QA, archive, and remote-source expressions remain unloaded:
 
 - **`00_Parameters & Functions`**: 
   - Dynamic parameters: `p_DataFolderPath` and `p_SnapshotDate` (`2026-04-10`).
@@ -160,11 +162,13 @@ The Power BI project incorporates a structured Power Query ETL pipeline authored
   - `tmp_SourceSchemaContract`: Schema invariant checks ensuring column names and types match specifications.
   - `tmp_SnapshotProvenanceValidation` & `tmp_SnapshotProvenanceDetail`: Cross-table snapshot date and timestamp verification.
   - `tmp_GDPVintageExceptionDetail`: Audits historical reference years, explicitly documenting Liechtenstein 2022 GDP observation.
-  - `tmp_FinalFactGrainValidation`: Enforces strict primary key uniqueness across `FactBillionaire` (`rank`) and `FactCountrySnapshot` (`iso3`).
+  - `tmp_FinalFactGrainValidation`: Checks unique `forbes_uri` + `snapshot_date` and `iso3` + `snapshot_date` composite keys; rank ties are valid source data.
   - `tmp_FunctionLibraryValidation`: Automated test harness for M transformation functions.
   - `tmp_DimCountryEnrichmentValidation`: Audits composite display labels and nomenclature alignment flags.
   - `tmp_GalaxyFactReconciliation` & `qa_CountryReconciliation`: Verifies 100% referential integrity and exact balance sheet parity ($19.64 Trillion exact match across micro and macro grains).
 - **`99_Archive`**: Legacy connectors and staging archive queries.
+
+The Forbes live/index and ISO web queries are not upstream of the four loaded tables. A model refresh therefore does not depend on network availability for those QA-only expressions; manually refreshing a remote QA query still requires network access.
 
 ---
 
@@ -204,34 +208,54 @@ SUM(FactBillionaire[net_worth_usd])
 
 ### 3. Weighted Wealth-to-GDP Concentration Ratio
 ```dax
-Billionaire Wealth to GDP % = 
-VAR TotalWealthUSD = SUM(FactCountrySnapshot[total_wealth_usd])
-VAR NationalGDP = AVERAGE(FactCountrySnapshot[gdp_usd])
+Wealth to GDP % =
+VAR CountryKeys = VALUES(FactBillionaire[iso3])
+VAR SelectedGDP =
+    SUMX(
+        CountryKeys,
+        VAR CountryISO3 = FactBillionaire[iso3]
+        RETURN
+            CALCULATE(
+                MAX(FactCountrySnapshot[gdp_usd]),
+                TREATAS({CountryISO3}, DimCountry[iso3])
+            )
+    )
 RETURN
-    DIVIDE(TotalWealthUSD, NationalGDP, 0) * 100
+    DIVIDE([Total Billionaire Wealth USD], SelectedGDP, BLANK())
 ```
 
 ### 4. Self-Made Entrepreneurial Share
 ```dax
 Self-Made Ratio % = 
-VAR TotalCount = COUNTROWS(FactBillionaire)
-VAR SelfMadeCount = 
-    CALCULATE(
-        COUNTROWS(FactBillionaire),
-        FactBillionaire[self_made] = TRUE()
-    )
-RETURN
-    DIVIDE(SelfMadeCount, TotalCount, 0) * 100
+DIVIDE(
+    CALCULATE([Billionaire Count], FactBillionaire[self_made] = TRUE()),
+    [Billionaire Count],
+    BLANK()
+)
 ```
 
-### 5. Per-Capita Billionaire Density
+The measure returns a ratio (0–1) and uses a percentage format string; it does not multiply the stored value by 100.
+
+### 5. Weighted Billionaire Density
 ```dax
 Billionaires Per Million Pop = 
-VAR TotalBillionaires = SUM(FactCountrySnapshot[billionaire_count])
-VAR TotalPopulation = AVERAGE(FactCountrySnapshot[population])
+VAR CountryKeys = VALUES(FactBillionaire[iso3])
+VAR SelectedPopulation =
+    SUMX(
+        CountryKeys,
+        VAR CountryISO3 = FactBillionaire[iso3]
+        RETURN
+            CALCULATE(
+                MAX(FactCountrySnapshot[population]),
+                TREATAS({CountryISO3}, DimCountry[iso3])
+            )
+    )
 RETURN
-    DIVIDE(TotalBillionaires, (TotalPopulation / 1000000), 0)
+    DIVIDE([Billionaire Count] * 1000000, SelectedPopulation, BLANK())
 ```
+
+The full measure catalog and descriptions are stored in `_Measures`; the top-ten share respects current country, industry, and wealth-tier filters.
+`Top Country Share %` measures the top country's share of selected global billionaire wealth (USA snapshot benchmark: 42.5%), distinct from the USA wealth-to-GDP ratio (29.0%). The 10% wealth-to-GDP benchmark is the Moderate/High tier boundary, not a target for growth.
 
 ---
 

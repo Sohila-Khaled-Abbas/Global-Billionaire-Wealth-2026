@@ -1,6 +1,8 @@
+/// Dimension containing the standardized primary-industry classifications.
 table DimIndustry
 	lineageTag: a609546e-2f1e-4d00-b955-e349e4f85366
 
+	/// Standardized primary industrial sector (e.g., `Technology`, `Finance & Investments`, `Fashion & Retail`). Processed from `int_IndustryLookup` and cleaned via `fn_CleanText`.
 	column industry
 		dataType: string
 		lineageTag: 25ac1aab-cdee-476f-b22c-390e91747128
@@ -8,6 +10,13 @@ table DimIndustry
 		sourceColumn: industry
 
 		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Industry Hierarchy'
+		lineageTag: a5f31ae4-74eb-461f-861f-b5c5f128a762
+
+		level Industry
+			lineageTag: af602e1e-ce4b-4e91-b57c-1bb8bdb7458d
+			column: industry
 
 	partition DimIndustry = m
 		mode: import
