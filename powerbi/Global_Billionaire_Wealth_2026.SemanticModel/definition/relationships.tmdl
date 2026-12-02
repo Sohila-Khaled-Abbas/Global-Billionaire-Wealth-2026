@@ -2,9 +2,11 @@ relationship e6b83ef2-7b88-2beb-38a8-a8fa86728c83
 	fromColumn: FactBillionaire.iso3
 	toColumn: DimCountry.iso3
 
-relationship c1be1ef9-00b5-e1e7-d318-c4950e318197
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
+relationship DimIndustry_FactBillionaire
+	fromColumn: FactBillionaire.industry
+	toColumn: DimIndustry.industry
+
+relationship FactCountrySnapshot_DimCountry
 	fromColumn: FactCountrySnapshot.iso3
 	toColumn: DimCountry.iso3
 

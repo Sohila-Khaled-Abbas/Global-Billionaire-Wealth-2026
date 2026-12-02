@@ -1,6 +1,8 @@
+/// Country dimension with standardized ISO-3 identifiers and country naming attributes.
 table DimCountry
 	lineageTag: 24f7a030-b074-4bc9-b534-2a428f49b5a0
 
+	/// Standard ISO 3166-1 alpha-3 uppercase country identifier. Joins to `FactBillionaire.iso3` and `FactCountrySnapshot.iso3`. Normalized via `fn_NormalizeISO3`.
 	column iso3
 		dataType: string
 		lineageTag: b55f8715-d1e7-4dc7-b2f2-feacc1ff5912
@@ -9,6 +11,7 @@ table DimCountry
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Standardized common country name (e.g., `United States`, `China`, `Germany`). Cleaned via `fn_CleanText`.
 	column country
 		dataType: string
 		lineageTag: 2a4d00b0-4221-4d4a-a0fe-893253602c7a
@@ -17,6 +20,7 @@ table DimCountry
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Official nation name aligned with World Bank national accounts nomenclature. Cleaned via `fn_CleanText`.
 	column wb_country_name
 		dataType: string
 		lineageTag: 80124e44-e215-4d88-832c-5326d4eaf405
@@ -25,6 +29,7 @@ table DimCountry
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Derived composite label for presentation: `[country] & " (" & [iso3] & ")"`.
 	column country_display_label
 		dataType: string
 		lineageTag: 39570f9d-b5aa-4ecd-bf92-ee2ac159e0b9
@@ -33,6 +38,7 @@ table DimCountry
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Naming alignment diagnostic: `"Same label"`, `"Different source label"`, or `"Missing name"`.
 	column country_name_alignment
 		dataType: string
 		lineageTag: da63de73-5e69-4aee-ab9b-f151772e8ad7

@@ -1,6 +1,8 @@
+/// Country-grain macroeconomic and billionaire-wealth snapshot metrics.
 table FactCountrySnapshot
 	lineageTag: 0fe8e84e-b8f6-480c-9cc2-4ad768fd89b6
 
+	/// Standard ISO 3166-1 alpha-3 country identifier. Normalized via `fn_NormalizeISO3`.
 	column iso3
 		dataType: string
 		lineageTag: af34ae36-1447-4ab8-81f7-23e87ca5ccd8
@@ -9,15 +11,17 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Sovereign rank ordered by cumulative billionaire wealth descending (1 = USA).
 	column country_wealth_rank
 		dataType: int64
 		formatString: 0
 		lineageTag: 69bcfb61-05c1-476c-beb1-f7ec7319ee1b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: country_wealth_rank
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Total resident billionaire headcount in the country.
 	column billionaire_count
 		dataType: int64
 		formatString: 0
@@ -27,58 +31,67 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Cumulative billionaire net worth in Millions of US Dollars ($M).
 	column total_wealth_usd_m
 		dataType: decimal
-		formatString: "AED"#,0.###############;-"AED"#,0.###############;"AED"#,0.###############
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: 0cc81341-690f-422d-bf80-5c610f739f76
 		summarizeBy: sum
 		sourceColumn: total_wealth_usd_m
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-AE"}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// Cumulative billionaire net worth in absolute US Dollars (USD).
 	column total_wealth_usd
 		dataType: decimal
-		formatString: "AED"#,0.###############;-"AED"#,0.###############;"AED"#,0.###############
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: e6a799f3-c084-4390-b614-98541b2a538f
 		summarizeBy: sum
 		sourceColumn: total_wealth_usd
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-AE"}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// Arithmetic average wealth per billionaire ($M).
 	column mean_wealth_usd_m
 		dataType: double
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: 05ddbc04-4163-46dd-bfdb-b86f295654ba
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: mean_wealth_usd_m
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Median wealth per billionaire ($M).
 	column median_wealth_usd_m
 		dataType: double
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: c92fccc5-5c1b-40c7-8498-a790c0166e9b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: median_wealth_usd_m
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Net worth of the single wealthiest individual in the country ($M).
 	column max_wealth_usd_m
 		dataType: double
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: 063ef86c-b638-46cf-933a-3df60fe30489
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: max_wealth_usd_m
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Headcount of self-made resident billionaires.
 	column self_made_count
 		dataType: int64
 		formatString: 0
@@ -88,86 +101,97 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Percentage of resident billionaires who are self-made (`self_made_count / billionaire_count * 100`).
 	column self_made_ratio_pct
 		dataType: double
 		lineageTag: 7ac1ab42-05df-4544-b92b-9cb8e3c54108
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: self_made_ratio_pct
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Average age of resident billionaires.
 	column mean_age
 		dataType: double
 		lineageTag: 652a1e41-7c8e-4a33-a193-0d76357f745b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: mean_age
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Total billionaire wealth expressed in percentage points of nominal national GDP (for example, `29.0` means 29%). Formatted as `0.00"%"` so Power BI does not multiply the stored points by 100.
 	column country_wealth_gdp_pct
 		dataType: double
 		formatString: 0.00"%"
 		lineageTag: 6203e9a2-8fbd-4f7e-b671-eff97955c756
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: country_wealth_gdp_pct
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isCustom":true}
 
+	/// Billionaire density per million residents (`billionaire_count / (population / 1,000,000)`).
 	column billionaires_per_million_pop
 		dataType: double
 		lineageTag: 5e132158-038d-4b3a-b399-89e7dc4d2693
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: billionaires_per_million_pop
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Macroeconomic tier: `Extreme (≥40%)`, `Very High (20–40%)`, `High (10–20%)`, `Moderate (3–10%)`, `Low (<3%)`.
 	column wealth_concentration_tier
 		dataType: string
 		lineageTag: b5984acd-82d6-4e69-b54b-b68fccedbbb0
 		summarizeBy: none
 		sourceColumn: wealth_concentration_tier
+		sortByColumn: wealth_concentration_sort
 
 		annotation SummarizationSetBy = Automatic
 
+	/// National economic output per billionaire (GDP / billionaire_count in $B USD).
 	column gdp_per_billionaire_bn
 		dataType: double
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: f3415246-34fc-4045-af44-d83ff6f2f961
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: gdp_per_billionaire_bn
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Share of national billionaire wealth held in the single leading sector (%).
 	column sector_dominance_score
 		dataType: double
 		lineageTag: 2f51e225-d009-4fc4-9674-2473d59120f3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: sector_dominance_score
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Annual nominal GDP in US Dollars from World Bank.
 	column gdp_usd
 		dataType: decimal
-		formatString: "AED"#,0.###############;-"AED"#,0.###############;"AED"#,0.###############
+		formatString: "USD"#,0.###############;-"USD"#,0.###############;"USD"#,0.###############
 		lineageTag: 4779c72c-3569-4b19-8d04-dde355e05f63
 		summarizeBy: sum
 		sourceColumn: gdp_usd
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-AE"}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// Total national population from World Bank.
 	column population
 		dataType: int64
 		formatString: 0
@@ -177,15 +201,17 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Baseline year of national GDP indicator. Country-level GDP and population values use the most recent available source data incorporated into the April 10, 2026 analytical snapshot. GDP reference years vary by country. Liechtenstein has a 2022 GDP observation and is retained as a documented historical-vintage exception pending source-level verification. Original source values are preserved to maintain reproducibility.
 	column gdp_year
 		dataType: int64
 		formatString: 0
 		lineageTag: 834b8014-cf97-4f3d-9f64-74221e7b3dcd
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: gdp_year
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Analytical snapshot date (`p_SnapshotDate`).
 	column snapshot_date
 		dataType: dateTime
 		formatString: Long Date
@@ -197,15 +223,17 @@ table FactCountrySnapshot
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Numeric sort key (1 to 5) mapping to `wealth_concentration_tier`.
 	column wealth_concentration_sort
 		dataType: int64
 		formatString: 0
 		lineageTag: 82644706-27ce-4f66-ab6d-9a6d30fc0215
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: wealth_concentration_sort
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Macroeconomic reference tracking: `"2024 reference"`, `"2023 reference"`, `"Earlier vintage – review"` (including documented Liechtenstein 2022), or `"Missing GDP year"`.
 	column gdp_vintage_status
 		dataType: string
 		lineageTag: 10076968-8272-46cc-a734-b6cfeeb6c268
@@ -214,6 +242,7 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// High-level GDP benchmark: `"Below 100%"`, `"100% or above"`, or `"Not available"`.
 	column wealth_gdp_comparison
 		dataType: string
 		lineageTag: 718d6f06-80a8-48bf-953b-e25174964468
@@ -222,6 +251,7 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Name of the nation's wealthiest citizen. Cleaned via `fn_CleanText`.
 	column top_billionaire
 		dataType: string
 		lineageTag: 4d6c06d9-f6e0-49ca-8823-078e7494cb7e
@@ -230,6 +260,7 @@ table FactCountrySnapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Sector contributing the highest aggregate wealth in the country. Cleaned via `fn_CleanText`.
 	column dominant_industry_by_wealth
 		dataType: string
 		lineageTag: fbb4a0ba-9fdd-486a-8fbf-ab4ca797a90e
@@ -320,8 +351,8 @@ table FactCountrySnapshot
 				            let yr = [gdp_year]
 				            in
 				                if yr = null then "Missing GDP year"
-				                else if yr = ReferenceYear or yr = ReferenceYear - 1 then Number.ToText(yr) & " reference"
-				                else if yr < ReferenceYear - 1 then "Earlier vintage – review"
+				                else if yr = ReferenceYear - 2 or yr = ReferenceYear - 3 then Number.ToText(yr) & " reference"
+				                else if yr < ReferenceYear - 3 then "Earlier vintage – review"
 				                else "Future vintage – investigate",
 				        type text
 				    ),

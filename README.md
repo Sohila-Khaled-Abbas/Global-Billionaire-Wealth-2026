@@ -113,13 +113,15 @@ The Power BI Semantic Model implements a star/snowflake dimensional model author
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`DimCountry`** | Conformed Dimension | `iso3` | — | 5 | 80 | Standardized sovereign entities (`iso3`, `country`, `wb_country_name`), enriched with composite display labels (`country_display_label`) and cross-system alignment flags (`country_name_alignment`). |
 | **`DimIndustry`** | Natural Dimension | `industry` | — | 1 | 18 | Standardized global economic industry classifications deduplicated and cleaned via `fn_CleanText`. |
-| **`FactBillionaire`** | Transaction Fact | `rank` | `iso3` (Many-to-1) | 22 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, plus derived cohorts: `wealth_tier` ($100B+ down to Below $1B with sort key), `age_band` (7 demographic brackets), and `self_made_label`. |
-| **`FactCountrySnapshot`** | Macro Fact | `iso3` | `iso3` (1:1 Both) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: `gdp_vintage_status`, `wealth_gdp_comparison` ($\ge 100\%$), and `wealth_concentration_sort`. |
+| **`FactBillionaire`** | Transaction Fact | `rank` | `iso3` (Many-to-1) | 24 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, plus derived cohorts: `wealth_tier` ($100B+ down to Below $1B with sort key), `age_band` (7 demographic brackets plus undisclosed), and `self_made_label`. A hidden country display copy supports the requested Country > State > City hierarchy. |
+| **`FactCountrySnapshot`** | Macro Fact | `iso3` | `iso3` (Many-to-1) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: `gdp_vintage_status`, `wealth_gdp_comparison` ($\ge 100\%$), and `wealth_concentration_sort`. |
 | **`_Measures`** | Measure Container | — | — | — | — | Centralized repository for production DAX measures (`Billionaire Count`, `Total Billionaire Wealth USD`). |
 
 #### 🔗 Model Relationships & Cardinality
 - **`FactBillionaire` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`.
-- **`FactCountrySnapshot` $\leftrightarrow$ `DimCountry`**: One-to-One (`1 : 1`) bidirectional cross-filtering on `iso3`.
+- **`FactCountrySnapshot` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`; country filters flow from the dimension to the macro fact.
+
+The fact tables retain separate grains: individual fortunes in `FactBillionaire` and one country snapshot per `iso3` in `FactCountrySnapshot`. The `p_DataFolderPath` Power Query parameter points to the raw CSV folder; update it to the local `data\raw` path when the repository is moved.
 
 ---
 

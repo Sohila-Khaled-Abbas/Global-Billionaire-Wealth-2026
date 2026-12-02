@@ -14,7 +14,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
                      │  (80 Countries)  │
                      └────────┬─────────┘
                               │
-                    1 : *     │     1 : 1 (Both)
+                    1 : *     │     1 : *
             ┌─────────────────┴─────────────────┐
             ▼                                   ▼
    ┌─────────────────┐                ┌───────────────────┐
@@ -71,6 +71,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 | `gender` | String (1 char) | Text | No | Gender code: `M` (Male, 2,910 records), `F` (Female, 474 records). |
 | `age` | Int64 | Whole Number | Yes (48 nulls) | Current age in years as of the 2026 assessment. Blank for undisclosed birthdates. |
 | `age_band` | String | Text | No | Demographic age cohort: `Under 30`, `30–39`, `40–49`, `50–59`, `60–69`, `70–79`, `80+`, or `Not disclosed`. |
+| `age_band_sort` | Int64 (Hidden) | Whole Number | No | Numeric sort order for `age_band`, with undisclosed ages last. |
 | `iso3` | String (Hidden) | Text | No (FK) | Normalized ISO 3166-1 alpha-3 country key joining to `DimCountry.iso3`. |
 | `net_worth_usd` | Decimal (Fixed) | Currency | No | Total estimated net worth in absolute US Dollars (USD). |
 | `self_made` | Boolean | True/False | No | Entrepreneurial classification: `TRUE` = self-made founder; `FALSE` = inherited/dynastic. |
@@ -80,6 +81,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 | `wealth_country_share_pct` | Double | Decimal Number | No | Share of national billionaire wealth held by this single individual (%). |
 | `wealth_tier` | String | Text | No | Capital concentration tier: `$100B+`, `$50B to under $100B`, `$10B to under $50B`, `$5B to under $10B`, `$1B to under $5B`, `Below $1B`. |
 | `wealth_tier_sort` | Int64 | Whole Number | No | Numeric sort order (1 to 6) for `wealth_tier`. |
+| `country` | String (Hidden) | Text | No | Country display label copied from the individual source to support the Country > State > City hierarchy. It is not a key; `iso3` remains the relationship key to `DimCountry`. |
 | `forbes_uri` | String (Hidden) | Text | No | Unique slug identifier for the billionaire's Forbes profile page. |
 | `scrape_timestamp` | DateTimeZone (Hidden) | Date/Time/Zone | No | Exact UTC timestamp of data capture (`2026-04-10 21:32 UTC`). |
 | `birth_year` | Int64 | Whole Number | Yes (48 nulls) | Inferred year of birth (`2026 - age`). |
@@ -90,7 +92,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 ### B. `FactCountrySnapshot` (Country Macroeconomic Snapshot)
 - **Primary Grain**: One row per sovereign nation/territory.
 - **Record Count**: 80 records.
-- **Key**: `iso3` (1-to-1 bidirectional relationship with `DimCountry.iso3`).
+- **Key**: `iso3` (many-to-one, single-directional relationship with `DimCountry.iso3`).
 
 | Column Name | Storage Type | Power BI Type | Nullable | Description & Business Rules |
 | :--- | :--- | :--- | :---: | :--- |
@@ -107,7 +109,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 | `self_made_count` | Int64 | Whole Number | No | Headcount of self-made resident billionaires. |
 | `self_made_ratio_pct` | Double | Decimal Number | No | Percentage of resident billionaires who are self-made (`self_made_count / billionaire_count * 100`). |
 | `mean_age` | Double | Decimal Number | No | Average age of resident billionaires. |
-| `country_wealth_gdp_pct` | Double | Percentage | No | Total billionaire wealth expressed as a percentage of nominal national GDP. Formatted as `0.00%`. |
+| `country_wealth_gdp_pct` | Double | Decimal Number | No | Total billionaire wealth expressed in percentage points of nominal national GDP (for example, `29.0` means 29%). Formatted as `0.00"%"` so Power BI does not multiply the stored points by 100. |
 | `wealth_gdp_comparison` | String | Text | No | High-level GDP benchmark: `"Below 100%"`, `"100% or above"`, or `"Not available"`. |
 | `billionaires_per_million_pop` | Double | Decimal Number | No | Billionaire density per million residents (`billionaire_count / (population / 1,000,000)`). |
 | `wealth_concentration_tier` | String | Text | No | Macroeconomic tier: `Extreme (≥40%)`, `Very High (20–40%)`, `High (10–20%)`, `Moderate (3–10%)`, `Low (<3%)`. |
@@ -115,7 +117,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 | `gdp_per_billionaire_bn` | Double | Decimal Number | No | National economic output per billionaire (GDP / billionaire_count in $B USD). |
 | `sector_dominance_score` | Double | Decimal Number | No | Share of national billionaire wealth held in the single leading sector (%). |
 | `gdp_usd` | Decimal | Currency | No | Annual nominal GDP in US Dollars from World Bank. |
-| `gdp_vintage_status` | String | Text | No | Macroeconomic reference tracking: `"2024 reference"`, `"2023 reference"`, `"Earlier vintage – review"`, or `"Missing GDP year"`. |
+| `gdp_vintage_status` | String | Text | No | Macroeconomic reference tracking: `"2024 reference"`, `"2023 reference"`, `"Earlier vintage – review"` (including documented Liechtenstein 2022), or `"Missing GDP year"`. |
 | `population` | Int64 | Whole Number | No | Total national population from World Bank. |
 | `gdp_year` | Int64 | Whole Number | No | Baseline year of national GDP indicator. Country-level GDP and population values use the most recent available source data incorporated into the April 10, 2026 analytical snapshot. GDP reference years vary by country. Liechtenstein has a 2022 GDP observation and is retained as a documented historical-vintage exception pending source-level verification. Original source values are preserved to maintain reproducibility. |
 | `snapshot_date` | DateTime (Date) | Date | No | Analytical snapshot date (`p_SnapshotDate`). |
