@@ -38,11 +38,22 @@ table _Measures
 		formatString: "USD"#,0
 		displayFolder: Core
 
-	/// Share of selected billionaire wealth held by the ten largest fortunes in the current selection.
+	/// Share of wealth held by the ten largest fortunes in the current filter context, preserving country, industry, and tier filters.
 	measure 'Top 10 Share %' =
-			VAR SelectedPeople = ALLSELECTED(FactBillionaire)
-			VAR TopTen = TOPN(10, SelectedPeople, FactBillionaire[net_worth_usd], DESC, FactBillionaire[rank], ASC)
-			VAR TopTenWealth = SUMX(TopTen, FactBillionaire[net_worth_usd])
+			VAR CandidatePeople =
+				ADDCOLUMNS(
+					ALLSELECTED(FactBillionaire[rank], FactBillionaire[person_name]),
+					"@Wealth", CALCULATE(MAX(FactBillionaire[net_worth_usd]))
+				)
+			VAR TopTen =
+				TOPN(
+					10,
+					CandidatePeople,
+					[@Wealth], DESC,
+					FactBillionaire[rank], ASC,
+					FactBillionaire[person_name], ASC
+				)
+			VAR TopTenWealth = SUMX(TopTen, [@Wealth])
 			RETURN DIVIDE(TopTenWealth, [Total Billionaire Wealth USD], BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
@@ -117,16 +128,24 @@ table _Measures
 		formatString: #,0
 		displayFolder: Concentration
 
-	/// Wealth-to-GDP percentage for the country with the greatest billionaire wealth in the current selection.
+	/// Share of selected global billionaire wealth held by the country with the greatest billionaire wealth.
 	measure 'Top Country Share %' =
+			VAR SelectedCountryWealth =
+				ADDCOLUMNS(
+					ALLSELECTED(DimCountry),
+					"@Wealth", CALCULATE([Total Billionaire Wealth USD])
+				)
 			VAR TopCountry =
 				TOPN(
 					1,
-					VALUES(DimCountry[iso3]),
-					CALCULATE([Total Billionaire Wealth USD]),
-					DESC
+					SelectedCountryWealth,
+					[@Wealth], DESC,
+					DimCountry[iso3], ASC
 				)
-			RETURN DIVIDE(MAXX(TopCountry, CALCULATE(MAX(FactCountrySnapshot[country_wealth_gdp_pct]))), 100, BLANK())
+			VAR TopCountryWealth = MAXX(TopCountry, [@Wealth])
+			VAR SelectedGlobalWealth =
+				CALCULATE([Total Billionaire Wealth USD], ALLSELECTED(DimCountry))
+			RETURN DIVIDE(TopCountryWealth, SelectedGlobalWealth, BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
 
@@ -254,32 +273,32 @@ table _Measures
 		formatString: #,0
 		displayFolder: Demographics\Targets
 
-	/// User-approved benchmark of 29.0 percentage points for the top-wealth country's wealth-to-GDP ratio.
-	measure 'Top Country Share % Target' = 0.29
+	/// Snapshot benchmark of 42.5% global billionaire wealth held by the top country (United States).
+	measure 'Top Country Share % Target' = 0.425
 		formatString: 0.0%
 		displayFolder: Concentration\Targets
 
-	/// Top-wealth-country wealth-to-GDP ratio minus its approved benchmark, in percentage points.
+	/// Top country's share of selected global billionaire wealth minus the snapshot benchmark.
 	measure 'Top Country Share % Variance' = [Top Country Share %] - [Top Country Share % Target]
 		formatString: 0.00%;(0.00%);-
 		displayFolder: Concentration\Targets
 
-	/// Target status; a lower top-country wealth-to-GDP percentage is favorable.
+	/// Target status; a lower top-country share of selected global wealth is favorable.
 	measure 'Top Country Share % Status' = SWITCH(TRUE(), ROUND([Top Country Share %] * 100, 1) = ROUND([Top Country Share % Target] * 100, 1), 0, ROUND([Top Country Share %] * 100, 1) < ROUND([Top Country Share % Target] * 100, 1), 1, -1)
 		formatString: #,0
 		displayFolder: Concentration\Targets
 
-	/// User-approved aggregate wealth-to-GDP benchmark of 10 percentage points.
+	/// Snapshot benchmark at the 10% Moderate/High wealth-to-GDP tier boundary, not a goal.
 	measure 'Wealth to GDP % Target' = 0.10
 		formatString: 0.0%
 		displayFolder: Concentration\Targets
 
-	/// Actual aggregate wealth-to-GDP percentage points minus the target.
+	/// Aggregate wealth-to-GDP ratio minus the 10% tier-boundary snapshot benchmark.
 	measure 'Wealth to GDP % Variance' = [Wealth to GDP %] - [Wealth to GDP % Target]
 		formatString: 0.0%;(0.0%);-
 		displayFolder: Concentration\Targets
 
-	/// Target status; a lower aggregate wealth-to-GDP ratio is favorable.
+	/// Benchmark status; a lower aggregate wealth-to-GDP ratio represents lower concentration.
 	measure 'Wealth to GDP % Status' = SWITCH(TRUE(), [Wealth to GDP % Variance] = 0, 0, [Wealth to GDP % Variance] < 0, 1, -1)
 		formatString: #,0
 		displayFolder: Concentration\Targets
@@ -369,7 +388,7 @@ table _Measures
 		formatString: 0.0;(0.0);-
 		displayFolder: Demographics\Targets
 
-	/// Baseline status; higher average age is favorable per user direction.
+	/// Descriptive status: 1 above, 0 at, or -1 below the snapshot average-age benchmark; no favorable direction is implied.
 	measure 'Avg Age Status' = SWITCH(TRUE(), [Avg Age Variance] = 0, 0, [Avg Age Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Demographics\Targets

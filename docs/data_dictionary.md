@@ -58,6 +58,7 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 ### A. `FactBillionaire` (Billionaire Fact)
 - **Primary Grain**: One row per billionaire individual or family entity.
 - **Record Count**: 3,384 records.
+- **Record Identifier**: `forbes_uri` + `snapshot_date` is unique in this snapshot. `rank` is not a unique key because four zero-wealth records share rank 3,381.
 - **Foreign Key**: `iso3` (to `DimCountry.iso3`).
 
 | Column Name | Storage Type | Power BI Type | Nullable | Description & Business Rules |
@@ -126,19 +127,26 @@ The analytical model implements an enterprise-grade dimensional architecture (St
 
 ## 3. Dedicated Measures Table (`_Measures`)
 
-All analytical DAX metrics are centralized in the `_Measures` table:
+All analytical DAX metrics are centralized in the measure-only `_Measures` table. The current model contains 62 measures, each with a TMDL description, format string, and display folder:
 
-| Measure Name | DAX Expression | Formatting | Description |
-| :--- | :--- | :--- | :--- |
-| `Billionaire Count` | `COUNTROWS(FactBillionaire)` | Whole Number (`#,##0`) | Dynamic count of billionaires based on active filter context. |
-| `Total Billionaire Wealth USD` | `SUM(FactBillionaire[net_worth_usd])` | Currency (`$#,##0`) | Aggregate net worth across the filtered population in absolute USD. |
+| Folder | Measures |
+| :--- | :--- |
+| `Core` | `Billionaire Count`, `Total Billionaire Wealth USD`, `Total Wealth (USD B)`, `Total Wealth (USD T)`, `Avg Net Worth`, `Median Net Worth`, `Largest Fortune` |
+| `Concentration` | `Top 10 Share %`, `Wealth Share % of All (ALLSELECTED)`, `Wealth to GDP %`, `Billionaires per Million Pop`, `GDP per Billionaire`, `Sector Dominance %`, `Countries Above 100% Wealth/GDP`, `Top Country Share %` |
+| `Demographics` | `Self-Made Ratio %`, `Avg Age`, `Female Share %`, `Age Band Share %`, `Undisclosed Age Count` |
+| `Industry` | `Wealth by Industry`, `Industry Share %`, `Rank by Industry`, `Billionaires per Industry` |
+| `Data Quality` | `Reconciliation Delta`, age/state null rates, latest snapshot date, GDP vintage exception count |
+| `Targets` subfolders | Target, variance, and status measures for the agreed headline KPIs |
+
+Percentage measures return ratios (0–1) and use percentage format strings. Source columns such as `country_wealth_gdp_pct` remain percentage points (for example, `29.0177` means `29.0177%`) and must not be formatted as fractional ratios.
+`Top Country Share %` is the top country's share of selected global billionaire wealth (the USA's 42.5% snapshot benchmark), not its 29.0% wealth-to-GDP ratio. The `Wealth to GDP %` benchmark of 10% marks the Moderate/High tier boundary.
 
 ---
 
 ## 4. Power Query Parameters, Functions & Intermediate Tables
 
 ### A. Parameters
-- **`p_DataFolderPath`**: Configurable root path for raw CSV files (`data\raw`).
+- **`p_DataFolderPath`**: Configurable root path for raw CSV files (`data\raw`). The checked-in value is the current workstation's absolute path; update this parameter once after moving the repository.
 - **`p_SnapshotDate`**: Parameterized date anchor for time-series modeling (`2026-04-10`).
 
 ### B. Custom M Functions
