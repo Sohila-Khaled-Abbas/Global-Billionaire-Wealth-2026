@@ -462,3 +462,325 @@ table _Measures
 		displayFolder: Demographics\Targets
 		lineageTag: a7c53b9b-d250-4462-9746-50eda3361327
 
+	measure Home_Landing_HTML =
+			
+			VAR vTotalWealth   = FORMAT([Total Wealth (USD T)], """USD ""0.00""T""")
+			VAR vCount         = FORMAT([Billionaire Count], "#,##0")
+			VAR vCountries     = FORMAT(COUNTROWS(DimCountry), "#,##0")
+			VAR vSelfMade      = FORMAT([Self-Made Ratio %], "0.0%")
+			VAR vWealthGdp     = FORMAT([Wealth to GDP %], "0.0%")
+			VAR vStatus        = [Wealth to GDP % Status]
+			VAR vUsaGdp        = FORMAT(CALCULATE([Wealth to GDP %], DimCountry[iso3] = "USA"), "0.0%")
+			VAR vTechWealth    = FORMAT(CALCULATE([Total Wealth (USD T)], DimIndustry[industry] = "Technology"), """USD ""0.00""T""")
+			VAR vAbove100      = FORMAT([Countries Above 100% Wealth/GDP], "#,##0")
+			VAR vSnapDate      = "" & [Latest Snapshot Date]
+			VAR vGdpExceptions = FORMAT([GDP Vintage Exceptions Count], "#,##0")
+			VAR vNullAge       = FORMAT([Null Rate % Age], "0.0%")
+			VAR vReconDelta    = FORMAT([Reconciliation Delta], """USD ""#,##0")
+			VAR vPortraits     = FORMAT(CALCULATE(COUNTROWS(FactBillionaire), NOT ISBLANK(FactBillionaire[image_url])), "#,##0")
+			VAR vBadgeBg       = IF(vStatus = -1, "#DC0000", "#020202")
+			VAR vBadgeText     = IF(vStatus = -1, "ALERT: +8.6 PP ABOVE 10% BENCHMARK", "WITHIN 10% BENCHMARK")
+			VAR vBarWidth      = MIN(100, ROUND([Wealth to GDP %] * 250, 0))
+			
+			RETURN
+			"<style>
+			  * { box-sizing: border-box; margin: 0; padding: 0; }
+			  html, body { width: 100%; height: 100%; overflow: hidden; background: #FCFCFC; }
+			  .shell {
+			    width: 100vw; height: 100vh; background: #FCFCFC; color: #020202;
+			    font-family: 'Segoe UI', sans-serif; padding: 48px 80px;
+			    display: flex; flex-direction: column; justify-content: space-between;
+			    position: relative; overflow: hidden;
+			  }
+			  .top-ribbon {
+			    position: absolute; top: 0; left: 0; right: 0; height: 8px;
+			    background: linear-gradient(90deg, #020202 0%, #020202 72%, #DC0000 72%, #DC0000 100%);
+			  }
+			  @keyframes fadeUp {
+			    from { opacity: 0; transform: translateY(22px); }
+			    to   { opacity: 1; transform: translateY(0); }
+			  }
+			  @keyframes pulseDot {
+			    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,0,0,0.55); }
+			    50%      { transform: scale(1.3); box-shadow: 0 0 0 12px rgba(220,0,0,0); }
+			  }
+			  @keyframes growBar {
+			    from { width: 0%; }
+			    to   { width: " & vBarWidth & "%; }
+			  }
+			  @keyframes sweepLine {
+			    0%   { transform: translateX(-100%); }
+			    100% { transform: translateX(400%); }
+			  }
+			  .masthead {
+			    display: flex; justify-content: space-between; align-items: flex-end;
+			    border-bottom: 3px solid #020202; padding-bottom: 26px; position: relative;
+			    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+			  }
+			  .masthead::after {
+			    content: ''; position: absolute; bottom: -3px; left: 0; width: 25%; height: 3px;
+			    background: #DC0000; animation: sweepLine 6s ease-in-out infinite;
+			  }
+			  .kicker {
+			    display: flex; align-items: center; gap: 14px; font-size: 19px;
+			    font-weight: 700; letter-spacing: 3.2px; color: #2F2F2F; margin-bottom: 10px;
+			  }
+			  .dot {
+			    width: 13px; height: 13px; border-radius: 50%; background: #DC0000;
+			    animation: pulseDot 2.2s infinite ease-in-out;
+			  }
+			  .title {
+			    font-family: 'Georgia', serif; font-size: 80px; font-weight: 700;
+			    line-height: 1.02; letter-spacing: -1.2px; color: #020202;
+			  }
+			  .subtitle {
+			    font-size: 24px; color: #2F2F2F; margin-top: 12px; max-width: 1950px;
+			  }
+			  .gauge-box {
+			    width: 980px; background: #FFFFFF; border: 1px solid #E5E5E5;
+			    padding: 24px 32px; border-top: 4px solid " & vBadgeBg & ";
+			    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+			  }
+			  .gauge-box:hover { transform: translateY(-4px); border-color: #020202; }
+			  .gauge-top {
+			    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+			  }
+			  .gauge-label { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; color: #2F2F2F; }
+			  .badge {
+			    background: " & vBadgeBg & "; color: #FFFFFF; font-size: 15px;
+			    font-weight: 700; padding: 6px 14px; letter-spacing: 1px;
+			  }
+			  .track {
+			    width: 100%; height: 20px; background: #F2F2F2; position: relative; overflow: hidden;
+			  }
+			  .fill { height: 100%; background: " & vBadgeBg & "; animation: growBar 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+			  .marker { position: absolute; left: 25%; top: 0; bottom: 0; width: 3px; background: #020202; }
+			  .gauge-foot {
+			    display: flex; justify-content: space-between; font-size: 16px; color: #8A8A8A; margin-top: 8px;
+			  }
+			  .kpi-grid {
+			    display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px;
+			    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+			  }
+			  .kpi {
+			    background: #FFFFFF; border: 1px solid #E5E5E5; padding: 24px 28px;
+			    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+			  }
+			  .kpi:hover { transform: translateY(-6px); border-color: #020202; }
+			  .kpi.alert { border-top: 4px solid #DC0000; }
+			  .kpi-lbl {
+			    font-size: 16px; font-weight: 700; letter-spacing: 1.6px;
+			    color: #8A8A8A; text-transform: uppercase; margin-bottom: 8px;
+			  }
+			  .kpi-val {
+			    font-family: 'Georgia', serif; font-size: 52px; font-weight: 700; color: #020202;
+			  }
+			  .kpi.alert .kpi-val { color: #DC0000; }
+			  .mini-bar { width: 100%; height: 4px; background: #F2F2F2; margin: 12px 0 10px 0; overflow: hidden; }
+			  .mini-fill { height: 100%; background: #020202; }
+			  .kpi.alert .mini-fill { background: #DC0000; }
+			  .kpi-sub { font-size: 18px; color: #2F2F2F; }
+			  .section-bar {
+			    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+			  }
+			  .section-title { font-family: 'Georgia', serif; font-size: 26px; font-weight: 700; color: #020202; }
+			  .section-note { font-size: 17px; color: #8A8A8A; letter-spacing: 1px; text-transform: uppercase; }
+			  .top5-grid {
+			    display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+			    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+			  }
+			  .person-card {
+			    background: #FFFFFF; border: 1px solid #E5E5E5; padding: 22px 24px;
+			    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+			  }
+			  .person-card:hover { transform: translateY(-6px); border-color: #020202; }
+			  .person-top {
+			    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+			  }
+			  .rank-pill {
+			    background: #020202; color: #FFFFFF; font-family: 'Georgia', serif;
+			    font-size: 18px; font-weight: 700; padding: 4px 12px;
+			  }
+			  .person-card:hover .rank-pill { background: #DC0000; }
+			  .person-country {
+			    font-size: 16px; font-weight: 700; letter-spacing: 1px; color: #8A8A8A; text-transform: uppercase;
+			  }
+			  .person-body { display: flex; align-items: center; gap: 18px; }
+			  .avatar-img {
+			    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+			    border: 2px solid #020202; flex-shrink: 0; background: #181716;
+			    transition: transform 0.3s ease, border-color 0.3s ease;
+			  }
+			  .person-card:hover .avatar-img { transform: scale(1.06); border-color: #DC0000; }
+			  .avatar-fallback {
+			    width: 96px; height: 96px; border-radius: 50%; background: #181716; color: #FFFFFF;
+			    font-family: 'Georgia', serif; font-size: 38px; font-weight: 700;
+			    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+			  }
+			  .person-name { font-family: 'Georgia', serif; font-size: 24px; font-weight: 700; color: #020202; }
+			  .person-sector { font-size: 17px; color: #8A8A8A; margin: 4px 0 6px 0; }
+			  .person-worth { font-family: 'Georgia', serif; font-size: 26px; font-weight: 700; color: #DC0000; }
+			  .nav-grid {
+			    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+			    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+			  }
+			  .nav-card {
+			    background: #FFFFFF; border: 1px solid #E5E5E5; border-top: 6px solid #020202;
+			    padding: 36px 42px; display: flex; flex-direction: column; justify-content: space-between;
+			    height: 390px; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.3s ease, border-color 0.3s ease;
+			  }
+			  .nav-card:hover { transform: translateY(-8px); border-color: #020202; border-top-color: #DC0000; }
+			  .nav-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+			  .nav-num { font-family: 'Georgia', serif; font-size: 23px; font-weight: 700; color: #DC0000; }
+			  .nav-title { font-family: 'Georgia', serif; font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+			  .nav-desc { font-size: 21px; color: #2F2F2F; line-height: 1.45; }
+			  .nav-btn {
+			    margin-top: 22px; background: #020202; color: #FFFFFF; padding: 18px 26px;
+			    display: flex; justify-content: space-between; align-items: center;
+			    font-size: 18px; font-weight: 700; letter-spacing: 2px; position: relative; overflow: hidden;
+			    transition: background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+			  }
+			  .nav-card:hover .nav-btn { background: #DC0000; transform: translateX(4px); }
+			  .nav-arrow { display: inline-block; transition: transform 0.25s ease; }
+			  .nav-card:hover .nav-arrow { transform: translateX(8px); }
+			  .meta-bar {
+			    background: #FFFFFF; border: 1px solid #E5E5E5; padding: 20px 32px;
+			    display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+			  }
+			  .meta-item { border-left: 3px solid #E5E5E5; padding-left: 16px; }
+			  .meta-item:first-child { border-left: none; padding-left: 0; }
+			  .meta-k { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; color: #8A8A8A; text-transform: uppercase; }
+			  .meta-v { font-size: 20px; font-weight: 700; color: #020202; margin-top: 4px; }
+			</style>
+			
+			<div class='shell'>
+			  <div class='top-ribbon'></div>
+			  <div class='masthead'>
+			    <div>
+			      <div class='kicker'><span class='dot'></span>FORBES 2026 WEALTH LEDGER &middot; STAR SCHEMA SEMANTIC MODEL</div>
+			      <div class='title'>Global Billionaire Wealth to GDP</div>
+			      <div class='subtitle'>Comparing private billionaire net worth stock against national annual economic output across " & vCountries & " economies.</div>
+			    </div>
+			    <div class='gauge-box'>
+			      <div class='gauge-top'>
+			        <span class='gauge-label'>GLOBAL WEALTH / GDP RATIO</span>
+			        <span class='badge'>" & vBadgeText & "</span>
+			      </div>
+			      <div class='track'><div class='fill'></div><div class='marker'></div></div>
+			      <div class='gauge-foot'><span>0%</span><span>10.0% Tier Boundary</span><span>Current: " & vWealthGdp & "</span><span>40% Extreme</span></div>
+			    </div>
+			  </div>
+			
+			  <div class='kpi-grid'>
+			    <div class='kpi'><div class='kpi-lbl'>Total Wealth</div><div class='kpi-val'>" & vTotalWealth & "</div><div class='mini-bar'><div class='mini-fill' style='width:100%'></div></div><div class='kpi-sub'>Aggregate net worth stock</div></div>
+			    <div class='kpi'><div class='kpi-lbl'>Billionaires</div><div class='kpi-val'>" & vCount & "</div><div class='mini-bar'><div class='mini-fill' style='width:85%'></div></div><div class='kpi-sub'>Across " & vCountries & " countries</div></div>
+			    <div class='kpi alert'><div class='kpi-lbl'>Wealth to GDP</div><div class='kpi-val'>" & vWealthGdp & "</div><div class='mini-bar'><div class='mini-fill' style='width:47%'></div></div><div class='kpi-sub'>" & vAbove100 & " countries exceed 100% GDP</div></div>
+			    <div class='kpi'><div class='kpi-lbl'>Self-Made Share</div><div class='kpi-val'>" & vSelfMade & "</div><div class='mini-bar'><div class='mini-fill' style='width:67%'></div></div><div class='kpi-sub'>Founders &amp; builders</div></div>
+			    <div class='kpi'><div class='kpi-lbl'>Top Sector (Tech)</div><div class='kpi-val'>" & vTechWealth & "</div><div class='mini-bar'><div class='mini-fill' style='width:24%'></div></div><div class='kpi-sub'>468 tech billionaires</div></div>
+			    <div class='kpi'><div class='kpi-lbl'>United States GDP</div><div class='kpi-val'>" & vUsaGdp & "</div><div class='mini-bar'><div class='mini-fill' style='width:29%'></div></div><div class='kpi-sub'>USD 8.34T &middot; 978 fortunes</div></div>
+			  </div>
+			
+			  <div>
+			    <div class='section-bar'>
+			      <span class='section-title'>Top 5 Global Fortunes &mdash; Snapshot Leaderboard</span>
+			      <span class='section-note'>Portraits enriched via Forbes RTB &middot; " & vPortraits & " / " & vCount & " records matched</span>
+			    </div>
+			    <div class='top5-grid'>" & [Home_Top5_HTML] & "</div>
+			  </div>
+			
+			  <div class='nav-grid'>
+			    <div class='nav-card'>
+			      <div>
+			        <div class='nav-head'>
+			          <span class='nav-num'>01 / OVERVIEW</span>
+			          <svg width='38' height='38' viewBox='0 0 24 24' fill='none' stroke='#020202' stroke-width='1.8'><circle cx='12' cy='12' r='10'/><path d='M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></svg>
+			        </div>
+			        <div class='nav-title'>Executive Overview</div>
+			        <div class='nav-desc'>Explore geographic wealth distribution, top 10 economies led by the US (USD 8.34T), sector dominance, and wealth-tier composition.</div>
+			      </div>
+			      <div class='nav-btn'><span>OPEN EXECUTIVE OVERVIEW</span><span class='nav-arrow'>&#8594;</span></div>
+			    </div>
+			
+			    <div class='nav-card'>
+			      <div>
+			        <div class='nav-head'>
+			          <span class='nav-num'>02 / MACRO RATIO</span>
+			          <svg width='38' height='38' viewBox='0 0 24 24' fill='none' stroke='#DC0000' stroke-width='1.8'><path d='M3 3v18h18'/><circle cx='9' cy='14' r='2'/><circle cx='15' cy='9' r='3'/><circle cx='19' cy='5' r='2'/></svg>
+			        </div>
+			        <div class='nav-title'>Concentration: Wealth vs. GDP</div>
+			        <div class='nav-desc'>Inspect national GDP against billionaire wealth stock, tier thresholds, and extreme outliers including St. Kitts &amp; Nevis (860.7%).</div>
+			      </div>
+			      <div class='nav-btn'><span>OPEN CONCENTRATION VIEW</span><span class='nav-arrow'>&#8594;</span></div>
+			    </div>
+			
+			    <div class='nav-card'>
+			      <div>
+			        <div class='nav-head'>
+			          <span class='nav-num'>03 / COHORTS</span>
+			          <svg width='38' height='38' viewBox='0 0 24 24' fill='none' stroke='#020202' stroke-width='1.8'><path d='M18 20V10M12 20V4M6 20v-6'/></svg>
+			        </div>
+			        <div class='nav-title'>Billionaires &amp; Industries</div>
+			        <div class='nav-desc'>Rank all 18 industries, compare age bands and gender share, analyze self-made vs. inherited wealth, and inspect the top 20 fortunes.</div>
+			      </div>
+			      <div class='nav-btn'><span>OPEN COHORT LEDGER</span><span class='nav-arrow'>&#8594;</span></div>
+			    </div>
+			  </div>
+			
+			  <div class='meta-bar'>
+			    <div class='meta-item'><div class='meta-k'>Snapshot Date</div><div class='meta-v'>" & vSnapDate & "</div></div>
+			    <div class='meta-item'><div class='meta-k'>Reconciliation Delta</div><div class='meta-v'>" & vReconDelta & "</div></div>
+			    <div class='meta-item'><div class='meta-k'>GDP Vintage Exceptions</div><div class='meta-v'>" & vGdpExceptions & " countries</div></div>
+			    <div class='meta-item'><div class='meta-k'>Age Disclosure Null Rate</div><div class='meta-v'>" & vNullAge & "</div></div>
+			    <div class='meta-item'><div class='meta-k'>Methodology Caveat</div><div class='meta-v'>Net Worth Stock vs. Annual GDP Flow</div></div>
+			  </div>
+			</div>"
+		displayFolder: HTML Visuals
+		lineageTag: 5e250152-2735-49dd-82c3-b25733ec6873
+
+	measure Home_Top5_HTML =
+			
+			VAR Top5Table =
+			    TOPN(
+			        5,
+			        ALL(FactBillionaire),
+			        FactBillionaire[rank],
+			        ASC
+			    )
+			RETURN
+			CONCATENATEX(
+			    Top5Table,
+			    VAR vRank    = "#" & FactBillionaire[rank]
+			    VAR vName    = FactBillionaire[person_name]
+			    VAR vWorth   = FORMAT(DIVIDE(FactBillionaire[net_worth_usd], 1000000000), """USD ""0.0""B""")
+			    VAR vSector  = FactBillionaire[industry]
+			    VAR vCountry = COALESCE(RELATED(DimCountry[country]), FactBillionaire[iso3])
+			    VAR vImg     = FactBillionaire[image_url]
+			    VAR vInitial = LEFT(vName, 1)
+			    VAR vAvatar  =
+			        IF(
+			            NOT ISBLANK(vImg) && vImg <> "",
+			            "<img class='avatar-img' src='" & vImg & "' alt='" & vName & "' />",
+			            "<div class='avatar-fallback'>" & vInitial & "</div>"
+			        )
+			    RETURN
+			    "<div class='person-card'>
+			        <div class='person-top'>
+			            <span class='rank-pill'>" & vRank & "</span>
+			            <span class='person-country'>" & vCountry & "</span>
+			        </div>
+			        <div class='person-body'>
+			            " & vAvatar & "
+			            <div class='person-info'>
+			                <div class='person-name'>" & vName & "</div>
+			                <div class='person-sector'>" & vSector & "</div>
+			                <div class='person-worth'>" & vWorth & "</div>
+			            </div>
+			        </div>
+			    </div>",
+			    "",
+			    FactBillionaire[rank],
+			    ASC
+			)
+		displayFolder: HTML Visuals
+		lineageTag: 82460164-c8e6-4e01-a9dc-1419633b61bd
+

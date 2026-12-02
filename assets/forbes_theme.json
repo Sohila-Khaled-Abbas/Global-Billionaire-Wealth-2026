@@ -1,0 +1,75 @@
+{
+  "name": "Forbes Editorial 4K",
+  "dataColors": [
+    "#020202",
+    "#2F2F2F",
+    "#595959",
+    "#8A8A8A",
+    "#B8B8B8",
+    "#DC0000",
+    "#181716",
+    "#D9D9D9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#020202",
+  "tableAccent": "#020202",
+  "good": "#020202",
+  "neutral": "#8A8A8A",
+  "bad": "#DC0000",
+  "maximum": "#DC0000",
+  "center": "#2F2F2F",
+  "minimum": "#D9D9D9",
+  "null": "#F2F2F2",
+  "textClasses": {
+    "title": {
+      "fontSize": 18,
+      "fontFace": "Georgia",
+      "color": "#020202"
+    },
+    "header": {
+      "fontSize": 14,
+      "fontFace": "Georgia",
+      "color": "#020202"
+    },
+    "callout": {
+      "fontSize": 32,
+      "fontFace": "Georgia",
+      "color": "#020202"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#2F2F2F"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E5E5E5" } },
+            "radius": 2
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Georgia",
+            "fontColor": { "solid": { "color": "#020202" } }
+          }
+        ]
+      }
+    }
+  }
+}
