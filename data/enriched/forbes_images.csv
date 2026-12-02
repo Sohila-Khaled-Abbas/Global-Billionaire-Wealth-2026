@@ -1,0 +1,501 @@
+person_name,image_url
+Elon Musk,https://specials-images.forbesimg.com/imageserve/62d700cd6094d2c180f269b9/416x416.jpg?background=000000&cropX1=0&cropX2=959&cropY1=0&cropY2=959
+Jeff Bezos,https://specials-images.forbesimg.com/imageserve/67531eb2b5f7c9e191f632d7/416x416.jpg?background=000000&cropX1=316&cropX2=1027&cropY1=125&cropY2=838
+Larry Page,https://specials-images.forbesimg.com/imageserve/5c76bcaaa7ea43100043c836/416x416.jpg?background=000000&cropX1=227&cropX2=2022&cropY1=22&cropY2=1817
+Sergey Brin,https://specials-images.forbesimg.com/imageserve/5c7d7c254bbe6f78090d831f/416x416.jpg?background=000000&cropX1=475&cropX2=2887&cropY1=168&cropY2=2582
+Mark Zuckerberg,https://specials-images.forbesimg.com/imageserve/5c76b7d331358e35dd2773a9/416x416.jpg?background=000000&cropX1=0&cropX2=4401&cropY1=0&cropY2=4401
+Michael Dell,https://specials-images.forbesimg.com/imageserve/615c93f9da61f2ff5b9ecf9b/416x416.jpg?background=000000&cropX1=0&cropX2=1678&cropY1=118&cropY2=1797
+Rob Walton & family,https://specials-images.forbesimg.com/imageserve/59d50a9e4bbe6f37dd9ff712/416x416.jpg?background=000000&cropX1=244&cropX2=1841&cropY1=60&cropY2=1658
+Steve Ballmer,https://specials-images.forbesimg.com/imageserve/59d50c47a7ea436b47b36d66/416x416.jpg?background=000000&cropX1=553&cropX2=2940&cropY1=322&cropY2=2708
+Amancio Ortega,https://specials-images.forbesimg.com/imageserve/5c76b94131358e35dd27748e/416x416.jpg?background=000000&cropX1=179&cropX2=2232&cropY1=216&cropY2=2269
+Jim Walton & family,https://specials-images.forbesimg.com/imageserve/5c7ef2fea7ea434b351bca5a/416x416.jpg?background=000000&cropX1=49&cropX2=934&cropY1=65&cropY2=951
+Larry Ellison,https://specials-images.forbesimg.com/imageserve/5e8b62cfc095010007bffea0/416x416.jpg?background=000000&cropX1=0&cropX2=4529&cropY1=652&cropY2=5184
+Alice Walton,https://specials-images.forbesimg.com/imageserve/5c7ef270a7ea434b351bca52/416x416.jpg?background=000000&cropX1=232&cropX2=998&cropY1=222&cropY2=988
+Jensen Huang,https://specials-images.forbesimg.com/imageserve/68750a2d250de42ce7c5301b/416x416.jpg?background=000000&cropX1=832&cropX2=2632&cropY1=152&cropY2=1951
+Carlos Slim Helu & family,https://specials-images.forbesimg.com/imageserve/5c76ba144bbe6f24ad99c613/416x416.jpg?background=000000&cropX1=0&cropX2=3005&cropY1=389&cropY2=3395
+Bill Gates,https://specials-images.forbesimg.com/imageserve/62d599ede3ff49f348f9b9b4/416x416.jpg?background=000000&cropX1=155&cropX2=976&cropY1=340&cropY2=1161
+Bernard Arnault & family,https://specials-images.forbesimg.com/imageserve/5dc05518ca425400079c659f/416x416.jpg?background=000000&cropX1=0&cropX2=4000&cropY1=1209&cropY2=5212
+Changpeng Zhao,https://specials-images.forbesimg.com/imageserve/61115ac5b4c5d23845419c4e/416x416.jpg?background=000000&cropX1=0&cropX2=911&cropY1=0&cropY2=911
+Francoise Bettencourt Meyers & family,https://specials-images.forbesimg.com/imageserve/605e26e3c65f7c2596bd3e15/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Michael Bloomberg,https://specials-images.forbesimg.com/imageserve/5c76b4104bbe6f24ad99c35d/416x416.jpg?background=000000&cropX1=165&cropX2=5613&cropY1=321&cropY2=5769
+Mukesh Ambani,https://specials-images.forbesimg.com/imageserve/5c7d7829a7ea434b351ba0b6/416x416.jpg?background=000000&cropX1=206&cropX2=2043&cropY1=250&cropY2=2089
+Thomas Peterffy,https://specials-images.forbesimg.com/imageserve/5d8a5c6218444200084e6532/416x416.jpg?background=000000&cropX1=466&cropX2=1132&cropY1=297&cropY2=962
+Giancarlo Devasini,
+Julia Koch & family,https://specials-images.forbesimg.com/imageserve/6601ce61b79552a97c9e786c/416x416.jpg?background=000000&cropX1=0&cropX2=2583&cropY1=522&cropY2=3106
+Zhang Yiming,https://specials-images.forbesimg.com/imageserve/618e91e427fcd6441f93c0c6/416x416.jpg?background=000000&cropX1=227&cropX2=1294&cropY1=14&cropY2=1080
+Gautam Adani,https://specials-images.forbesimg.com/imageserve/6abbd46a51031ac7abc9fe4f/416x416.jpg?background=000000&cropX1=222&cropX2=1242&cropY1=177&cropY2=1197
+Jeff Yass,https://specials-images.forbesimg.com/imageserve/60649a21472ae5b09dad20b1/416x416.jpg?background=000000&cropX1=3&cropX2=819&cropY1=0&cropY2=816
+Charles Koch & family,https://specials-images.forbesimg.com/imageserve/615c94bd2aac2936a52682d1/416x416.jpg?background=000000&cropX1=286&cropX2=848&cropY1=110&cropY2=672
+Tadashi Yanai & family,https://specials-images.forbesimg.com/imageserve/6a270dc0b83c3d14714e1f9e/416x416.jpg?background=000000&cropX1=1405&cropX2=3346&cropY1=84&cropY2=2024
+Zhong Shanshan,https://specials-images.forbesimg.com/imageserve/60380e390357bc1fbfc0bc32/416x416.jpg?background=000000&cropX1=116&cropX2=1327&cropY1=201&cropY2=1413
+Dieter Schwarz,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Liang Wenfeng,https://specials-images.forbesimg.com/imageserve/67e5dca4efa69302e39783b9/416x416.jpg?background=000000&cropX1=1196&cropX2=2171&cropY1=293&cropY2=1268
+Ken Griffin,https://specials-images.forbesimg.com/imageserve/6247575a5af6af682d503f2f/416x416.jpg?background=000000&cropX1=0&cropX2=1966&cropY1=0&cropY2=1966
+Germán Larrea Mota Velasco & family,https://specials-images.forbesimg.com/imageserve/597a47174bbe6f3eb800b6b8/416x416.jpg?background=000000&cropX1=1901&cropX2=3603&cropY1=368&cropY2=2069
+Aliko Dangote,https://specials-images.forbesimg.com/imageserve/5c33a1554bbe6f7020fb2fd2/416x416.jpg?background=000000&cropX1=865&cropX2=2774&cropY1=206&cropY2=2115
+Eric Schmidt,https://specials-images.forbesimg.com/imageserve/5f4526a6f048a75b8e14e6b2/416x416.jpg?background=000000&cropX1=0&cropX2=3235&cropY1=381&cropY2=3615
+Jacqueline Mars,https://specials-images.forbesimg.com/imageserve/59d50d06a7ea436b47b36d84/416x416.jpg?background=000000&cropX1=147&cropX2=1649&cropY1=377&cropY2=1879
+John Mars,https://specials-images.forbesimg.com/imageserve/5ba41e08a7ea434e4c6948eb/416x416.jpg?background=000000&cropX1=53&cropX2=1401&cropY1=9&cropY2=1357
+Lukas Walton,https://specials-images.forbesimg.com/imageserve/5d89f3c36de3150009a4e5bd/416x416.jpg?background=000000&cropX1=122&cropX2=576&cropY1=26&cropY2=480
+Li Ka-shing,https://specials-images.forbesimg.com/imageserve/65d4c4432a6eece8368e841b/416x416.jpg?background=000000&cropX1=250&cropX2=1494&cropY1=226&cropY2=1471
+Giovanni Ferrero,https://specials-images.forbesimg.com/imageserve/5b11bc5ca7ea436b547f29cb/416x416.jpg?background=000000&cropX1=622&cropX2=1844&cropY1=361&cropY2=1582
+Gianluigi Aponte,https://specials-images.forbesimg.com/imageserve/5e77ceeac7b02d000666de20/416x416.jpg?background=000000&cropX1=1096&cropX2=5302&cropY1=46&cropY2=4249
+Rafaela Aponte-Diamant,
+Stephen Schwarzman,https://specials-images.forbesimg.com/imageserve/5d89f4d318444200084e5265/416x416.jpg?background=000000&cropX1=1911&cropX2=5305&cropY1=26&cropY2=3418
+Mark Mateschitz,https://specials-images.forbesimg.com/imageserve/642b2ae09caa113a6ce1c15e/416x416.jpg?background=000000&cropX1=898&cropX2=3376&cropY1=239&cropY2=2714
+Abigail Johnson,https://specials-images.forbesimg.com/imageserve/6333a5b13de1fff2da377afb/416x416.jpg?background=000000&cropX1=0&cropX2=1077&cropY1=3&cropY2=1080
+Savitri Jindal & family,https://specials-images.forbesimg.com/imageserve/55f77874e4b0ffa7afe4940e/416x416.jpg?background=000000&cropX1=90&cropX2=676&cropY1=53&cropY2=640
+Andreas von Bechtolsheim & family,https://specials-images.forbesimg.com/imageserve/5e761636d8e1ae0007b718e0/416x416.jpg?background=000000&cropX1=240&cropX2=1726&cropY1=407&cropY2=1894
+Masayoshi Son,https://specials-images.forbesimg.com/imageserve/5e8b632801879f000703e485/416x416.jpg?background=000000&cropX1=0&cropX2=4500&cropY1=833&cropY2=5330
+He Xiangjian & family,https://specials-images.forbesimg.com/imageserve/5f88aa3c6e0f7a6ca036fc64/416x416.jpg?background=000000&cropX1=1462&cropX2=2567&cropY1=1200&cropY2=2305
+Alain Wertheimer,https://specials-images.forbesimg.com/imageserve/645d0add2a0a83a54a9aa149/416x416.jpg?background=000000&cropX1=0&cropX2=2730&cropY1=100&cropY2=2831
+Gerard Wertheimer,https://specials-images.forbesimg.com/imageserve/645d02e2c7d39022642796dd/416x416.jpg?background=000000&cropX1=1150&cropX2=4216&cropY1=0&cropY2=3068
+Andrea Pignataro,https://specials-images.forbesimg.com/imageserve/660c251294ad0b108cfcdf06/416x416.jpg?background=000000&cropX1=711&cropX2=2015&cropY1=56&cropY2=1360
+Iris Fontbona & family,https://specials-images.forbesimg.com/imageserve/5c6db2974bbe6f0ec75418f0/416x416.jpg?background=000000&cropX1=124&cropX2=491&cropY1=0&cropY2=367
+Ma Huateng,https://specials-images.forbesimg.com/imageserve/605e23c0f0986f688fbd3e15/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Jean-Louis van der Velde,
+Paolo Ardoino,https://specials-images.forbesimg.com/imageserve/661827e969e40f255f3c6d0a/416x416.jpg?background=000000&cropX1=941&cropX2=1761&cropY1=336&cropY2=1156
+Thomas Frist Jr & family,https://specials-images.forbesimg.com/imageserve/ee825ff539047091cda533423b10d65b/416x416.jpg?background=000000&cropX1=16&cropX2=947&cropY1=153&cropY2=1084
+Alexey Mordashov & family,https://specials-images.forbesimg.com/imageserve/5e87b07fbf94c200067fcf57/416x416.jpg?background=000000&cropX1=1002&cropX2=4157&cropY1=163&cropY2=3318
+Pham Nhat Vuong,https://specials-images.forbesimg.com/imageserve/64e7640cfb10a26d2f4af6bf/416x416.jpg?background=000000&cropX1=389&cropX2=1225&cropY1=106&cropY2=944
+Marilyn Simons & family,https://specials-images.forbesimg.com/imageserve/66fb374ccc56f1359fc8a29f/416x416.jpg?background=000000&cropX1=415&cropX2=1146&cropY1=156&cropY2=886
+Robin Zeng,https://specials-images.forbesimg.com/imageserve/6aeb4a9e7fc7be74f67ddca0/416x416.jpg?background=000000&cropX1=1174&cropX2=2760&cropY1=71&cropY2=1656
+William Ding,https://specials-images.forbesimg.com/imageserve/65496210455fdb2807b461fc/416x416.jpg?background=000000&cropX1=376&cropX2=1713&cropY1=341&cropY2=1679
+Eduardo Saverin,https://specials-images.forbesimg.com/imageserve/6a959a19913f49fe85cf28ad/416x416.jpg?background=000000&cropX1=1245&cropX2=2479&cropY1=149&cropY2=1382
+Peter Thiel,https://specials-images.forbesimg.com/imageserve/5a836fff31358e4955ad6549/416x416.jpg?background=000000&cropX1=234&cropX2=790&cropY1=7&cropY2=563
+Len Blavatnik,https://specials-images.forbesimg.com/imageserve/6accdc6b57d78867e28a23e9/416x416.jpg?background=000000&cropX1=663&cropX2=1432&cropY1=76&cropY2=845
+Idan Ofer,https://specials-images.forbesimg.com/imageserve/5e76cd8010380d0006fbb808/416x416.jpg?background=000000&cropX1=25&cropX2=1096&cropY1=93&cropY2=1164
+Melinda French Gates,https://specials-images.forbesimg.com/imageserve/667c353f73ede9cb9df2aefe/416x416.jpg?background=000000&cropX1=371&cropX2=1022&cropY1=145&cropY2=796
+Eyal Ofer,https://specials-images.forbesimg.com/imageserve/660c1a1c7931863e499fb8c4/416x416.jpg?background=000000&cropX1=137&cropX2=1211&cropY1=52&cropY2=1127
+Henry Samueli,https://specials-images.forbesimg.com/imageserve/5d8aa0fd6de3150009a5030b/416x416.jpg?background=000000&cropX1=376&cropX2=1438&cropY1=38&cropY2=1100
+Elaine Marshall & family,
+Cyrus Poonawalla,https://specials-images.forbesimg.com/imageserve/6345b0f307bca24e9e6bc226/416x416.jpg?background=000000&cropX1=303&cropX2=2284&cropY1=451&cropY2=2434
+Shiv Nadar,https://specials-images.forbesimg.com/imageserve/68e696c624e6cebf6aa2b00a/416x416.jpg?background=000000&cropX1=693&cropX2=1633&cropY1=144&cropY2=1083
+Colin Huang,https://specials-images.forbesimg.com/imageserve/5dc0500b3195ed0007eab3f7/416x416.jpg?background=000000&cropX1=1059&cropX2=3699&cropY1=45&cropY2=2683
+Miriam Adelson & family,https://specials-images.forbesimg.com/imageserve/6488d2e2af4e79d11875c367/416x416.jpg?background=000000&cropX1=741&cropX2=1624&cropY1=351&cropY2=1233
+Vladimir Potanin,https://specials-images.forbesimg.com/imageserve/5e87ae86582b5d00068ce78c/416x416.jpg?background=000000&cropX1=1187&cropX2=4259&cropY1=272&cropY2=3347
+Robert Pera,https://specials-images.forbesimg.com/imageserve/5f1f2df0e0da1e7313d9879a/416x416.jpg?background=000000&cropX1=217&cropX2=1125&cropY1=71&cropY2=980
+Vagit Alekperov,https://specials-images.forbesimg.com/imageserve/62291dbe5c22ffeaf37a7528/416x416.jpg?background=000000&cropX1=232&cropX2=1762&cropY1=83&cropY2=1614
+Lakshmi Mittal,https://specials-images.forbesimg.com/imageserve/6abbd414daffc98555d7deb1/416x416.jpg?background=000000&cropX1=223&cropX2=1091&cropY1=32&cropY2=901
+Chen Tianshi,https://specials-images.forbesimg.com/imageserve/690240ad85f168b25a40e248/416x416.jpg?background=000000&cropX1=316&cropX2=1020&cropY1=54&cropY2=758
+Lyndal Stephens Greth & family,https://specials-images.forbesimg.com/imageserve/66fb2bd596806737569ab7ef/416x416.jpg?background=000000&cropX1=0&cropX2=2143&cropY1=180&cropY2=2323
+David Tepper,https://specials-images.forbesimg.com/imageserve/5f4e9ddf5539e4341ae861af/416x416.jpg?background=000000&cropX1=1423&cropX2=4003&cropY1=121&cropY2=2699
+Leonid Mikhelson & family,https://specials-images.forbesimg.com/imageserve/6229141941920264022edc8a/416x416.jpg?background=000000&cropX1=81&cropX2=3456&cropY1=941&cropY2=4318
+MacKenzie Scott,https://specials-images.forbesimg.com/imageserve/63325f33de0e387de2dd5389/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Reinhold Wuerth & family,https://specials-images.forbesimg.com/imageserve/5e76350710380d0006fbadf8/416x416.jpg?background=000000&cropX1=2132&cropX2=5568&cropY1=0&cropY2=3434
+Stanley Kroenke,https://specials-images.forbesimg.com/imageserve/5d8a620422254b0008e15a49/416x416.jpg?background=000000&cropX1=401&cropX2=2960&cropY1=0&cropY2=2557
+Israel Englander,https://specials-images.forbesimg.com/imageserve/5d8a74d16de3150009a4fafc/416x416.jpg?background=000000&cropX1=0&cropX2=770&cropY1=122&cropY2=892
+Jay Y. Lee,https://specials-images.forbesimg.com/imageserve/69d92071f818bcd1553283ed/416x416.jpg?background=000000&cropX1=141&cropX2=1440&cropY1=78&cropY2=1378
+Dilip Shanghvi,https://specials-images.forbesimg.com/imageserve/68e6977871d3d968e2192572/416x416.jpg?background=000000&cropX1=441&cropX2=1576&cropY1=630&cropY2=1766
+Steve Cohen,https://specials-images.forbesimg.com/imageserve/5a8d946e4bbe6f2652f61ca6/416x416.jpg?background=000000&cropX1=703&cropX2=3292&cropY1=80&cropY2=2667
+Vinod Adani,
+Tom Brown,
+Sam McCandlish,https://specials-images.forbesimg.com/imageserve/6aa860489a31e4f4925b191c/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Rupert Murdoch & family,https://specials-images.forbesimg.com/imageserve/6067bf2f800a3f1324d4c89c/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Christopher Olah,
+Jared Kaplan,https://specials-images.forbesimg.com/imageserve/6aa8608f6697f9812b5948f0/416x416.jpg?background=000000&cropX1=0&cropX2=799&cropY1=1&cropY2=800
+Jack Clark,https://specials-images.forbesimg.com/imageserve/6aa85d546a25e20ef63143c2/416x416.jpg?background=000000&cropX1=14&cropX2=2153&cropY1=334&cropY2=2474
+John Tu,https://specials-images.forbesimg.com/imageserve/a8e97df48d0b22d58aa783577ec6c714/416x416.jpg?background=000000&cropX1=3&cropX2=744&cropY1=63&cropY2=804
+David Sun,https://specials-images.forbesimg.com/imageserve/56dbf33ff9a34972aa0637c95ea9c36b/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=85&cropY2=829
+Daniela Amodei,https://specials-images.forbesimg.com/imageserve/6aa857fa459a6b7bb9b814a3/416x416.jpg?background=000000&cropX1=900&cropX2=1708&cropY1=46&cropY2=854
+Dario Amodei,https://specials-images.forbesimg.com/imageserve/67e5a99215150d428f815232/416x416.jpg?background=000000&cropX1=2&cropX2=1698&cropY1=0&cropY2=1696
+Suleiman Kerimov & family,https://specials-images.forbesimg.com/imageserve/62471d5c3ff014e6ce2b15f6/416x416.jpg?background=000000&cropX1=146&cropX2=2785&cropY1=0&cropY2=2639
+Vladimir Lisin,https://specials-images.forbesimg.com/imageserve/5e77914ec7b02d000666d900/416x416.jpg?background=000000&cropX1=825&cropX2=3235&cropY1=50&cropY2=2459
+Greg Brockman,https://specials-images.forbesimg.com/imageserve/6aa8546b9a31e4f4925b1910/416x416.jpg?background=000000&cropX1=213&cropX2=1797&cropY1=65&cropY2=1649
+Phil Knight & family,https://specials-images.forbesimg.com/imageserve/6488d5874961598251b12f50/416x416.jpg?background=000000&cropX1=598&cropX2=3344&cropY1=0&cropY2=2747
+Chen Jianhua,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Christy Walton,https://specials-images.forbesimg.com/imageserve/f12075ee278b0ce676c90b51cc5e60d6/416x416.jpg?background=000000&cropX1=13&cropX2=744&cropY1=29&cropY2=761
+Prince Alwaleed Bin Talal Alsaud,https://specials-images.forbesimg.com/imageserve/5e779508d8e1ae0007b72f3e/416x416.jpg?background=000000&cropX1=950&cropX2=4271&cropY1=14&cropY2=3334
+Stuart Hoegner,
+Daniel Gilbert,https://specials-images.forbesimg.com/imageserve/5e444fcb112160000621ed4c/416x416.jpg?background=000000&cropX1=0&cropX2=2000&cropY1=307&cropY2=2307
+Emmanuel Besnier,https://specials-images.forbesimg.com/imageserve/5e759e31c7b02d000666c445/416x416.jpg?background=000000&cropX1=283&cropX2=1696&cropY1=1002&cropY2=2414
+Jack Ma,https://specials-images.forbesimg.com/imageserve/69023fd7dbc29e6c2ee6b085/416x416.jpg?background=000000&cropX1=151&cropX2=1610&cropY1=279&cropY2=1737
+Gennady Timchenko,https://specials-images.forbesimg.com/imageserve/622b778d7c4aefebd5cbea11/416x416.jpg?background=000000&cropX1=0&cropX2=2317&cropY1=426&cropY2=2744
+Ernest Garcia II,https://specials-images.forbesimg.com/imageserve/5ba3dab8a7ea434e4c693d17/416x416.jpg?background=000000&cropX1=263&cropX2=600&cropY1=192&cropY2=529
+Torstein Hagen,https://specials-images.forbesimg.com/imageserve/5e7b9a2c15b23e00065239fc/416x416.jpg?background=000000&cropX1=735&cropX2=2850&cropY1=0&cropY2=2114
+Gina Rinehart,https://specials-images.forbesimg.com/imageserve/67aa659166c227f5f4d5062f/416x416.jpg?background=000000&cropX1=102&cropX2=1428&cropY1=416&cropY2=1744
+Vicky Safra & family,
+Diane Hendricks,https://specials-images.forbesimg.com/imageserve/64a853a98e6fe5954491cf23/416x416.jpg?background=000000&cropX1=319&cropX2=1470&cropY1=22&cropY2=1174
+Brett Adcock,https://specials-images.forbesimg.com/imageserve/660c21fad6a07497a1384c08/416x416.jpg?background=000000&cropX1=312&cropX2=1301&cropY1=58&cropY2=1048
+Susanne Klatten,https://specials-images.forbesimg.com/imageserve/605e281e4f49584f571c9c42/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Jerry Jones & family,https://specials-images.forbesimg.com/imageserve/5d8a639e6de3150009a4f883/416x416.jpg?background=000000&cropX1=943&cropX2=2577&cropY1=0&cropY2=1633
+Takemitsu Takizaki,https://specials-images.forbesimg.com/imageserve/5eaa4141ed706b0007e62bd7/416x416.jpg?background=000000&cropX1=1310&cropX2=2754&cropY1=224&cropY2=1667
+Kumar Birla,https://specials-images.forbesimg.com/imageserve/6abbd4dced554e226061ee34/416x416.jpg?background=000000&cropX1=326&cropX2=1250&cropY1=32&cropY2=957
+Stefan Quandt,https://specials-images.forbesimg.com/imageserve/f257c2f96ce1171be43e685e6d8f9fa3/416x416.jpg?background=000000&cropX1=124&cropX2=725&cropY1=92&cropY2=693
+John Fredriksen,https://specials-images.forbesimg.com/imageserve/5e7587f4d8e1ae0007b7161f/416x416.jpg?background=000000&cropX1=169&cropX2=817&cropY1=7&cropY2=655
+Jaan Tallinn,
+Harry Triguboff,https://specials-images.forbesimg.com/imageserve/63ea5408a2141a8698e3c457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1079
+Rick Cohen & family,https://specials-images.forbesimg.com/imageserve/632cd1f8e06f3f48e97d2c34/416x416.jpg?background=000000&cropX1=1133&cropX2=2085&cropY1=255&cropY2=1207
+Stefan Persson,https://specials-images.forbesimg.com/imageserve/5c721cd64bbe6f51818ab844/416x416.jpg?background=000000&cropX1=1176&cropX2=2731&cropY1=522&cropY2=2076
+Stephen Ross,https://specials-images.forbesimg.com/imageserve/6155d324dc08886dde5040d8/416x416.jpg?background=000000&cropX1=811&cropX2=2999&cropY1=83&cropY2=2268
+François Pinault & family,https://specials-images.forbesimg.com/imageserve/5f1eeca8e77f92a058fb1a81/416x416.jpg?background=000000&cropX1=1806&cropX2=3901&cropY1=36&cropY2=2133
+Henry Nicholas III,https://specials-images.forbesimg.com/imageserve/5f49795b4ab4bd09fe628b58/416x416.jpg?background=000000&cropX1=208&cropX2=1476&cropY1=88&cropY2=1355
+Zheng Shuliang & family,https://specials-images.forbesimg.com/imageserve/6724f9cdf203631b720a86fe/416x416.jpg?background=000000&cropX1=2&cropX2=800&cropY1=1&cropY2=799
+John Doerr,https://specials-images.forbesimg.com/imageserve/5c9d17e74bbe6f277fd241e6/416x416.jpg?background=000000&cropX1=151&cropX2=1830&cropY1=6&cropY2=1685
+Michael Platt,https://specials-images.forbesimg.com/imageserve/5c726aa34bbe6f51818abcd5/416x416.jpg?background=000000&cropX1=1450&cropX2=3510&cropY1=309&cropY2=2368
+Andrey Melnichenko & family,https://specials-images.forbesimg.com/imageserve/5c7eb6524bbe6f42abffe4ca/416x416.jpg?background=000000&cropX1=665&cropX2=2917&cropY1=100&cropY2=2353
+Qin Yinglin,https://specials-images.forbesimg.com/imageserve/6aeb4d7a1d38561eac0634a4/416x416.jpg?background=000000&cropX1=559&cropX2=1499&cropY1=0&cropY2=939
+Nancy Walton Laurie,https://specials-images.forbesimg.com/imageserve/669e75a291732d69b35c2ab2/416x416.jpg?background=000000&cropX1=0&cropX2=370&cropY1=21&cropY2=392
+Lei Jun,https://specials-images.forbesimg.com/imageserve/6aeb4b249cbb97a405694342/416x416.jpg?background=000000&cropX1=671&cropX2=1272&cropY1=246&cropY2=848
+Dang Yanbao,https://specials-images.forbesimg.com/imageserve/6182bfc1fb85e417104d179a/416x416.jpg?background=000000&cropX1=1515&cropX2=2926&cropY1=166&cropY2=1576
+Todd Graves,https://specials-images.forbesimg.com/imageserve/661036f84ba410f780e6ff8c/416x416.jpg?background=000000&cropX1=1086&cropX2=1758&cropY1=39&cropY2=711
+Donald Bren,https://specials-images.forbesimg.com/imageserve/5d9b6d9867dd830006a2db41/416x416.jpg?background=000000&cropX1=513&cropX2=1983&cropY1=80&cropY2=1551
+Alexander Karp,https://specials-images.forbesimg.com/imageserve/67604f9532a49a6580ba2826/416x416.jpg?background=000000&cropX1=137&cropX2=1882&cropY1=132&cropY2=1875
+Jorge Paulo Lemann & family,https://specials-images.forbesimg.com/imageserve/5c6cc0bfa7ea437e33f375c1/416x416.jpg?background=000000&cropX1=1589&cropX2=3189&cropY1=0&cropY2=1599
+Arthur Dantchik,
+Philip Anschutz,https://specials-images.forbesimg.com/imageserve/5efa16915f1126000639e990/416x416.jpg?background=000000&cropX1=522&cropX2=4000&cropY1=840&cropY2=4320
+Nathan Kirsh,https://specials-images.forbesimg.com/imageserve/5e77c1dad8e1ae0007b73529/416x416.jpg?background=000000&cropX1=0&cropX2=2666&cropY1=320&cropY2=2989
+Harold Hamm & family,https://specials-images.forbesimg.com/imageserve/5d8a634322254b0008e15a64/416x416.jpg?background=000000&cropX1=880&cropX2=1549&cropY1=0&cropY2=668
+Murali Divi & family,https://specials-images.forbesimg.com/imageserve/5c79ad2d31358e35dd27cd1a/416x416.jpg?background=000000&cropX1=1161&cropX2=2628&cropY1=804&cropY2=2271
+Ray Dalio,https://specials-images.forbesimg.com/imageserve/5ac959f74bbe6f2310f1e05c/416x416.jpg?background=000000&cropX1=657&cropX2=3206&cropY1=80&cropY2=2627
+Jason Chang,https://specials-images.forbesimg.com/imageserve/5fc2a1468e3fa5f7e688c992791f5e72/416x416.jpg?background=000000&cropX1=26&cropX2=698&cropY1=102&cropY2=774
+Nik Storonsky,https://specials-images.forbesimg.com/imageserve/5e7781e910380d0006fbbec0/416x416.jpg?background=000000&cropX1=565&cropX2=3221&cropY1=11&cropY2=2667
+Wang Chuanfu,https://specials-images.forbesimg.com/imageserve/6902404b2ffc12e03e0d702e/416x416.jpg?background=000000&cropX1=201&cropX2=1643&cropY1=58&cropY2=1500
+Zhong Huijuan,https://specials-images.forbesimg.com/imageserve/5e9f5b3df0b8cf0006295fec/416x416.jpg?background=000000&cropX1=1080&cropX2=1674&cropY1=936&cropY2=1530
+Jan Koum,https://specials-images.forbesimg.com/imageserve/5d8a61aa22254b0008e15a3f/416x416.jpg?background=000000&cropX1=46&cropX2=1310&cropY1=63&cropY2=1329
+Marc Andreessen,https://specials-images.forbesimg.com/imageserve/5c9d179331358e79cabff237/416x416.jpg?background=000000&cropX1=531&cropX2=2520&cropY1=9&cropY2=1996
+Renata Kellnerova & family,
+Robert Duggan,https://specials-images.forbesimg.com/imageserve/66918f2a02c6888a8f03c779/416x416.jpg?background=000000&cropX1=167&cropX2=568&cropY1=20&cropY2=421
+Ben Horowitz,https://specials-images.forbesimg.com/imageserve/550af12de4b096f94fa57775/416x416.jpg?background=000000&cropX1=11&cropX2=744&cropY1=98&cropY2=831
+Charlene de Carvalho-Heineken & family,https://specials-images.forbesimg.com/imageserve/5e76fd5fd8e1ae0007b72836/416x416.jpg?background=000000&cropX1=40&cropX2=1122&cropY1=61&cropY2=1144
+Edwin Chen,https://specials-images.forbesimg.com/imageserve/68e3f4a2b481719999b5b19c/416x416.jpg?background=000000&cropX1=7&cropX2=3699&cropY1=281&cropY2=3975
+John Menard Jr,https://specials-images.forbesimg.com/imageserve/5f0f870a933def00067666de/416x416.jpg?background=000000&cropX1=223&cropX2=1909&cropY1=133&cropY2=1820
+Beate Heister,
+Karl Albrecht Jr. & family,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Eric Smidt,https://specials-images.forbesimg.com/imageserve/6a95b04760c340b123f1f06b/416x416.jpg?background=000000&cropX1=40&cropX2=1842&cropY1=131&cropY2=1932
+Huang Shilin,https://specials-images.forbesimg.com/imageserve/6724f66a677dfa37e85e605f/416x416.jpg?background=000000&cropX1=2&cropX2=800&cropY1=2&cropY2=800
+John Collison,https://specials-images.forbesimg.com/imageserve/5e76c91ed8e1ae0007b725d7/416x416.jpg?background=000000&cropX1=389&cropX2=1167&cropY1=132&cropY2=910
+Patrick Collison,https://specials-images.forbesimg.com/imageserve/619e651e6b47f0c29e025b72/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Enrique Razon Jr.,https://specials-images.forbesimg.com/imageserve/64cbd17ca2ba31d32cc6f9a3/416x416.jpg?background=000000&cropX1=531&cropX2=1354&cropY1=17&cropY2=840
+Kwong Siu-hing,https://specials-images.forbesimg.com/imageserve/603522f7a9db4e55a215df75/416x416.jpg?background=000000&cropX1=144&cropX2=656&cropY1=1&cropY2=513
+Yu Yong,https://specials-images.forbesimg.com/imageserve/6724fbb693c9f0eb0822547c/416x416.jpg?background=000000&cropX1=2&cropX2=797&cropY1=5&cropY2=800
+Hussain Sajwani,https://specials-images.forbesimg.com/imageserve/603d60e6d1100129fa70b050/416x416.jpg?background=000000&cropX1=382&cropX2=1181&cropY1=216&cropY2=1015
+Uday Kotak,https://specials-images.forbesimg.com/imageserve/652572b911abb7271c0656fe/416x416.jpg?background=000000&cropX1=1401&cropX2=3921&cropY1=88&cropY2=2607
+Antonio Gracias,https://specials-images.forbesimg.com/imageserve/6aa85656ed0322708a8755b4/416x416.jpg?background=000000&cropX1=1144&cropX2=2203&cropY1=30&cropY2=1088
+James Ratcliffe,https://specials-images.forbesimg.com/imageserve/5c726a0f31358e35dd2701e3/416x416.jpg?background=000000&cropX1=715&cropX2=2215&cropY1=115&cropY2=1614
+Theo Albrecht Jr & family,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Mikhail Fridman,https://specials-images.forbesimg.com/imageserve/622a4eacebc226db357a752a/416x416.jpg?background=000000&cropX1=228&cropX2=1253&cropY1=0&cropY2=1025
+Dhanin Chearavanont,https://specials-images.forbesimg.com/imageserve/64a6e56a5b21dc15ce4c321c/416x416.jpg?background=000000&cropX1=5&cropX2=1894&cropY1=0&cropY2=1889
+Josh Kushner,https://specials-images.forbesimg.com/imageserve/6a0f45d5d12245048dc995e7/416x416.jpg?background=000000&cropX1=491&cropX2=1572&cropY1=156&cropY2=1238
+Peter Mallouk,https://specials-images.forbesimg.com/imageserve/6aa84b1b9a31e4f4925b1903/416x416.jpg?background=000000&cropX1=343&cropX2=1469&cropY1=377&cropY2=1504
+Ludwig Merckle,https://specials-images.forbesimg.com/imageserve/58a1dd824bbe6f0e5586a942/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=256&cropY2=1000
+Edward Johnson IV,
+Shahid Khan,https://specials-images.forbesimg.com/imageserve/6aabfc3c2225a67ec9023537/416x416.jpg?background=000000&cropX1=857&cropX2=3153&cropY1=143&cropY2=2437
+Kushal Pal Singh,https://specials-images.forbesimg.com/imageserve/56ca6a42e4b062f6b59a3447/416x416.jpg?background=000000&cropX1=8&cropX2=744&cropY1=232&cropY2=968
+Laurene Powell Jobs,https://specials-images.forbesimg.com/imageserve/5d8e17856c7c8f0009907ebd/416x416.jpg?background=000000&cropX1=217&cropX2=1524&cropY1=0&cropY2=1308
+Johann Rupert & family,https://specials-images.forbesimg.com/imageserve/5e77abf210380d0006fbc437/416x416.jpg?background=000000&cropX1=69&cropX2=901&cropY1=177&cropY2=1009
+Jaime Gilinski Bacal,https://specials-images.forbesimg.com/imageserve/4f07d582150616600588bf39ab92e054/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=66&cropY2=810
+Ralph Lauren & family,https://specials-images.forbesimg.com/imageserve/5f4d624c9203e6bccfc46e87/416x416.jpg?background=000000&cropX1=1084&cropX2=2223&cropY1=371&cropY2=1511
+Sarath Ratanavadi,https://specials-images.forbesimg.com/imageserve/6863fb67c048d4c3b9daafa2/416x416.jpg?background=000000&cropX1=348&cropX2=994&cropY1=298&cropY2=945
+Wang Wei,https://specials-images.forbesimg.com/imageserve/6902420314aab20d2b740f5e/416x416.jpg?background=000000&cropX1=55&cropX2=1136&cropY1=0&cropY2=1080
+Anders Holch Povlsen,https://specials-images.forbesimg.com/imageserve/5e75908fc7b02d000666c3be/416x416.jpg?background=000000&cropX1=329&cropX2=1870&cropY1=44&cropY2=1585
+George Kaiser,https://specials-images.forbesimg.com/imageserve/5ba439ef31358e5690cd9d73/416x416.jpg?background=000000&cropX1=2031&cropX2=5125&cropY1=15&cropY2=3107
+Adam Foroughi,https://specials-images.forbesimg.com/imageserve/66cf593d5bf6b6d6d4ab3206/416x416.jpg?background=000000&cropX1=231&cropX2=823&cropY1=14&cropY2=606
+Peter Woo,https://specials-images.forbesimg.com/imageserve/620d2693995b45d70b8590b0/416x416.jpg?background=000000&cropX1=806&cropX2=1851&cropY1=642&cropY2=1687
+Robert Kraft,https://specials-images.forbesimg.com/imageserve/64a85309b1ebfd68d09b888d/416x416.jpg?background=000000&cropX1=0&cropX2=898&cropY1=318&cropY2=1219
+Andrew Forrest & family,https://specials-images.forbesimg.com/imageserve/65ca49b8ad26e48437eb62c6/416x416.jpg?background=000000&cropX1=224&cropX2=890&cropY1=0&cropY2=666
+Ken Fisher,https://specials-images.forbesimg.com/imageserve/59dbd16931358e542c038093/416x416.jpg?background=000000&cropX1=119&cropX2=540&cropY1=34&cropY2=455
+R. Budi Hartono,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Ann Walton Kroenke,https://specials-images.forbesimg.com/imageserve/5ba4d59031358e5690cda47f/416x416.jpg?background=000000&cropX1=21&cropX2=1217&cropY1=133&cropY2=1329
+Sunil Mittal,https://specials-images.forbesimg.com/imageserve/68e69504d678f93a6fd3b32e/416x416.jpg?background=000000&cropX1=343&cropX2=2458&cropY1=259&cropY2=2374
+Lu Xiangyang,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Jay Chaudhry,https://specials-images.forbesimg.com/imageserve/5d8ae32622254b0008e1654d/416x416.jpg?background=000000&cropX1=411&cropX2=2457&cropY1=549&cropY2=2596
+Liu Yongxing,https://specials-images.forbesimg.com/imageserve/5a05f5144bbe6f37dda229ca/416x416.jpg?background=000000&cropX1=543&cropX2=2975&cropY1=49&cropY2=2479
+Jeffery Hildebrand,https://specials-images.forbesimg.com/imageserve/5d8addf818444200084e726c/416x416.jpg?background=000000&cropX1=802&cropX2=1319&cropY1=710&cropY2=1228
+James Dyson,https://specials-images.forbesimg.com/imageserve/5e77f331d8e1ae0007b738e9/416x416.jpg?background=000000&cropX1=477&cropX2=2227&cropY1=59&cropY2=1808
+Leon Black,https://specials-images.forbesimg.com/imageserve/5d8a65cc22254b0008e15ad5/416x416.jpg?background=000000&cropX1=679&cropX2=1781&cropY1=23&cropY2=1124
+Georg Schaeffler,https://specials-images.forbesimg.com/imageserve/5e762609c7b02d000666c810/416x416.jpg?background=000000&cropX1=605&cropX2=1884&cropY1=0&cropY2=1279
+Elizabeth Johnson,
+J. Christopher Reyes,https://specials-images.forbesimg.com/imageserve/033ba8ea1f4e0697e1ca957753400dc9/416x416.jpg?background=000000&cropX1=35&cropX2=698&cropY1=3&cropY2=667
+Jude Reyes,
+Radhakishan Damani,
+Friedhelm Loh,https://specials-images.forbesimg.com/imageserve/5e76256710380d0006fbacf3/416x416.jpg?background=000000&cropX1=359&cropX2=1453&cropY1=0&cropY2=1092
+Xavier Niel & family,https://specials-images.forbesimg.com/imageserve/5e75a6c2d8e1ae0007b716d8/416x416.jpg?background=000000&cropX1=1022&cropX2=3225&cropY1=122&cropY2=2324
+Joseph Lau,https://specials-images.forbesimg.com/imageserve/65d4c5dda401ff9cf4b74438/416x416.jpg?background=000000&cropX1=583&cropX2=1313&cropY1=100&cropY2=830
+George Roberts,https://specials-images.forbesimg.com/imageserve/5d8a8a0b6de3150009a500b5/416x416.jpg?background=000000&cropX1=743&cropX2=1994&cropY1=9&cropY2=1259
+Alisher Usmanov,https://specials-images.forbesimg.com/imageserve/607a044ee9910fe868a69505/416x416.jpg?background=000000&cropX1=183&cropX2=812&cropY1=23&cropY2=651
+Wang Liping & family,https://specials-images.forbesimg.com/imageserve/6725006e5f4e9e8ea36f7cd7/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800
+Daniel Ek,https://specials-images.forbesimg.com/imageserve/619e6309d734b7239959f54f/416x416.jpg?background=000000&cropX1=607&cropX2=2136&cropY1=186&cropY2=1716
+Wang Xingxing,
+Pierre Omidyar,https://specials-images.forbesimg.com/imageserve/5f11f5931c59f70008546278/416x416.jpg?background=000000&cropX1=317&cropX2=854&cropY1=226&cropY2=763
+Arthur Blank,https://specials-images.forbesimg.com/imageserve/5d8a8cc56de3150009a50133/416x416.jpg?background=000000&cropX1=310&cropX2=4009&cropY1=16&cropY2=3712
+Dmitri Bukhman,https://specials-images.forbesimg.com/imageserve/5e77f0e6c7b02d000666e1b2/416x416.jpg?background=000000&cropX1=64&cropX2=671&cropY1=19&cropY2=626
+Igor Bukhman,https://specials-images.forbesimg.com/imageserve/62475447958a861c14859098/416x416.jpg?background=000000&cropX1=0&cropX2=1743&cropY1=0&cropY2=1743
+Hasso Plattner & family,https://specials-images.forbesimg.com/imageserve/5e762726d8e1ae0007b71a6b/416x416.jpg?background=000000&cropX1=1757&cropX2=3583&cropY1=0&cropY2=1827
+Terry Gou,https://specials-images.forbesimg.com/imageserve/6a270f34920dee4b3aa63c49/416x416.jpg?background=000000&cropX1=564&cropX2=1506&cropY1=168&cropY2=1110
+Richard Kinder,https://specials-images.forbesimg.com/imageserve/5c76d0e4a7ea43100043cdf2/416x416.jpg?background=000000&cropX1=995&cropX2=3185&cropY1=56&cropY2=2245
+Martin Lorentzon,https://specials-images.forbesimg.com/imageserve/5e77c832c7b02d000666ddee/416x416.jpg?background=000000&cropX1=337&cropX2=4121&cropY1=242&cropY2=4024
+Charles Schwab,https://specials-images.forbesimg.com/imageserve/5d8a66976de3150009a4f8e6/416x416.jpg?background=000000&cropX1=1827&cropX2=4378&cropY1=8&cropY2=2557
+Zhou Qunfei & family,https://specials-images.forbesimg.com/imageserve/6aeb51017fc7be74f67ddca2/416x416.jpg?background=000000&cropX1=322&cropX2=1484&cropY1=5&cropY2=1166
+Gong Hongjia & family,https://specials-images.forbesimg.com/imageserve/5f89c0f2bea0bbe373992b7f/416x416.jpg?background=000000&cropX1=820&cropX2=1800&cropY1=631&cropY2=1612
+Sandra Ortega Mera,https://specials-images.forbesimg.com/imageserve/cf7804ae82275751814f94dc5378387a/416x416.jpg?background=000000&cropX1=31&cropX2=648&cropY1=15&cropY2=632
+George Kurtz,https://specials-images.forbesimg.com/imageserve/5e5eec877d6f2600068e9a81/416x416.jpg?background=000000&cropX1=1192&cropX2=3840&cropY1=2641&cropY2=5291
+Wang Weixiu & family,https://specials-images.forbesimg.com/imageserve/67250cfc37fcfbc89abf0fae/416x416.jpg?background=000000&cropX1=1&cropX2=799&cropY1=2&cropY2=800
+Charles Ergen,https://specials-images.forbesimg.com/imageserve/5f4e9b86504b236199de396e/416x416.jpg?background=000000&cropX1=655&cropX2=2985&cropY1=0&cropY2=2328
+Dan Friedkin,https://specials-images.forbesimg.com/imageserve/5d8ad21f22254b0008e1646d/416x416.jpg?background=000000&cropX1=874&cropX2=2968&cropY1=508&cropY2=2604
+Li Shuirong & family,https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Alejandro Baillères Gual & family,https://specials-images.forbesimg.com/imageserve/62443652a45fa465e7b19281/416x416.jpg?background=000000&cropX1=1765&cropX2=2862&cropY1=434&cropY2=1530
+Barry Lam,https://specials-images.forbesimg.com/imageserve/56cc32c1e4b062f6b59a4fdd/416x416.jpg?background=000000&cropX1=81&cropX2=596&cropY1=118&cropY2=634
+Michael Sabel,https://specials-images.forbesimg.com/imageserve/68c05be45406b448f99637c6/416x416.jpg?background=000000&cropX1=355&cropX2=1610&cropY1=43&cropY2=1297
+Robert Pender,https://specials-images.forbesimg.com/imageserve/68c05da18b02ba02bde9d34f/416x416.jpg?background=000000&cropX1=40&cropX2=2504&cropY1=132&cropY2=2603
+David Reuben,https://specials-images.forbesimg.com/imageserve/5e77ef2bc7b02d000666e18c/416x416.jpg?background=000000&cropX1=67&cropX2=1744&cropY1=3&cropY2=1680
+Simon Reuben,https://specials-images.forbesimg.com/imageserve/5e77f9a510380d0006fbc995/416x416.jpg?background=000000&cropX1=922&cropX2=2645&cropY1=72&cropY2=1796
+Brad Jacobs,https://specials-images.forbesimg.com/imageserve/5d92021b6de3150009a58b52/416x416.jpg?background=000000&cropX1=525&cropX2=1914&cropY1=812&cropY2=2203
+Tilman Fertitta,https://specials-images.forbesimg.com/imageserve/6aa84c769a9d13f276a2d5ba/416x416.jpg?background=000000&cropX1=1790&cropX2=2638&cropY1=396&cropY2=1243
+Brian Chesky,https://specials-images.forbesimg.com/imageserve/5d8ac4ab22254b0008e16383/416x416.jpg?background=000000&cropX1=719&cropX2=3126&cropY1=857&cropY2=3266
+Henry Kravis,https://specials-images.forbesimg.com/imageserve/5f4d5f43aea06441f4b331d6/416x416.jpg?background=000000&cropX1=290&cropX2=1212&cropY1=152&cropY2=1074
+Eric Li,https://specials-images.forbesimg.com/imageserve/69024198a0a2a4f9d2933da7/416x416.jpg?background=000000&cropX1=129&cropX2=1047&cropY1=7&cropY2=925
+Vikram Lal & family,https://specials-images.forbesimg.com/imageserve/652573bee77af2ae13ff5846/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=48&cropY2=792
+Marijke Mars,
+Pamela Mars,https://specials-images.forbesimg.com/imageserve/5c891b0231358e35dd28dcf5/416x416.jpg?background=000000&cropX1=408&cropX2=734&cropY1=64&cropY2=390
+Valerie Mars,https://specials-images.forbesimg.com/imageserve/5d8a6ef16de3150009a4fa7c/416x416.jpg?background=000000&cropX1=3&cropX2=422&cropY1=4&cropY2=423
+Victoria Mars,https://specials-images.forbesimg.com/imageserve/59d593da4bbe6f37dda0048f/416x416.jpg?background=000000&cropX1=0&cropX2=682&cropY1=82&cropY2=764
+David Velez & family,https://specials-images.forbesimg.com/imageserve/60638457e39799801c5746a7/416x416.jpg?background=000000&cropX1=20&cropX2=1334&cropY1=129&cropY2=1443
+Antonia Ax:son Johnson & family,https://specials-images.forbesimg.com/imageserve/5c721c55a7ea431000435142/416x416.jpg?background=000000&cropX1=624&cropX2=2349&cropY1=0&cropY2=1724
+Ivan Glasenberg,https://specials-images.forbesimg.com/imageserve/5e77d02310380d0006fbc6b6/416x416.jpg?background=000000&cropX1=1345&cropX2=4926&cropY1=255&cropY2=3840
+Tobi Lutke,https://specials-images.forbesimg.com/imageserve/65e8c56a05c1e4c93a490920/416x416.jpg?background=000000&cropX1=451&cropX2=2685&cropY1=297&cropY2=2530
+Sherry Brydson,
+David Steward,https://specials-images.forbesimg.com/imageserve/67605d074446df854f71c662/416x416.jpg?background=000000&cropX1=135&cropX2=1497&cropY1=191&cropY2=1554
+Jimmy Haslam,https://specials-images.forbesimg.com/imageserve/5f49268c96e697d1cc58e43a/416x416.jpg?background=000000&cropX1=165&cropX2=2860&cropY1=5&cropY2=2700
+Robert Kuok,https://specials-images.forbesimg.com/imageserve/5c70f2834bbe6f79c547439c/416x416.jpg?background=000000&cropX1=86&cropX2=2585&cropY1=350&cropY2=2851
+Josh Harris,https://specials-images.forbesimg.com/imageserve/5d8ab5026de3150009a50431/416x416.jpg?background=000000&cropX1=743&cropX2=3412&cropY1=0&cropY2=2667
+Micky Arison & family,https://specials-images.forbesimg.com/imageserve/5d8a649a22254b0008e15a7a/416x416.jpg?background=000000&cropX1=306&cropX2=2019&cropY1=4&cropY2=1716
+Abdulsamad Rabiu,https://specials-images.forbesimg.com/imageserve/5ffe1cf7e7d384abb660e55e/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Wang Laisheng,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Zhang Zhidong,https://specials-images.forbesimg.com/imageserve/5bcf8eec31358e5b4334465b/416x416.jpg?background=000000&cropX1=249&cropX2=943&cropY1=98&cropY2=793
+Francesco Gaetano Caltagirone,https://specials-images.forbesimg.com/imageserve/5e76d3f1c7b02d000666d2fc/416x416.jpg?background=000000&cropX1=865&cropX2=2685&cropY1=125&cropY2=1946
+Bubba Cathy,https://specials-images.forbesimg.com/imageserve/5601a7bae4b0ffa7afe4f31b/416x416.jpg?background=000000&cropX1=5&cropX2=744&cropY1=2&cropY2=742
+Dan Cathy,https://specials-images.forbesimg.com/imageserve/5601a7fbe4b0ffa7afe4f321/416x416.jpg?background=000000&cropX1=27&cropX2=678&cropY1=21&cropY2=672
+Trudy Cathy White,
+Nathan Blecharczyk,https://specials-images.forbesimg.com/imageserve/5d8ac4346de3150009a50571/416x416.jpg?background=000000&cropX1=1760&cropX2=3926&cropY1=172&cropY2=2339
+Viatcheslav Kantor,https://specials-images.forbesimg.com/imageserve/62471e214fd8b86f962b15f6/416x416.jpg?background=000000&cropX1=0&cropX2=1018&cropY1=516&cropY2=1534
+Andrew Beal,https://specials-images.forbesimg.com/imageserve/572275fc31358e1869e2bbb5/416x416.jpg?background=000000&cropX1=23&cropX2=651&cropY1=24&cropY2=652
+Jim Pattison,https://specials-images.forbesimg.com/imageserve/5e74463d2a573300068fcd8d/416x416.jpg?background=000000&cropX1=411&cropX2=2016&cropY1=97&cropY2=1702
+Christopher Hohn,https://specials-images.forbesimg.com/imageserve/5c7273624bbe6f51818abd52/416x416.jpg?background=000000&cropX1=263&cropX2=1878&cropY1=304&cropY2=1921
+Wang Laichun,https://specials-images.forbesimg.com/imageserve/6aeb524350dd17c9fcb8e43c/416x416.jpg?background=000000&cropX1=61&cropX2=578&cropY1=37&cropY2=554
+Ken Langone,https://specials-images.forbesimg.com/imageserve/5f497ada09427da3f7707f50/416x416.jpg?background=000000&cropX1=1020&cropX2=2530&cropY1=718&cropY2=2227
+Pierre Chen,https://specials-images.forbesimg.com/imageserve/56cc361be4b062f6b59a4fe9/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=211&cropY2=955
+Terrence Pegula,https://specials-images.forbesimg.com/imageserve/5d8a9e3022254b0008e16181/416x416.jpg?background=000000&cropX1=0&cropX2=3110&cropY1=24&cropY2=3132
+Michael Dorrell,
+Michael Rubin,https://specials-images.forbesimg.com/imageserve/67ec413e45b2db3ea5d64b54/416x416.jpg?background=000000&cropX1=122&cropX2=2740&cropY1=138&cropY2=2756
+Antony Ressler,https://specials-images.forbesimg.com/imageserve/5f036214a694dd0006422271/416x416.jpg?background=000000&cropX1=227&cropX2=1655&cropY1=30&cropY2=1457
+Carrie Perrodo & family,https://specials-images.forbesimg.com/imageserve/5ed4563bce65aef57ded29dc3a87eea7/416x416.jpg?background=000000&cropX1=2&cropX2=709&cropY1=5&cropY2=712
+Orlando Bravo,https://specials-images.forbesimg.com/imageserve/651c892b7ccfc59471da164f/416x416.jpg?background=000000&cropX1=291&cropX2=1674&cropY1=0&cropY2=1383
+John Malone,https://specials-images.forbesimg.com/imageserve/5d8a6f7622254b0008e15c5a/416x416.jpg?background=000000&cropX1=184&cropX2=2173&cropY1=13&cropY2=2000
+Alexander Gerko,
+Roger Penske,https://specials-images.forbesimg.com/imageserve/632e0a2ba6e11770e344b126/416x416.jpg?background=000000&cropX1=932&cropX2=1552&cropY1=230&cropY2=850
+Charoen Sirivadhanabhakdi & family,https://specials-images.forbesimg.com/imageserve/60d9ed504bb9397d72570f0a/416x416.jpg?background=000000&cropX1=0&cropX2=600&cropY1=0&cropY2=600
+Ramzi Musallam,https://specials-images.forbesimg.com/imageserve/66fc020a1cbaf70fad8c636b/416x416.jpg?background=000000&cropX1=73&cropX2=1301&cropY1=71&cropY2=1299
+Zhu Yi,https://specials-images.forbesimg.com/imageserve/6aeca53d50f01f20e5deac15/416x416.jpg?background=000000&cropX1=760&cropX2=1911&cropY1=327&cropY2=1479
+Douglas Leone,https://specials-images.forbesimg.com/imageserve/5e907d342b720000076d9406/416x416.jpg?background=000000&cropX1=910&cropX2=2570&cropY1=200&cropY2=1859
+Zhu Yiming,https://specials-images.forbesimg.com/imageserve/6aeb516d53bc5f8b88d145eb/416x416.jpg?background=000000&cropX1=2617&cropX2=3373&cropY1=882&cropY2=1637
+Hamdi Ulukaya,https://specials-images.forbesimg.com/imageserve/5e77e12210380d0006fbc828/416x416.jpg?background=000000&cropX1=303&cropX2=2947&cropY1=23&cropY2=2667
+Li Xiting,https://specials-images.forbesimg.com/imageserve/61114d1ee2a2505345419c4e/416x416.jpg?background=000000&cropX1=0&cropX2=949&cropY1=0&cropY2=950
+Joseph Tsai,https://specials-images.forbesimg.com/imageserve/67be4bab704990dc451c69cc/416x416.jpg?background=000000&cropX1=115&cropX2=1006&cropY1=637&cropY2=1529
+Randa Duncan Williams,https://specials-images.forbesimg.com/imageserve/08e1b96a529223a3ac25ca9a21cc8092/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=61&cropY2=805
+Ernesto Bertarelli,https://specials-images.forbesimg.com/imageserve/5e77cdaad8e1ae0007b7364f/416x416.jpg?background=000000&cropX1=906&cropX2=2274&cropY1=354&cropY2=1721
+Anthony Pratt,https://specials-images.forbesimg.com/imageserve/65ca4afebb8e952eca596533/416x416.jpg?background=000000&cropX1=160&cropX2=729&cropY1=34&cropY2=602
+Francine von Finck & family,
+Dannine Avara,
+Milane Frantz,https://specials-images.forbesimg.com/imageserve/087ea54ecfa62609c6cafe4bd4410588/416x416.jpg?background=000000&cropX1=1&cropX2=548&cropY1=9&cropY2=556
+Charles Butt,https://specials-images.forbesimg.com/imageserve/633f36069877ef2945de06ab/416x416.jpg?background=000000&cropX1=101&cropX2=966&cropY1=22&cropY2=886
+Pei Zhenhua,https://specials-images.forbesimg.com/imageserve/6724fd2e068e56b31f39b825/416x416.jpg?background=000000&cropX1=2&cropX2=800&cropY1=1&cropY2=799
+Finn Rausing,https://specials-images.forbesimg.com/imageserve/58a285984bbe6f0e5586bbff/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=61&cropY2=805
+Ernest Garcia III,https://specials-images.forbesimg.com/imageserve/62546f356d7d243c9c6cbc7c/416x416.jpg?background=000000&cropX1=187&cropX2=2015&cropY1=91&cropY2=1920
+Jorn Rausing,https://specials-images.forbesimg.com/imageserve/58a2883b31358e1a35ab540d/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=50&cropY2=794
+Kirsten Rausing,https://specials-images.forbesimg.com/imageserve/58a2898531358e1a35ab5427/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=0&cropY2=743
+Charlie Mills,https://specials-images.forbesimg.com/imageserve/69af131349c6d4923c169b3d/416x416.jpg?background=000000&cropX1=435&cropX2=1887&cropY1=192&cropY2=1644
+Gayle Benson,https://specials-images.forbesimg.com/imageserve/6488c9622fc379355c7d5722/416x416.jpg?background=000000&cropX1=87&cropX2=1732&cropY1=8&cropY2=1653
+Andreas Struengmann & family,https://specials-images.forbesimg.com/imageserve/6a78176d9c8ceafa3994533f92281f82/416x416.jpg?background=000000&cropX1=61&cropX2=553&cropY1=4&cropY2=496
+Thomas Struengmann & family,https://specials-images.forbesimg.com/imageserve/5a7e557831358e4955ad137a/416x416.jpg?background=000000&cropX1=0&cropX2=2573&cropY1=5&cropY2=2580
+Wang Ning & family,https://specials-images.forbesimg.com/imageserve/606c82db99e962b0d731e4a3/416x416.jpg?background=000000&cropX1=585&cropX2=2019&cropY1=265&cropY2=1700
+Ravi Jaipuria,https://specials-images.forbesimg.com/imageserve/68e6994fbd67526e968398eb/416x416.jpg?background=000000&cropX1=300&cropX2=1740&cropY1=74&cropY2=1515
+Scott Duncan,
+Sun Piaoyang,https://specials-images.forbesimg.com/imageserve/5bcf9178a7ea43705914d65b/416x416.jpg?background=000000&cropX1=724&cropX2=3557&cropY1=0&cropY2=2832
+Mikhail Prokhorov,https://specials-images.forbesimg.com/imageserve/6229148ba4b9db39c42edc8a/416x416.jpg?background=000000&cropX1=965&cropX2=3404&cropY1=200&cropY2=2639
+Robert F. Smith,https://specials-images.forbesimg.com/imageserve/6996192e40f21f6905c2329f/416x416.jpg?background=000000&cropX1=367&cropX2=1678&cropY1=628&cropY2=1938
+Juan Roig,https://specials-images.forbesimg.com/imageserve/5e77be9b10380d0006fbc5c4/416x416.jpg?background=000000&cropX1=483&cropX2=2323&cropY1=258&cropY2=2097
+Mike Cannon-Brookes,https://specials-images.forbesimg.com/imageserve/67aa660c09e22c40be7575fa/416x416.jpg?background=000000&cropX1=871&cropX2=3260&cropY1=5&cropY2=2392
+Magdalena Martullo-Blocher,https://specials-images.forbesimg.com/imageserve/5e77d0b2d8e1ae0007b73689/416x416.jpg?background=000000&cropX1=786&cropX2=3139&cropY1=195&cropY2=2549
+German Khan,https://specials-images.forbesimg.com/imageserve/62471c96d9d016541f503f31/416x416.jpg?background=000000&cropX1=640&cropX2=3303&cropY1=0&cropY2=2660
+David Shaw,https://specials-images.forbesimg.com/imageserve/239960e569e988f52709225581a9680b/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=71&cropY2=815
+John Paulson,https://specials-images.forbesimg.com/imageserve/5f4975e7275f56b29858e438/416x416.jpg?background=000000&cropX1=1219&cropX2=3947&cropY1=39&cropY2=2765
+Andrei Guryev & family,https://specials-images.forbesimg.com/imageserve/606c75e71798092c29d2e4c2/416x416.jpg?background=000000&cropX1=437&cropX2=3273&cropY1=67&cropY2=2902
+David Duffield,https://specials-images.forbesimg.com/imageserve/ed18bc09e156f93af21f12d3b3bc2ff2/416x416.jpg?background=000000&cropX1=110&cropX2=646&cropY1=168&cropY2=705
+Stephen Bisciotti,https://specials-images.forbesimg.com/imageserve/5d8aa1a818444200084e6eb6/416x416.jpg?background=000000&cropX1=524&cropX2=3215&cropY1=11&cropY2=2700
+James Goodnight,https://specials-images.forbesimg.com/imageserve/5d8a6ffb22254b0008e15c68/416x416.jpg?background=000000&cropX1=754&cropX2=2040&cropY1=4&cropY2=1290
+Tsai Ming-kai,https://specials-images.forbesimg.com/imageserve/6091c61237664457e5a65df5/416x416.jpg?background=000000&cropX1=4&cropX2=318&cropY1=0&cropY2=314
+Tom Gores,https://specials-images.forbesimg.com/imageserve/6aa984e115f1b3746ac9dbf5/416x416.jpg?background=000000&cropX1=47&cropX2=766&cropY1=10&cropY2=729
+Ron Baron,https://specials-images.forbesimg.com/imageserve/66f5b79951ade8daf235bb85/416x416.jpg?background=000000&cropX1=749&cropX2=2584&cropY1=83&cropY2=1919
+Seo Jung-jin,https://specials-images.forbesimg.com/imageserve/69d92194910c9d357f5cd980/416x416.jpg?background=000000&cropX1=434&cropX2=1781&cropY1=143&cropY2=1490
+Prajogo Pangestu,https://specials-images.forbesimg.com/imageserve/656f8476e94e04b7e93336c8/416x416.jpg?background=000000&cropX1=0&cropX2=2961&cropY1=0&cropY2=2961
+Nicky Oppenheimer & family,https://specials-images.forbesimg.com/imageserve/6009d4608122193e45aeabc9/416x416.jpg?background=000000&cropX1=314&cropX2=2176&cropY1=1006&cropY2=2869
+Cho Jung-ho,https://specials-images.forbesimg.com/imageserve/60b1254d310af4072bd1fb5d/416x416.jpg?background=000000&cropX1=135&cropX2=1128&cropY1=247&cropY2=1239
+Don Hankey,https://specials-images.forbesimg.com/imageserve/5d8af98622254b0008e166c7/416x416.jpg?background=000000&cropX1=2722&cropX2=4120&cropY1=980&cropY2=2377
+David Cheriton,https://specials-images.forbesimg.com/imageserve/5a676a6331358e4955ab6cf1/416x416.jpg?background=000000&cropX1=67&cropX2=347&cropY1=0&cropY2=280
+William Ackman,https://specials-images.forbesimg.com/imageserve/5e88e40d9d77ca0007ba9dcd/416x416.jpg?background=000000&cropX1=1451&cropX2=3824&cropY1=404&cropY2=2775
+Scott Farquhar,https://specials-images.forbesimg.com/imageserve/69822bd24b585c1fee62410d/416x416.jpg?background=000000&cropX1=3&cropX2=2354&cropY1=3&cropY2=2354
+Patrick Ryan,https://specials-images.forbesimg.com/imageserve/5f0cbe3a6e9cb50006ecd208/416x416.jpg?background=000000&cropX1=249&cropX2=1955&cropY1=26&cropY2=1730
+Bruce Kovner,https://specials-images.forbesimg.com/imageserve/5d8a93eb6de3150009a501d1/416x416.jpg?background=000000&cropX1=9&cropX2=1062&cropY1=80&cropY2=1133
+Vinod Khosla,https://specials-images.forbesimg.com/imageserve/6aa84d2f195a677b266dc5ef/416x416.jpg?background=000000&cropX1=30&cropX2=2254&cropY1=411&cropY2=2635
+Leonid Fedun,https://specials-images.forbesimg.com/imageserve/5e777f8cd8e1ae0007b72d4b/416x416.jpg?background=000000&cropX1=813&cropX2=4013&cropY1=22&cropY2=3225
+Daniel Tsai,https://specials-images.forbesimg.com/imageserve/5e77d66a10380d0006fbc748/416x416.jpg?background=000000&cropX1=398&cropX2=3648&cropY1=821&cropY2=4073
+Graeme Hart,https://specials-images.forbesimg.com/imageserve/5c715725a7ea4310004343b5/416x416.jpg?background=000000&cropX1=843&cropX2=3343&cropY1=11&cropY2=2513
+Pankaj Patel,https://specials-images.forbesimg.com/imageserve/6afdb51b4323e278af7b4696/416x416.jpg?background=000000&cropX1=470&cropX2=1363&cropY1=32&cropY2=924
+Harry Stine & family,https://specials-images.forbesimg.com/imageserve/59d7ff5531358e542c036ed6/416x416.jpg?background=000000&cropX1=324&cropX2=1197&cropY1=116&cropY2=989
+Elisabeth DeLuca & family,
+Low Tuck Kwong,https://specials-images.forbesimg.com/imageserve/638e24ef7ed4f1a8cd55d457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=212&cropY2=1292
+Rafael Del Pino,https://specials-images.forbesimg.com/imageserve/5c720d0d4bbe6f51818ab7e5/416x416.jpg?background=000000&cropX1=206&cropX2=2875&cropY1=0&cropY2=2667
+Gabe Newell,https://specials-images.forbesimg.com/imageserve/5d8aeadb6de3150009a507c4/416x416.jpg?background=000000&cropX1=297&cropX2=1343&cropY1=45&cropY2=1091
+Robert Rowling,https://specials-images.forbesimg.com/imageserve/59d6500131358e542c035c5d/416x416.jpg?background=000000&cropX1=64&cropX2=496&cropY1=48&cropY2=480
+Johann Graf,https://specials-images.forbesimg.com/imageserve/957d0594c392bd2f95bec45493d2be9c/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=97&cropY2=841
+Jeff Greene,https://specials-images.forbesimg.com/imageserve/5ff75b1157f0e95e19f6ea38/416x416.jpg?background=000000&cropX1=44&cropX2=924&cropY1=18&cropY2=898
+Lee Boo-jin,https://specials-images.forbesimg.com/imageserve/69d921f73dac12a59d55c038/416x416.jpg?background=000000&cropX1=474&cropX2=2035&cropY1=181&cropY2=1743
+Denise York & family,https://specials-images.forbesimg.com/imageserve/5d890b8522254b0008e134fc/416x416.jpg?background=000000&cropX1=0&cropX2=1500&cropY1=243&cropY2=1743
+Li Ge,https://specials-images.forbesimg.com/imageserve/5c745e534bbe6f072958dafa/416x416.jpg?background=000000&cropX1=381&cropX2=2000&cropY1=583&cropY2=2203
+Thomas Schmidheiny,https://specials-images.forbesimg.com/imageserve/5c723437a7ea431000435227/416x416.jpg?background=000000&cropX1=1427&cropX2=2405&cropY1=14&cropY2=991
+Lin Tsung-Chi,https://specials-images.forbesimg.com/imageserve/683dc2beb9a23aff04049976/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Nadia Thiele & family,
+Ken Xie & family,https://specials-images.forbesimg.com/imageserve/5d94fceb67dd830006a28926/416x416.jpg?background=000000&cropX1=126&cropX2=1024&cropY1=82&cropY2=980
+Richard Tsai,https://specials-images.forbesimg.com/imageserve/5e77d797d8e1ae0007b73737/416x416.jpg?background=000000&cropX1=70&cropX2=635&cropY1=31&cropY2=596
+Zou Zhinong & family,https://specials-images.forbesimg.com/imageserve/6902486ac275c8fc3cb0ddcb/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Joe Gebbia,https://specials-images.forbesimg.com/imageserve/66d0e4085e142099122a6ea0/416x416.jpg?background=000000&cropX1=9&cropX2=2207&cropY1=0&cropY2=2198
+Iskander Makhmudov,https://specials-images.forbesimg.com/imageserve/5c71a2faa7ea4310004348d4/416x416.jpg?background=000000&cropX1=457&cropX2=1515&cropY1=80&cropY2=1139
+Luis Carlos Sarmiento,https://specials-images.forbesimg.com/imageserve/5e758645c7b02d000666c32a/416x416.jpg?background=000000&cropX1=947&cropX2=2066&cropY1=21&cropY2=1139
+David Geffen,https://specials-images.forbesimg.com/imageserve/5a8d9c39a7ea43169014044f/416x416.jpg?background=000000&cropX1=0&cropX2=1996&cropY1=356&cropY2=2353
+Rajan Mittal,
+Rakesh Mittal,
+Tamara Gustavson,https://specials-images.forbesimg.com/imageserve/6488c6b6211dae13437d5722/416x416.jpg?background=000000&cropX1=60&cropX2=809&cropY1=11&cropY2=760
+Judy Faulkner,https://specials-images.forbesimg.com/imageserve/63507a42f764049c77c9a295/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080
+Andre Esteves,https://specials-images.forbesimg.com/imageserve/6a8de3ab5d82d150e4f5009d/416x416.jpg?background=000000&cropX1=291&cropX2=791&cropY1=137&cropY2=638
+Matthew Prince,https://specials-images.forbesimg.com/imageserve/6063baa77320394738cc2f00/416x416.jpg?background=000000&cropX1=644&cropX2=2554&cropY1=128&cropY2=2037
+Zhang Xuexin & family,https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Viktor Vekselberg,https://specials-images.forbesimg.com/imageserve/62471db4daae70f1df2b15f6/416x416.jpg?background=000000&cropX1=537&cropX2=2441&cropY1=13&cropY2=1917
+Theo Mueller,https://specials-images.forbesimg.com/imageserve/56c9c404e4b062f6b59a2a66/416x416.jpg?background=000000&cropX1=45&cropX2=601&cropY1=29&cropY2=585
+Philippe Laffont,https://specials-images.forbesimg.com/imageserve/5ac9597e31358e4112b7204d/416x416.jpg?background=000000&cropX1=369&cropX2=2949&cropY1=200&cropY2=2780
+Nassef Sawiris,https://specials-images.forbesimg.com/imageserve/6009d55aa6075e42a1124d7e/416x416.jpg?background=000000&cropX1=526&cropX2=1546&cropY1=29&cropY2=1049
+Wang Yusuo & family,https://specials-images.forbesimg.com/imageserve/636e8c974fa5680a03fa6445/416x416.jpg?background=000000&cropX1=1035&cropX2=3300&cropY1=296&cropY2=2560
+Karel Komarek,https://specials-images.forbesimg.com/imageserve/5c755fe44bbe6f43b0c5cea2/416x416.jpg?background=000000&cropX1=0&cropX2=2366&cropY1=98&cropY2=2465
+Fernando Roberto Moreira Salles,https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Jack Dangermond,https://specials-images.forbesimg.com/imageserve/5d8aa41f22254b0008e161e8/416x416.jpg?background=000000&cropX1=85&cropX2=443&cropY1=0&cropY2=358
+Steven Rales,https://specials-images.forbesimg.com/imageserve/6596e32bb312f2d7f960b211/416x416.jpg?background=000000&cropX1=4&cropX2=487&cropY1=25&cropY2=508
+Daniel Kretinsky,https://specials-images.forbesimg.com/imageserve/5e758a55d8e1ae0007b71625/416x416.jpg?background=000000&cropX1=696&cropX2=3299&cropY1=0&cropY2=2601
+Law Kar Po,https://specials-images.forbesimg.com/imageserve/60352d6353fe983e44f83a36/416x416.jpg?background=000000&cropX1=93&cropX2=909&cropY1=78&cropY2=894
+Roman Abramovich & family,https://specials-images.forbesimg.com/imageserve/62291a5d0ec641a4c77a7528/416x416.jpg?background=000000&cropX1=615&cropX2=2814&cropY1=7&cropY2=2205
+Sulaiman Al Habib,
+Les Wexner & family,https://specials-images.forbesimg.com/imageserve/5d8aba3122254b0008e162f8/416x416.jpg?background=000000&cropX1=475&cropX2=1465&cropY1=22&cropY2=1011
+John Morris,https://specials-images.forbesimg.com/imageserve/5d8adeb06de3150009a506bf/416x416.jpg?background=000000&cropX1=0&cropX2=1334&cropY1=383&cropY2=1717
+Viktor Rashnikov,https://specials-images.forbesimg.com/imageserve/5e77906c10380d0006fbc0ec/416x416.jpg?background=000000&cropX1=534&cropX2=1689&cropY1=53&cropY2=1208
+John Overdeck,https://specials-images.forbesimg.com/imageserve/5ac958fe4bbe6f2310f1e02b/416x416.jpg?background=000000&cropX1=143&cropX2=936&cropY1=7&cropY2=800
+David Siegel,https://specials-images.forbesimg.com/imageserve/5f2c27c8ab47e40f4e4955ad/416x416.jpg?background=000000&cropX1=0&cropX2=1980&cropY1=293&cropY2=2274
+Morris Chang,https://specials-images.forbesimg.com/imageserve/683dc047fe62b9a6de1ae2ed/416x416.jpg?background=000000&cropX1=722&cropX2=1386&cropY1=175&cropY2=840
+Michael Federmann & family,https://specials-images.forbesimg.com/imageserve/5c70c75931358e35dd26ecc7/416x416.jpg?background=000000&cropX1=378&cropX2=1419&cropY1=97&cropY2=1138
+Lee Seo-hyun,https://specials-images.forbesimg.com/imageserve/643e99ad9a44d7e60d1e5605/416x416.jpg?background=000000&cropX1=101&cropX2=676&cropY1=195&cropY2=770
+Maria Asuncion Aramburuzabala & family,https://specials-images.forbesimg.com/imageserve/5e76f7b2d8e1ae0007b727e2/416x416.jpg?background=000000&cropX1=1710&cropX2=3155&cropY1=282&cropY2=1726
+Mark Stevens,https://specials-images.forbesimg.com/imageserve/5a8372604bbe6f2652f5804d/416x416.jpg?background=000000&cropX1=422&cropX2=1553&cropY1=69&cropY2=1200
+Carl Cook,https://specials-images.forbesimg.com/imageserve/25d1399bdf56ecfab4f15f040e20fbe0/416x416.jpg?background=000000&cropX1=13&cropX2=744&cropY1=53&cropY2=785
+Hong Ra-hee,https://specials-images.forbesimg.com/imageserve/60b1218c43df2efd65e1625c/416x416.jpg?background=000000&cropX1=26&cropX2=744&cropY1=55&cropY2=774
+Vivek Chaand Sehgal,https://specials-images.forbesimg.com/imageserve/603eab25a5f320822476aba3/416x416.jpg?background=000000&cropX1=1222&cropX2=2117&cropY1=106&cropY2=1001
+Todd Boehly,https://specials-images.forbesimg.com/imageserve/67aa4bc60699bdb1be5e9ced/416x416.jpg?background=000000&cropX1=0&cropX2=600&cropY1=0&cropY2=600
+Zhang Hejun,https://specials-images.forbesimg.com/imageserve/672508d61fab53560e675de2/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=0&cropY2=799
+Igor Olenicoff,https://specials-images.forbesimg.com/imageserve/56d0d880e4b0c144a7f65d89/416x416.jpg?background=000000&cropX1=5&cropX2=744&cropY1=5&cropY2=745
+Carl Bennet,https://specials-images.forbesimg.com/imageserve/5e77c36f10380d0006fbc5ec/416x416.jpg?background=000000&cropX1=560&cropX2=2262&cropY1=63&cropY2=1766
+Yang Shaopeng,https://specials-images.forbesimg.com/imageserve/5c6f0db7a7ea431000431677/416x416.jpg?background=000000&cropX1=99&cropX2=583&cropY1=5&cropY2=490
+Leonard Stern,https://specials-images.forbesimg.com/imageserve/5ba51c13a7ea434e4c695a28/416x416.jpg?background=000000&cropX1=192&cropX2=1728&cropY1=164&cropY2=1700
+Fredrik Lundberg,https://specials-images.forbesimg.com/imageserve/5c7221af4bbe6f51818ab8bd/416x416.jpg?background=000000&cropX1=8&cropX2=2047&cropY1=0&cropY2=2040
+Eric Wittouck,
+William Goldring & family,https://specials-images.forbesimg.com/imageserve/6515b6f3b77f0c25b8e544a3/416x416.jpg?background=000000&cropX1=831&cropX2=1440&cropY1=135&cropY2=743
+Sami Mnaymneh,https://specials-images.forbesimg.com/imageserve/61324bc88105eeefe45b41cd/416x416.jpg?background=000000&cropX1=470&cropX2=3062&cropY1=81&cropY2=2675
+Tony Tamer,https://specials-images.forbesimg.com/imageserve/5e14ef019318b800069376e0/416x416.jpg?background=000000&cropX1=23&cropX2=707&cropY1=209&cropY2=893
+Anthoni Salim,
+Min Kao & family,https://specials-images.forbesimg.com/imageserve/2fa78ea6d7b94752e196e514f98f2b32/416x416.jpg?background=000000&cropX1=215&cropX2=478&cropY1=121&cropY2=384
+Chen Dongsheng,https://specials-images.forbesimg.com/imageserve/6aeb541f6e3dbe764a1a3e83/416x416.jpg?background=000000&cropX1=1742&cropX2=2824&cropY1=40&cropY2=1121
+Stanley Druckenmiller,https://specials-images.forbesimg.com/imageserve/5d8a9ea218444200084e6e8b/416x416.jpg?background=000000&cropX1=1229&cropX2=3892&cropY1=6&cropY2=2667
+Rekha Jhunjhunwala,https://specials-images.forbesimg.com/imageserve/6abbd59e333fe05a0f2e35dc/416x416.jpg?background=000000&cropX1=633&cropX2=1732&cropY1=233&cropY2=1332
+Juan Carlos Escotet,https://specials-images.forbesimg.com/imageserve/5e77fb7c10380d0006fbc9a3/416x416.jpg?background=000000&cropX1=112&cropX2=1744&cropY1=312&cropY2=1944
+Ty Warner,https://specials-images.forbesimg.com/imageserve/8ee60287ddfbb68f562a1f22fb88f721/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=27&cropY2=771
+Jonathan Gray,https://specials-images.forbesimg.com/imageserve/5d8ae3a822254b0008e16558/416x416.jpg?background=000000&cropX1=446&cropX2=2137&cropY1=240&cropY2=1930
+Tahir & family,https://specials-images.forbesimg.com/imageserve/5c70b5384bbe6f79c5473f96/416x416.jpg?background=000000&cropX1=247&cropX2=3585&cropY1=469&cropY2=3810
+Kelcy Warren,https://specials-images.forbesimg.com/imageserve/5f517e3eddda7926b1505add/416x416.jpg?background=000000&cropX1=569&cropX2=3400&cropY1=216&cropY2=3050
+J. Joe Ricketts & family,https://specials-images.forbesimg.com/imageserve/5f46b08d7bc6f82d41a077ad/416x416.jpg?background=000000&cropX1=98&cropX2=2000&cropY1=213&cropY2=2114
+Jeffrey Lurie,https://specials-images.forbesimg.com/imageserve/642497f7b160783d8881b689/416x416.jpg?background=000000&cropX1=385&cropX2=2428&cropY1=0&cropY2=2042
+Yi Zheng,https://specials-images.forbesimg.com/imageserve/672504ad7e2e968487e04adb/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=0&cropY2=799
+Patrick Soon-Shiong,https://specials-images.forbesimg.com/imageserve/5ba4416731358e5690cd9dd9/416x416.jpg?background=000000&cropX1=1048&cropX2=1735&cropY1=186&cropY2=872
+Dennis Washington,https://specials-images.forbesimg.com/imageserve/5ba4dae34bbe6f79516f5042/416x416.jpg?background=000000&cropX1=2&cropX2=923&cropY1=2&cropY2=923
+Dustin Moskovitz,https://specials-images.forbesimg.com/imageserve/618e7aa763edefacc10f9cff/416x416.jpg?background=000000&cropX1=0&cropX2=1454&cropY1=75&cropY2=1530
+Pang Kang,https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Frank Lowy,https://specials-images.forbesimg.com/imageserve/5e73f5382a573300068fc875/416x416.jpg?background=000000&cropX1=0&cropX2=3271&cropY1=6&cropY2=3280
+James Clark,https://specials-images.forbesimg.com/imageserve/59de798131358e542c039ef4/416x416.jpg?background=000000&cropX1=437&cropX2=1424&cropY1=237&cropY2=1224
+Georg Stumpf,https://specials-images.forbesimg.com/imageserve/624cbc33807cbaccbcea5453/416x416.jpg?background=000000&cropX1=568&cropX2=1380&cropY1=224&cropY2=1037
+Pedro Moreira Salles,https://specials-images.forbesimg.com/imageserve/5e7437fd2a573300068fccbf/416x416.jpg?background=000000&cropX1=1022&cropX2=2667&cropY1=0&cropY2=1644
+Leo KoGuan,https://specials-images.forbesimg.com/imageserve/631761a4d1aaf7cc2fb3ab77/416x416.jpg?background=000000&cropX1=0&cropX2=2041&cropY1=300&cropY2=2340
+Yuri Milner,https://specials-images.forbesimg.com/imageserve/5e7792c5c7b02d000666d919/416x416.jpg?background=000000&cropX1=288&cropX2=2738&cropY1=20&cropY2=2468
+Laurent Dassault,https://specials-images.forbesimg.com/imageserve/5e75a0c1d8e1ae0007b716a3/416x416.jpg?background=000000&cropX1=1483&cropX2=4389&cropY1=26&cropY2=2930
+George Soros,https://specials-images.forbesimg.com/imageserve/5f4e72bdd82a882a3012a595/416x416.jpg?background=000000&cropX1=886&cropX2=3035&cropY1=515&cropY2=2664
+Liang Wengen,https://specials-images.forbesimg.com/imageserve/5e756a7210380d0006bdcd60/416x416.jpg?background=000000&cropX1=1096&cropX2=2311&cropY1=227&cropY2=1443
+Marie-Hélène Habert-Dassault,https://specials-images.forbesimg.com/imageserve/5c6f874da7ea431000431feb/416x416.jpg?background=000000&cropX1=116&cropX2=628&cropY1=96&cropY2=609
+Thierry Dassault,https://specials-images.forbesimg.com/imageserve/5e75a62ac7b02d000666c473/416x416.jpg?background=000000&cropX1=0&cropX2=3712&cropY1=382&cropY2=4097
+Andrew Cherng,https://specials-images.forbesimg.com/imageserve/6515bed632bab4210d8c1944/416x416.jpg?background=000000&cropX1=5&cropX2=1583&cropY1=0&cropY2=1578
+Peggy Cherng,https://specials-images.forbesimg.com/imageserve/6515c02bb60321c4d48932a1/416x416.jpg?background=000000&cropX1=493&cropX2=1296&cropY1=687&cropY2=1490
+Karen Pritzker,https://specials-images.forbesimg.com/imageserve/83fbe5433dfa59f56151a75692d7107d/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=24&cropY2=768
+Satyanarayan Nuwal,https://specials-images.forbesimg.com/imageserve/6231f3400bf3ecf0f411ddb9/416x416.jpg?background=000000&cropX1=808&cropX2=2537&cropY1=610&cropY2=2340
+Michael Milken,https://specials-images.forbesimg.com/imageserve/5ba54b774bbe6f79516f6035/416x416.jpg?background=000000&cropX1=615&cropX2=2337&cropY1=389&cropY2=2113
+Rahel Blocher,https://specials-images.forbesimg.com/imageserve/5c72351a31358e35dd26ff8a/416x416.jpg?background=000000&cropX1=41&cropX2=532&cropY1=34&cropY2=525
+Justin Sun,https://specials-images.forbesimg.com/imageserve/67e434d581231a30e8856236/416x416.jpg?background=000000&cropX1=5&cropX2=2293&cropY1=118&cropY2=2407
+Jean-Michel Besnier,https://specials-images.forbesimg.com/imageserve/5a953ea1a7ea434a0c275f32/416x416.jpg?background=000000&cropX1=756&cropX2=2664&cropY1=0&cropY2=1906
+Marie Besnier Beauvalot,
+Michael Xie,https://specials-images.forbesimg.com/imageserve/5d94fd7c4223bf0006b7915f/416x416.jpg?background=000000&cropX1=0&cropX2=1247&cropY1=0&cropY2=1247
+Alexei Kuzmichev,https://specials-images.forbesimg.com/imageserve/6230aa328e8bff4b3673de07/416x416.jpg?background=000000&cropX1=594&cropX2=3042&cropY1=0&cropY2=2450
+Michal Strnad,
+Horst Julius Pudwill,https://specials-images.forbesimg.com/imageserve/603527cabc0743d40c71abaa/416x416.jpg?background=000000&cropX1=0&cropX2=1632&cropY1=0&cropY2=1632
+Wu Jianshu,https://specials-images.forbesimg.com/imageserve/67250326aa071f910ea5495b/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800
+Hasmukh Chudgar & family,https://specials-images.forbesimg.com/imageserve/68e6b1c25881bc6215476bb6/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=0&cropY2=799
+Pauline MacMillan Keinath,
+Chris Larsen,https://specials-images.forbesimg.com/imageserve/5b9fb5e531358e5690cd26ce/416x416.jpg?background=000000&cropX1=1216&cropX2=4560&cropY1=384&cropY2=3725
+Lin Bin,https://specials-images.forbesimg.com/imageserve/5c744e7aa7ea431000438504/416x416.jpg?background=000000&cropX1=1694&cropX2=3460&cropY1=485&cropY2=2250
+Sudhir Mehta,
+Samir Mehta,
+Odd Reitan & family,https://specials-images.forbesimg.com/imageserve/5c715d574bbe6f79c54746f9/416x416.jpg?background=000000&cropX1=2485&cropX2=4872&cropY1=21&cropY2=2407
+Lin Muqin & family,https://specials-images.forbesimg.com/imageserve/6182ccfed143a6cc30e9678c/416x416.jpg?background=000000&cropX1=513&cropX2=2230&cropY1=0&cropY2=1718
+Pavel Tykac,https://specials-images.forbesimg.com/imageserve/5a7dd4e9a7ea431690131787/416x416.jpg?background=000000&cropX1=1134&cropX2=2843&cropY1=0&cropY2=1710
+Neil Bluhm,https://specials-images.forbesimg.com/imageserve/5d8ad87818444200084e723e/416x416.jpg?background=000000&cropX1=0&cropX2=768&cropY1=58&cropY2=826
+Kjell Inge Rokke,https://specials-images.forbesimg.com/imageserve/58a244daa7ea431f32197300/416x416.jpg?background=000000&cropX1=167&cropX2=573&cropY1=55&cropY2=461
+Charles Simonyi,https://specials-images.forbesimg.com/imageserve/5d8af04618444200084e7329/416x416.jpg?background=000000&cropX1=247&cropX2=1846&cropY1=21&cropY2=1620
+Ray Lee Hunt,https://specials-images.forbesimg.com/imageserve/5d8a942e6de3150009a501d4/416x416.jpg?background=000000&cropX1=56&cropX2=3199&cropY1=63&cropY2=3204
+Daniel Ziff,https://specials-images.forbesimg.com/imageserve/5d8a9c5b22254b0008e16128/416x416.jpg?background=000000&cropX1=42&cropX2=822&cropY1=23&cropY2=803
+Dirk Ziff,https://specials-images.forbesimg.com/imageserve/5d8a9ccf6de3150009a502d0/416x416.jpg?background=000000&cropX1=726&cropX2=2857&cropY1=86&cropY2=2216
+Robert Ziff,https://specials-images.forbesimg.com/imageserve/a79b15bcfbd8937c1b3ece8bea3b6d8e/416x416.jpg?background=000000&cropX1=2&cropX2=726&cropY1=12&cropY2=736
+Azim Premji,https://specials-images.forbesimg.com/imageserve/67047aef73a93397265261ff/416x416.jpg?background=000000&cropX1=202&cropX2=3328&cropY1=10&cropY2=3134
+Piero Ferrari & family,https://specials-images.forbesimg.com/imageserve/5e76d9e2d8e1ae0007b7266c/416x416.jpg?background=000000&cropX1=1231&cropX2=4241&cropY1=0&cropY2=3008
+Massimiliana Landini Aleotti & family,
+Jean Salata,https://specials-images.forbesimg.com/imageserve/67be4b4e8a7e4f8896f5ab8f/416x416.jpg?background=000000&cropX1=1020&cropX2=3125&cropY1=286&cropY2=2391
+Marc Benioff,https://specials-images.forbesimg.com/imageserve/5f4e65f2f4c323e07eb167b8/416x416.jpg?background=000000&cropX1=939&cropX2=4439&cropY1=215&cropY2=3712
+Yuan Fugen & family,https://specials-images.forbesimg.com/imageserve/690249a4cd60fcd96fad99bc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800
+Tsai Hong-tu,https://specials-images.forbesimg.com/imageserve/6091b9de18caf49a8ffbc40f/416x416.jpg?background=000000&cropX1=0&cropX2=1014&cropY1=0&cropY2=1014
+Tatyana Kim,https://specials-images.forbesimg.com/imageserve/5e778eb510380d0006fbc074/416x416.jpg?background=000000&cropX1=38&cropX2=1872&cropY1=56&cropY2=1891
+Lin Li,https://specials-images.forbesimg.com/imageserve/58c338ac4bbe6f0e55885d28/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=118&cropY2=862
+Dirk Rossmann & family,https://specials-images.forbesimg.com/imageserve/5e762257d8e1ae0007b71a03/416x416.jpg?background=000000&cropX1=856&cropX2=3693&cropY1=0&cropY2=2835
+Vincent Viola,https://specials-images.forbesimg.com/imageserve/5ba659eba7ea434e4c696c90/416x416.jpg?background=000000&cropX1=193&cropX2=1902&cropY1=56&cropY2=1766
+Thomas Pritzker,https://specials-images.forbesimg.com/imageserve/5d8ad63e22254b0008e164cc/416x416.jpg?background=000000&cropX1=15&cropX2=1538&cropY1=54&cropY2=1577
+Paul Tudor Jones II,https://specials-images.forbesimg.com/imageserve/5d8a957e22254b0008e160ed/416x416.jpg?background=000000&cropX1=18&cropX2=706&cropY1=32&cropY2=720
+Chase Coleman III,https://specials-images.forbesimg.com/imageserve/59d6653f31358e542c035e9c/416x416.jpg?background=000000&cropX1=1057&cropX2=2137&cropY1=315&cropY2=1396
+Stéphane Bancel,https://specials-images.forbesimg.com/imageserve/5ea8930bc331c8000647d057/416x416.jpg?background=000000&cropX1=1959&cropX2=4539&cropY1=286&cropY2=2863
+Tsai Cheng-ta,
+Clifford Asness,https://specials-images.forbesimg.com/imageserve/6a32b4812c2654d6eac1745c/416x416.jpg?background=000000&cropX1=58&cropX2=1623&cropY1=89&cropY2=1654
+Andreas Halvorsen,https://specials-images.forbesimg.com/imageserve/5e770248d8e1ae0007b72880/416x416.jpg?background=000000&cropX1=57&cropX2=2601&cropY1=0&cropY2=2543
+Herb Simon,https://specials-images.forbesimg.com/imageserve/5d8aef6718444200084e7307/416x416.jpg?background=000000&cropX1=889&cropX2=4170&cropY1=178&cropY2=3456
+Sri Prakash Lohia,https://specials-images.forbesimg.com/imageserve/656f85d85e83bdf14a2797cd/416x416.jpg?background=000000&cropX1=0&cropX2=647&cropY1=0&cropY2=647
+Francis Choi,https://specials-images.forbesimg.com/imageserve/60352c8173054c64f4f83a36/416x416.jpg?background=000000&cropX1=0&cropX2=1638&cropY1=98&cropY2=1736
+Marc Rowan,https://specials-images.forbesimg.com/imageserve/55fac5fde4b0ffa7afe4af8c/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=121&cropY2=865
+Jacques Saadé Jr,
+Rodolphe Saadé,https://specials-images.forbesimg.com/imageserve/5e75a5ce10380d0006fbaa1b/416x416.jpg?background=000000&cropX1=249&cropX2=1628&cropY1=16&cropY2=1394
+Tanya Saadé Zeenny,
+Steven Spielberg,https://specials-images.forbesimg.com/imageserve/5f497384226032c2eb8faecb/416x416.jpg?background=000000&cropX1=377&cropX2=3114&cropY1=768&cropY2=3504
+Michael Kadoorie,https://specials-images.forbesimg.com/imageserve/63efa22f9c825f3107b8d5ae/416x416.jpg?background=000000&cropX1=784&cropX2=1174&cropY1=423&cropY2=813
+Venu Srinivasan,https://specials-images.forbesimg.com/imageserve/6206b0dceadff53dd4d9ed04/416x416.jpg?background=000000&cropX1=48&cropX2=1595&cropY1=0&cropY2=1546
+Anthony Bamford & family,https://specials-images.forbesimg.com/imageserve/5e77eb8e10380d0006fbc8c3/416x416.jpg?background=000000&cropX1=18&cropX2=210&cropY1=5&cropY2=197
+Viktor Kharitonin,https://specials-images.forbesimg.com/imageserve/5a80c7da31358e4955ad2c92/416x416.jpg?background=000000&cropX1=407&cropX2=1611&cropY1=274&cropY2=1479
+Rahul Bhatia,https://specials-images.forbesimg.com/imageserve/65256d96348f068a43536f4f/416x416.jpg?background=000000&cropX1=338&cropX2=2391&cropY1=130&cropY2=2183
+Oleg Deripaska,https://specials-images.forbesimg.com/imageserve/622915346fb19ba3632edc8a/416x416.jpg?background=000000&cropX1=589&cropX2=3252&cropY1=6&cropY2=2667
+Guillaume Pousaz,https://specials-images.forbesimg.com/imageserve/6063905ac98d8bbfdbce7e1c/416x416.jpg?background=000000&cropX1=40&cropX2=2632&cropY1=467&cropY2=3058
+Vyacheslav Kim,

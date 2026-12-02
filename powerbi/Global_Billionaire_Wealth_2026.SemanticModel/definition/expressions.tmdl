@@ -6675,3 +6675,23 @@ expression int_ForbesLiveBaselineReconciliation =
 	lineageTag: b43f6a31-8dd5-41f4-95a5-0feaa523874f
 	queryGroup: 03_Transformations
 
+expression src_ForbesImages =
+		let
+		  Source = Csv.Document(File.Contents("D:\courses\Data Analysis 26-27\Projects\Global-Billionaire-Wealth-2026\data\enriched\forbes_images.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", type text}, {"Column2", type text}})
+		in
+		  #"Changed column type"
+	lineageTag: 6d07fc9a-53c7-4f0b-b0c3-41e6a9de9b76
+	queryGroup: 01_Source
+
+expression stg_ForbesImages =
+		let
+		  Source = src_ForbesImages,
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Trimmed text" = Table.TransformColumns(#"Promoted headers", {{"person_name", each Text.Trim(_), type nullable text}}),
+		  #"Replaced value" = Table.ReplaceValue(#"Trimmed text", "", null, Replacer.ReplaceValue, {"image_url"})
+		in
+		  #"Replaced value"
+	lineageTag: 4aa3f172-42e4-4d2d-a7cc-a58d42a6c930
+	queryGroup: 02_Staging
+

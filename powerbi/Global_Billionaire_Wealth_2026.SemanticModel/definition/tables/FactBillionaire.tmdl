@@ -249,6 +249,14 @@ table FactBillionaire
 
 		annotation SummarizationSetBy = Automatic
 
+	column image_url
+		dataType: string
+		lineageTag: f7119ba9-8d93-4cfe-86c5-02fa61ae200a
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
 	hierarchy 'Country > State > City'
 		lineageTag: 50cad784-da77-4877-a8ac-fe3249103b76
 
@@ -444,9 +452,12 @@ table FactBillionaire
 				        "snapshot_date"
 				    },
 				
-				    ReorderedFinal = Table.ReorderColumns(AddedSelfMadeLabel, FinalColumnOrder)
+				    ReorderedFinal = Table.ReorderColumns(AddedSelfMadeLabel, FinalColumnOrder),
+				  #"Merged queries" = Table.NestedJoin(ReorderedFinal, {"person_name"}, stg_ForbesImages, {"person_name"}, "stg_ForbesImages", JoinKind.LeftOuter),
+				  #"Expanded stg_ForbesImages" = Table.ExpandTableColumn(#"Merged queries", "stg_ForbesImages", {"image_url"}, {"image_url"}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Expanded stg_ForbesImages", {"rank", "person_name", "source_of_wealth", "industry", "state", "city", "gender", "age", "age_band", "iso3", "country", "net_worth_usd", "self_made", "self_made_label", "wealth_gdp_ratio_pct", "wealth_per_citizen_usd", "wealth_country_share_pct", "wealth_tier", "wealth_tier_sort", "forbes_uri", "image_url", "scrape_timestamp", "birth_year", "snapshot_date"})
 				in
-				    ReorderedFinal
+				    #"Reordered columns"
 
 	annotation PBI_ResultType = Table
 

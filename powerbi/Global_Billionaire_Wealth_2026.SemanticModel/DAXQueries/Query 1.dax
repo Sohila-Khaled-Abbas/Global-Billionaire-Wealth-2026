@@ -1,0 +1,8 @@
+EVALUATE
+SELECTCOLUMNS(
+    INFO.VIEW.MEASURES(),
+    "Table", [Table],
+    "Name", [Name],
+    "FormatString", [FormatString],
+    "Description", [Description]
+)
