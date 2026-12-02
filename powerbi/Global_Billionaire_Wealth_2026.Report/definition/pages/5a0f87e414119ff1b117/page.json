@@ -3,6 +3,25 @@
   "name": "5a0f87e414119ff1b117",
   "displayName": "Executive Overview",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+  "height": 2160,
+  "width": 3840,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FCFCFC'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

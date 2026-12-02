@@ -79,6 +79,11 @@
           "name": "Forbes_Editorial_4K3550055396986841.json",
           "path": "Forbes_Editorial_4K3550055396986841.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "home_default09303951123448928.svg",
+          "path": "home_default09303951123448928.svg",
+          "type": "Image"
         }
       ]
     }

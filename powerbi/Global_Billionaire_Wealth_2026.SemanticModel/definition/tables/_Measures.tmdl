@@ -784,3 +784,275 @@ table _Measures
 		displayFolder: HTML Visuals
 		lineageTag: 82460164-c8e6-4e01-a9dc-1419633b61bd
 
+	measure App_Shell_CSS =
+			
+			"<style>
+			  * { box-sizing: border-box; margin: 0; padding: 0; }
+			  html, body { width: 100%; height: 100%; overflow: hidden; background: #FCFCFC; font-family: 'Segoe UI', sans-serif; }
+			  .app-frame { width: 100vw; height: 100vh; position: relative; }
+			  .sidebar {
+			    position: absolute; left: 0; top: 0; width: 340px; height: 2160px;
+			    background: #181716; color: #FFFFFF; border-right: 1px solid #2F2F2F;
+			    display: flex; flex-direction: column; justify-content: space-between;
+			  }
+			  .brand-box {
+			    height: 240px; padding: 40px 28px 24px 28px; border-bottom: 1px solid #2F2F2F;
+			  }
+			  .forbes-mark {
+			    display: flex; align-items: center; gap: 12px;
+			  }
+			  .forbes-word {
+			    font-family: 'Georgia', serif; font-size: 54px; font-weight: 700;
+			    letter-spacing: -1.8px; color: #FFFFFF; line-height: 1;
+			  }
+			  .brand-sub {
+			    margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: 2.4px;
+			    color: #8A8A8A; text-transform: uppercase;
+			  }
+			  .nav-list { padding: 20px 20px 0 20px; }
+			  .nav-item {
+			    height: 82px; margin-bottom: 16px; padding: 0 20px; border-radius: 4px;
+			    display: flex; align-items: center; gap: 16px; color: #D9D9D9;
+			    font-size: 19px; font-weight: 600; border-left: 4px solid transparent;
+			    transition: all 0.2s ease;
+			  }
+			  .nav-item.active {
+			    background: #2F2F2F; color: #FFFFFF; border-left: 4px solid #DC0000; font-weight: 700;
+			  }
+			  .side-foot {
+			    padding: 28px; border-top: 1px solid #2F2F2F; background: #020202;
+			  }
+			  .side-stat-lbl { font-size: 13px; letter-spacing: 1.8px; color: #8A8A8A; text-transform: uppercase; }
+			  .side-stat-val { font-family: 'Georgia', serif; font-size: 24px; font-weight: 700; color: #FFFFFF; margin-top: 6px; }
+			  .side-pill {
+			    display: inline-block; margin-top: 12px; padding: 5px 10px; font-size: 12px;
+			    font-weight: 700; letter-spacing: 1.2px; background: #2F2F2F; color: #D9D9D9;
+			  }
+			  .topbar {
+			    position: absolute; left: 340px; top: 0; width: 3500px; height: 136px;
+			    background: #FFFFFF; border-bottom: 1px solid #E5E5E5; padding: 0 48px;
+			    display: flex; justify-content: space-between; align-items: center;
+			  }
+			  .crumb { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #8A8A8A; text-transform: uppercase; }
+			  .page-h1 { font-family: 'Georgia', serif; font-size: 42px; font-weight: 700; color: #020202; margin-top: 4px; }
+			  .top-actions { display: flex; align-items: center; gap: 24px; }
+			  .macro-pill {
+			    height: 72px; padding: 0 26px; display: flex; align-items: center; gap: 14px;
+			    border: 1px solid #E5E5E5; background: #FCFCFC; font-size: 17px; font-weight: 700;
+			  }
+			  .macro-pill.alert { border-left: 5px solid #DC0000; color: #DC0000; }
+			  .macro-pill.neutral { border-left: 5px solid #8A8A8A; color: #2F2F2F; }
+			  .filter-btn-slot {
+			    width: 250px; height: 72px; background: #020202; color: #FFFFFF;
+			    display: flex; align-items: center; justify-content: center; gap: 12px;
+			    font-size: 17px; font-weight: 700; letter-spacing: 1.8px;
+			  }
+			</style>"
+		displayFolder: HTML Visuals
+		lineageTag: 3af18e03-669b-4b2b-938d-5709c56e6bcc
+
+	measure Shell_ExecOverview_HTML =
+			
+			VAR vRatio     = [Wealth to GDP %]
+			VAR vStatus    = [Wealth to GDP % Status]
+			VAR vPillClass = IF(ISBLANK(vRatio), "neutral", IF(vStatus = -1, "alert", "neutral"))
+			VAR vPillText  =
+			    IF(
+			        ISBLANK(vRatio),
+			        "WEALTH / GDP: N/A (INDUSTRY FILTERED)",
+			        "WEALTH / GDP: " & FORMAT(vRatio, "0.0%") & IF(vStatus = -1, " · ALERT (>10%)", "")
+			    )
+			VAR vSummary   = FORMAT([Total Wealth (USD T)], """USD ""0.00""T""") & " · " & FORMAT([Billionaire Count], "#,##0")
+			RETURN
+			[App_Shell_CSS] &
+			"<div class='app-frame'>
+			  <aside class='sidebar'>
+			    <div>
+			      <div class='brand-box'>
+			        <img src='" & [Forbes_Logo_URI] & "' alt='Forbes' style='height:58px; width:auto; max-width:260px; object-fit:contain; filter:brightness(0) invert(1); display:block;' />
+			        <div class='brand-sub' style='margin-top:18px;'>2026 Wealth Ledger</div>
+			      </div>
+			      <nav class='nav-list'>
+			        <div class='nav-item'>
+			          <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/></svg>
+			          <span>Home</span>
+			        </div>
+			        <div class='nav-item active'>
+			          <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#DC0000' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M2 12h20'/></svg>
+			          <span>Executive Overview</span>
+			        </div>
+			        <div class='nav-item'>
+			          <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 3v18h18'/><circle cx='15' cy='9' r='3'/></svg>
+			          <span>Concentration</span>
+			        </div>
+			        <div class='nav-item'>
+			          <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M18 20V10M12 20V4M6 20v-6'/></svg>
+			          <span>Billionaires &amp; Industries</span>
+			        </div>
+			      </nav>
+			    </div>
+			    <div class='side-foot'>
+			      <div class='side-stat-lbl'>Active Scope</div>
+			      <div class='side-stat-val'>" & vSummary & "</div>
+			      <span class='side-pill'>80 ECONOMIES · STOCK VS FLOW</span>
+			    </div>
+			  </aside>
+			
+			  <header class='topbar'>
+			    <div>
+			      <div class='crumb'>FORBES 2026 LEDGER &nbsp;/&nbsp; 01 OVERVIEW</div>
+			      <div class='page-h1'>Executive Overview</div>
+			    </div>
+			    <div class='top-actions'>
+			      <div class='macro-pill " & vPillClass & "'>" & vPillText & "</div>
+			      <div class='filter-btn-slot'>
+			        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#FFFFFF' stroke-width='2.2'><polygon points='22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3'/></svg>
+			        <span>FILTERS</span>
+			      </div>
+			    </div>
+			  </header>
+			</div>"
+		displayFolder: HTML Visuals
+		lineageTag: 64361906-82c0-4651-96e2-90e1103dbe6c
+
+	measure Forbes_Logo_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjAiIHk9IjAiIHZpZXdCb3g9IjAgMCAyMDAgNTQiIHhtbDpzcGFjZT0icHJlc2VydmUiIHN0eWxlPSJjb2xvcjpyZ2IoMjMsIDIzLCAyMyk7ZmlsbDpyZ2IoMjU1LCAyNTUsIDI1NSk7c3Ryb2tlLXdpZHRoOjFweDtmb250LWZhbWlseTpHcmFwaGlrLCBzYW5zLXNlcmlmIj48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGQ9Ik0xMTMuMyAxOC4yYzAtNS44LjEtMTEuMi40LTE2LjJMOTguNCA0Ljl2MS40bDEuNS4yYzEuMS4xIDEuOC41IDIuMiAxLjEuNC43LjcgMS43LjkgMy4yLjIgMi45LjQgOS41LjMgMTkuOSAwIDEwLjMtLjEgMTYuOC0uMyAxOS4zIDUuNSAxLjIgOS44IDEuNyAxMyAxLjcgNiAwIDEwLjctMS43IDE0LjEtNS4yIDMuNC0zLjQgNS4yLTguMiA1LjItMTQuMSAwLTQuNy0xLjMtOC42LTMuOS0xMS43LTIuNi0zLjEtNS45LTQuNi05LjgtNC42LTIuNiAwLTUuMy43LTguMyAyLjF6bS4zIDMwLjhjLS4yLTMuMi0uNC0xMi44LS40LTI4LjUuOS0uMyAyLjEtLjUgMy42LS41IDIuNCAwIDQuMyAxLjIgNS43IDMuNyAxLjQgMi41IDIuMSA1LjUgMi4xIDkuMyAwIDQuNy0uOCA4LjUtMi40IDExLjctMS42IDMuMS0zLjYgNC43LTYuMSA0LjctLjgtLjItMS42LS4zLTIuNS0uNHpNNDEgM0gxdjJsMi4xLjJjMS42LjMgMi43LjkgMy40IDEuOC43IDEgMS4xIDIuNiAxLjIgNC44LjggMTAuOC44IDIwLjkgMCAzMC4yLS4yIDIuMi0uNiAzLjgtMS4yIDQuOC0uNyAxLTEuOCAxLjYtMy40IDEuOGwtMi4xLjN2MmgyNS44di0ybC0yLjctLjJjLTEuNi0uMi0yLjctLjktMy40LTEuOC0uNy0xLTEuMS0yLjYtMS4yLTQuOC0uMy00LS41LTguNi0uNS0xMy43bDUuNC4xYzIuOS4xIDQuOSAyLjMgNS45IDYuN2gyVjE4LjloLTJjLTEgNC4zLTIuOSA2LjUtNS45IDYuNmwtNS40LjFjMC05IC4yLTE1LjQuNS0xOS4zaDcuOWM1LjYgMCA5LjQgMy42IDExLjYgMTAuOGwyLjQtLjdMNDEgM3ptLTQuNyAzMC44YzAgNS4yIDEuNSA5LjUgNC40IDEyLjkgMi45IDMuNCA3LjIgNSAxMi42IDVzOS44LTEuNyAxMy01LjJjMy4yLTMuNCA0LjctNy43IDQuNy0xMi45cy0xLjUtOS41LTQuNC0xMi45Yy0yLjktMy40LTcuMi01LTEyLjYtNXMtOS44IDEuNy0xMyA1LjJjLTMuMiAzLjQtNC43IDcuNy00LjcgMTIuOXptMjIuMy0xMS40YzEuMiAyLjkgMS43IDYuNyAxLjcgMTEuMyAwIDEwLjYtMi4yIDE1LjgtNi41IDE1LjgtMi4yIDAtMy45LTEuNS01LjEtNC41LTEuMi0zLTEuNy02LjgtMS43LTExLjNDNDcgMjMuMiA0OS4yIDE4IDUzLjUgMThjMi4yLS4xIDMuOSAxLjQgNS4xIDQuNHptODQuNSAyNC4zYzMuMyAzLjMgNy41IDUgMTIuNSA1IDMuMSAwIDUuOC0uNiA4LjItMS45IDIuNC0xLjIgNC4zLTIuNyA1LjYtNC41bC0xLTEuMmMtMi4yIDEuNy00LjcgMi41LTcuNiAyLjUtNCAwLTcuMS0xLjMtOS4yLTQtMi4yLTIuNy0zLjItNi4xLTMtMTAuNUgxNzBjMC00LjgtMS4yLTguNy0zLjctMTEuOC0yLjUtMy02LTQuNS0xMC41LTQuNS01LjYgMC05LjkgMS44LTEzIDUuMy0zLjEgMy41LTQuNiA3LjgtNC42IDEyLjkgMCA1LjIgMS42IDkuNCA0LjkgMTIuN3ptNy40LTI1LjFjMS4xLTIuNCAyLjUtMy42IDQuNC0zLjYgMyAwIDQuNSAzLjggNC41IDExLjVsLTEwLjYuMmMuMS0zIC42LTUuNyAxLjctOC4xem00Ni40LTRjLTIuNy0xLjItNi4xLTEuOS0xMC4yLTEuOS00LjIgMC03LjUgMS4xLTEwIDMuMnMtMy44IDQuNy0zLjggNy44YzAgMi43LjggNC44IDIuMyA2LjMgMS41IDEuNSAzLjkgMi44IDcgMy45IDIuOCAxIDQuOCAyIDUuOCAyLjkgMSAxIDEuNiAyLjEgMS42IDMuNiAwIDEuNC0uNSAyLjctMS42IDMuNy0xIDEuMS0yLjQgMS42LTQuMiAxLjYtNC40IDAtNy43LTMuMi0xMC05LjZsLTEuNy41LjQgMTBjMy42IDEuNCA3LjYgMi4xIDEyIDIuMSA0LjYgMCA4LjEtMSAxMC43LTMuMSAyLjYtMiAzLjktNC45IDMuOS04LjUgMC0yLjQtLjYtNC40LTEuOS01LjktMS4zLTEuNS0zLjQtMi44LTYuNC00LTMuMy0xLjItNS42LTIuMy02LjgtMy4zLTEuMi0xLTEuOC0yLjItMS44LTMuN3MuNC0yLjcgMS4zLTMuNyAyLTEuNCAzLjQtMS40YzQgMCA2LjkgMi45IDguNyA4LjZsMS43LS41LS40LTguNnptLTk2LjItLjljLTEuNC0uNy0yLjktMS00LjYtMS0xLjcgMC0zLjQuNy01LjMgMi4xLTEuOSAxLjQtMy4zIDMuMy00LjQgNS45bC4xLTgtMTUuMiAzdjEuNGwxLjUuMWMxLjkuMiAzIDEuNyAzLjIgNC40LjYgNi4yLjYgMTIuOCAwIDE5LjgtLjIgMi43LTEuMyA0LjEtMy4yIDQuNGwtMS41LjJ2MS45aDIxLjJWNDlsLTIuNy0uMmMtMS45LS4yLTMtMS43LTMuMi00LjQtLjYtNS44LS43LTEyLS4yLTE4LjQuNi0xIDEuOS0xLjYgMy45LTEuOCAyLS4yIDQuMy40IDYuNyAxLjhsMy43LTkuM3oiIHN0eWxlPSJjb2xvcjpyZ2IoMjMsIDIzLCAyMyk7ZmlsbDpyZ2IoMjU1LCAyNTUsIDI1NSk7c3Ryb2tlLXdpZHRoOjFweDtmb250LWZhbWlseTpHcmFwaGlrLCBzYW5zLXNlcmlmIj48L3BhdGg+PC9zdmc+"
+		displayFolder: Metadata
+		lineageTag: f4e6d48a-f65e-4354-9031-c2d43d25001f
+
+	measure Sidebar_HTML =
+			
+			VAR vScope         = FORMAT([Total Wealth (USD T)], """USD ""0.00""T""") & " · " & FORMAT([Billionaire Count], "#,##0")
+			VAR vCountries     = FORMAT(COUNTROWS(DimCountry), "#,##0") & " Economies · 18 Sectors"
+			VAR vSnapDate      = "" & [Latest Snapshot Date]
+			VAR vReconDelta    = FORMAT([Reconciliation Delta], """USD ""#,##0")
+			VAR vGdpExceptions = FORMAT([GDP Vintage Exceptions Count], "#,##0") & " country"
+			VAR vNullAge       = FORMAT([Null Rate % Age], "0.0%")
+			RETURN
+			"<style>
+			  * { box-sizing: border-box; margin: 0; padding: 0; }
+			  html, body { width: 100%; height: 100%; overflow: hidden; background: #181716; font-family: 'Segoe UI', sans-serif; }
+			  .sidebar {
+			    width: 340px; height: 2160px; background: #181716; color: #FFFFFF;
+			    border-right: 1px solid #2F2F2F; display: flex; flex-direction: column; justify-content: space-between;
+			  }
+			  .brand-box {
+			    height: 210px; padding: 38px 28px 24px 28px; border-bottom: 1px solid #2F2F2F;
+			  }
+			  .brand-sub {
+			    margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 2.4px;
+			    color: #8A8A8A; text-transform: uppercase;
+			  }
+			  .nav-zone {
+			    padding: 28px 24px 24px 24px; border-bottom: 1px solid #2F2F2F;
+			  }
+			  .section-hdr {
+			    display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+			  }
+			  .section-lbl {
+			    font-size: 12px; font-weight: 700; letter-spacing: 2.4px; color: #8A8A8A; text-transform: uppercase;
+			  }
+			  .section-tag {
+			    font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #DC0000; text-transform: uppercase;
+			  }
+			  .nav-placeholder {
+			    width: 100%; height: 394px;
+			  }
+			  .meta-zone {
+			    padding: 28px 28px; flex: 1; display: flex; flex-direction: column; gap: 18px;
+			  }
+			  .meta-row {
+			    padding-bottom: 16px; border-bottom: 1px solid #262524;
+			  }
+			  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+			  .meta-k {
+			    font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: #8A8A8A; text-transform: uppercase;
+			  }
+			  .meta-v {
+			    font-family: 'Georgia', serif; font-size: 21px; font-weight: 700; color: #FFFFFF; margin-top: 5px;
+			  }
+			  .meta-v.sans { font-family: 'Segoe UI', sans-serif; font-size: 17px; color: #D9D9D9; }
+			  .side-foot {
+			    padding: 24px 28px; border-top: 1px solid #2F2F2F; background: #020202;
+			  }
+			  .foot-k { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #DC0000; text-transform: uppercase; }
+			  .foot-v { font-size: 15px; color: #D9D9D9; margin-top: 6px; line-height: 1.4; }
+			</style>
+			
+			<aside class='sidebar'>
+			  <div>
+			    <div class='brand-box'>
+			      <img src='" & [Forbes_Logo_URI] & "' alt='Forbes' style='height:54px; width:auto; max-width:255px; object-fit:contain; filter:brightness(0) invert(1); display:block;' />
+			      <div class='brand-sub'>2026 Wealth Ledger</div>
+			    </div>
+			
+			    <div class='nav-zone'>
+			      <div class='section-hdr'>
+			        <span class='section-lbl'>Report Navigation</span>
+			        <span class='section-tag'>4 Modules</span>
+			      </div>
+			      <div class='nav-placeholder'></div>
+			    </div>
+			
+			    <div class='meta-zone'>
+			      <div class='section-lbl'>Model Metadata</div>
+			      <div class='meta-row'><div class='meta-k'>Active Scope</div><div class='meta-v'>" & vScope & "</div></div>
+			      <div class='meta-row'><div class='meta-k'>Coverage</div><div class='meta-v sans'>" & vCountries & "</div></div>
+			      <div class='meta-row'><div class='meta-k'>Snapshot Date</div><div class='meta-v sans'>" & vSnapDate & "</div></div>
+			      <div class='meta-row'><div class='meta-k'>Reconciliation Delta</div><div class='meta-v sans'>" & vReconDelta & "</div></div>
+			      <div class='meta-row'><div class='meta-k'>GDP Vintage Exceptions</div><div class='meta-v sans'>" & vGdpExceptions & "</div></div>
+			      <div class='meta-row'><div class='meta-k'>Age Disclosure Null Rate</div><div class='meta-v sans'>" & vNullAge & "</div></div>
+			    </div>
+			  </div>
+			
+			  <div class='side-foot'>
+			    <div class='foot-k'>Methodology Caveat</div>
+			    <div class='foot-v'>Private Net Worth Stock vs. Annual National GDP Flow</div>
+			  </div>
+			</aside>"
+		displayFolder: HTML Visuals
+		lineageTag: 1ce1242e-fa65-4d0b-bd95-cc11af45cc69
+
+	measure Header_ExecOverview_HTML =
+			
+			VAR vRatio     = [Wealth to GDP %]
+			VAR vStatus    = [Wealth to GDP % Status]
+			VAR vPillClass = IF(ISBLANK(vRatio), "neutral", IF(vStatus = -1, "alert", "neutral"))
+			VAR vPillText  =
+			    IF(
+			        ISBLANK(vRatio),
+			        "WEALTH / GDP: N/A (INDUSTRY FILTERED)",
+			        "WEALTH / GDP: " & FORMAT(vRatio, "0.0%") & IF(vStatus = -1, " · ALERT (>10%)", "")
+			    )
+			RETURN
+			"<style>
+			  * { box-sizing: border-box; margin: 0; padding: 0; }
+			  html, body { width: 100%; height: 100%; overflow: hidden; background: #FFFFFF; font-family: 'Segoe UI', sans-serif; }
+			  .topbar {
+			    width: 3500px; height: 136px; background: #FFFFFF; border-bottom: 1px solid #E5E5E5;
+			    padding: 0 48px; display: flex; justify-content: space-between; align-items: center;
+			  }
+			  .crumb { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #8A8A8A; text-transform: uppercase; }
+			  .page-h1 { font-family: 'Georgia', serif; font-size: 42px; font-weight: 700; color: #020202; margin-top: 4px; }
+			  .top-right { display: flex; align-items: center; gap: 24px; }
+			  .macro-pill {
+			    height: 72px; padding: 0 26px; display: flex; align-items: center;
+			    border: 1px solid #E5E5E5; background: #FCFCFC; font-size: 17px; font-weight: 700;
+			  }
+			  .macro-pill.alert { border-left: 5px solid #DC0000; color: #DC0000; }
+			  .macro-pill.neutral { border-left: 5px solid #8A8A8A; color: #2F2F2F; }
+			  .filter-placeholder { width: 260px; height: 72px; }
+			</style>
+			
+			<header class='topbar'>
+			  <div>
+			    <div class='crumb'>FORBES 2026 LEDGER &nbsp;/&nbsp; 01 OVERVIEW</div>
+			    <div class='page-h1'>Executive Overview</div>
+			  </div>
+			  <div class='top-right'>
+			    <div class='macro-pill " & vPillClass & "'>" & vPillText & "</div>
+			    <div class='filter-placeholder'></div>
+			  </div>
+			</header>"
+		displayFolder: HTML Visuals
+		lineageTag: 8abaa8b3-70fb-44d4-b9d0-4768fd325eff
+
