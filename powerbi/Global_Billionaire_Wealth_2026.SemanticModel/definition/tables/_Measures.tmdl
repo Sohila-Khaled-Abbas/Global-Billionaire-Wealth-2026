@@ -9,34 +9,39 @@ table _Measures
 
 	/// Sum of billionaire net worth in absolute US dollars for the current filter context.
 	measure 'Total Billionaire Wealth USD' = SUM(FactBillionaire[net_worth_usd])
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core
 		lineageTag: 707b177a-c543-40ec-9fb6-b5beb12fa4eb
 
 	/// Total billionaire net worth in billions of US dollars.
 	measure 'Total Wealth (USD B)' = DIVIDE([Total Billionaire Wealth USD], 1000000000, BLANK())
-		formatString: "USD"#,0.00B
+		formatString: """USD ""#,0.00""B"""
 		displayFolder: Core
+		lineageTag: d424a188-310f-44cd-b718-4f39f0c9f403
 
 	/// Total billionaire net worth in trillions of US dollars.
 	measure 'Total Wealth (USD T)' = DIVIDE([Total Billionaire Wealth USD], 1000000000000, BLANK())
-		formatString: "USD"#,0.00T
+		formatString: """USD ""#,0.00""T"""
 		displayFolder: Core
+		lineageTag: 89af5c5b-07e8-4bad-a42d-7a47cdf3a8f8
 
 	/// Average net worth per billionaire, including the four disclosed zero-wealth records.
 	measure 'Avg Net Worth' = AVERAGE(FactBillionaire[net_worth_usd])
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core
+		lineageTag: ee8ce650-3d7a-4ae6-ab5c-4ff32d5f1a84
 
 	/// Median net worth per billionaire in the current filter context.
 	measure 'Median Net Worth' = MEDIAN(FactBillionaire[net_worth_usd])
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core
+		lineageTag: 85c02a43-f5bb-4b0c-a941-e6b0c1682a48
 
 	/// Largest individual net worth in the current filter context.
 	measure 'Largest Fortune' = MAX(FactBillionaire[net_worth_usd])
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core
+		lineageTag: 67290912-3fc8-4418-830e-e494ae6e83fe
 
 	/// Share of wealth held by the ten largest fortunes in the current filter context, preserving country, industry, and tier filters.
 	measure 'Top 10 Share %' =
@@ -57,24 +62,31 @@ table _Measures
 			RETURN DIVIDE(TopTenWealth, [Total Billionaire Wealth USD], BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
+		lineageTag: e86da990-3d5c-4adb-b5ec-66535e360336
 
 	/// Current wealth as a share of the selected total, preserving report slicers.
 	measure 'Wealth Share % of All (ALLSELECTED)' = DIVIDE([Total Billionaire Wealth USD], CALCULATE([Total Billionaire Wealth USD], ALLSELECTED()), BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
+		lineageTag: f4ac25b8-f3f7-4bf7-bee2-a6739993e857
 
-	/// Selected billionaire wealth divided by the sum of GDP once per represented country. Stored and displayed as a ratio.
+	/// Selected billionaire wealth divided by the sum of GDP once per represented country. Stored and displayed as a ratio. Returns BLANK when DimIndustry (or FactBillionaire[industry]) is filtered, because a country GDP denominator is not meaningful for a single industry's wealth.
 	measure 'Wealth to GDP %' =
-			VAR CountryKeys = VALUES(FactBillionaire[iso3])
-			VAR SelectedGDP =
-				SUMX(
-					CountryKeys,
-					VAR CountryISO3 = FactBillionaire[iso3]
-					RETURN CALCULATE(MAX(FactCountrySnapshot[gdp_usd]), TREATAS({CountryISO3}, DimCountry[iso3]))
-				)
-			RETURN DIVIDE([Total Billionaire Wealth USD], SelectedGDP, BLANK())
+			IF(
+				ISFILTERED(DimIndustry) || ISFILTERED(FactBillionaire[industry]),
+				BLANK(),
+				VAR CountryKeys = VALUES(FactBillionaire[iso3])
+				VAR SelectedGDP =
+					SUMX(
+						CountryKeys,
+						VAR CountryISO3 = FactBillionaire[iso3]
+						RETURN CALCULATE(MAX(FactCountrySnapshot[gdp_usd]), TREATAS({CountryISO3}, DimCountry[iso3]))
+					)
+				RETURN DIVIDE([Total Billionaire Wealth USD], SelectedGDP, BLANK())
+			)
 		formatString: 0.0%
 		displayFolder: Concentration
+		lineageTag: 1560c9ec-e068-4e45-9719-b6422c194f59
 
 	/// Selected billionaire count per million residents using population summed once per represented country.
 	measure 'Billionaires per Million Pop' =
@@ -88,6 +100,7 @@ table _Measures
 			RETURN DIVIDE([Billionaire Count] * 1000000, SelectedPopulation, BLANK())
 		formatString: #,0.00
 		displayFolder: Concentration
+		lineageTag: bc9bb05b-af65-401a-836c-8458c554ff8c
 
 	/// GDP across represented countries divided by selected billionaire count.
 	measure 'GDP per Billionaire' =
@@ -99,10 +112,11 @@ table _Measures
 					RETURN CALCULATE(MAX(FactCountrySnapshot[gdp_usd]), TREATAS({CountryISO3}, DimCountry[iso3]))
 				)
 			RETURN DIVIDE(SelectedGDP, [Billionaire Count], BLANK())
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Concentration
+		lineageTag: 717b424a-c9cc-44e8-ad78-f7c1b0cca923
 
-	/// Largest selected industry wealth divided by wealth across the selected industries.
+	/// Largest selected industry wealth divided by wealth across the selected industries. Only meaningful at total or slicer-selection level: it ignores the industry on each row, so it repeats the same value if placed on an industry axis.
 	measure 'Sector Dominance %' =
 			VAR IndustryWealth =
 				ADDCOLUMNS(
@@ -114,6 +128,7 @@ table _Measures
 			RETURN DIVIDE(LargestIndustry, SelectedWealth, BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
+		lineageTag: 59534233-175d-4397-9fa5-187e9f7d6f39
 
 	/// Number of represented countries whose complete billionaire wealth exceeds 100% of GDP.
 	measure 'Countries Above 100% Wealth/GDP' =
@@ -127,8 +142,9 @@ table _Measures
 			)
 		formatString: #,0
 		displayFolder: Concentration
+		lineageTag: 1bd3d2e1-faff-4c37-b1be-dd65ae7b82d1
 
-	/// Share of selected global billionaire wealth held by the country with the greatest billionaire wealth.
+	/// Share of selected global billionaire wealth held by the country with the greatest billionaire wealth. Relative to the current selection: returns 100% when a single country is selected. Use at global or multi-country selection level.
 	measure 'Top Country Share %' =
 			VAR SelectedCountryWealth =
 				ADDCOLUMNS(
@@ -148,51 +164,61 @@ table _Measures
 			RETURN DIVIDE(TopCountryWealth, SelectedGlobalWealth, BLANK())
 		formatString: 0.0%
 		displayFolder: Concentration
+		lineageTag: 73a7efc7-fd31-43af-b1d6-387d5e3e3f2c
 
 	/// Self-made billionaire count divided by billionaire count in the current selection.
 	measure 'Self-Made Ratio %' = DIVIDE(CALCULATE([Billionaire Count], FactBillionaire[self_made] = TRUE()), [Billionaire Count], BLANK())
 		formatString: 0.0%
 		displayFolder: Demographics
+		lineageTag: 9d35e5c4-a958-4127-b3b1-97c03d369b63
 
 	/// Average disclosed age; blank ages are excluded by AVERAGE.
 	measure 'Avg Age' = AVERAGE(FactBillionaire[age])
 		formatString: 0.0
 		displayFolder: Demographics
+		lineageTag: 506a9d3b-9a48-4ca0-a7b2-5acdfb87a5d4
 
 	/// Female billionaire count divided by billionaire count in the current selection.
 	measure 'Female Share %' = DIVIDE(CALCULATE([Billionaire Count], FactBillionaire[gender] = "F"), [Billionaire Count], BLANK())
 		formatString: 0.0%
 		displayFolder: Demographics
+		lineageTag: b292f9c9-0275-4bc7-80cf-9a5bffdbb92c
 
 	/// Billionaire count in the current age band divided by the selected age-band population.
 	measure 'Age Band Share %' = DIVIDE([Billionaire Count], CALCULATE([Billionaire Count], ALLSELECTED(FactBillionaire[age_band])), BLANK())
 		formatString: 0.0%
 		displayFolder: Demographics
+		lineageTag: 7ea3edc8-e39c-4fa8-85c5-961c946a3aea
 
 	/// Billionaire records with no disclosed age in the current filter context.
 	measure 'Undisclosed Age Count' = CALCULATE([Billionaire Count], ISBLANK(FactBillionaire[age]))
 		formatString: #,0
 		displayFolder: Demographics
+		lineageTag: a2ee79a4-8aa5-425f-ab7b-ff74117cd4d7
 
 	/// Total billionaire net worth for the current industry and filter context.
 	measure 'Wealth by Industry' = [Total Billionaire Wealth USD]
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Industry
+		lineageTag: a9a688a5-52b5-4e63-85d3-68dd4d0a3cfc
 
 	/// Current industry wealth divided by wealth across selected industries.
 	measure 'Industry Share %' = DIVIDE([Wealth by Industry], CALCULATE([Wealth by Industry], ALLSELECTED(DimIndustry[industry])), BLANK())
 		formatString: 0.0%
 		displayFolder: Industry
+		lineageTag: c34ffa9b-9b06-4347-913d-5a64388946be
 
 	/// Dense rank of each industry by billionaire wealth within the selected industries.
 	measure 'Rank by Industry' = RANKX(ALLSELECTED(DimIndustry[industry]), [Wealth by Industry], , DESC, DENSE)
 		formatString: #,0
 		displayFolder: Industry
+		lineageTag: faf76864-5dee-4fec-ae50-951c131dc1fe
 
 	/// Billionaire record count in the current industry and filter context.
 	measure 'Billionaires per Industry' = [Billionaire Count]
 		formatString: #,0
 		displayFolder: Industry
+		lineageTag: f3321e72-72a6-41f5-9d0a-42885f9a791b
 
 	/// Individual-fact minus country-aggregate wealth, retaining country dimension filters and clearing person, industry, and tier filters.
 	measure 'Reconciliation Delta' =
@@ -201,23 +227,27 @@ table _Measures
 			VAR CountryWealth =
 				CALCULATE(SUM(FactCountrySnapshot[total_wealth_usd]), REMOVEFILTERS(DimIndustry))
 			RETURN IndividualWealth - CountryWealth
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Data Quality
+		lineageTag: c4a0222c-a300-449d-b632-a4ee0411eaeb
 
 	/// Share of selected billionaire records with age not disclosed.
 	measure 'Null Rate % Age' = DIVIDE(CALCULATE([Billionaire Count], ISBLANK(FactBillionaire[age])), [Billionaire Count], BLANK())
 		formatString: 0.00%
 		displayFolder: Data Quality
+		lineageTag: d7598c39-375c-4c18-9887-c6f900b11613
 
 	/// Share of selected billionaire records with state not disclosed.
 	measure 'Null Rate % State' = DIVIDE(CALCULATE([Billionaire Count], ISBLANK(FactBillionaire[state])), [Billionaire Count], BLANK())
 		formatString: 0.00%
 		displayFolder: Data Quality
+		lineageTag: 0b18acb2-2417-49be-899c-168523d884b4
 
 	/// Latest snapshot date represented in the selected billionaire records.
 	measure 'Latest Snapshot Date' = MAX(FactBillionaire[snapshot_date])
 		formatString: yyyy-mm-dd
 		displayFolder: Data Quality
+		lineageTag: 1c237d0a-b1e9-461b-ab05-35158159f93a
 
 	/// Number of countries retained with an earlier-than-standard GDP vintage.
 	measure 'GDP Vintage Exceptions Count' =
@@ -227,169 +257,208 @@ table _Measures
 			)
 		formatString: #,0
 		displayFolder: Data Quality
+		lineageTag: 94940027-e72f-49a3-8347-95a595386d60
 
 	/// User-approved benchmark of 3,384 billionaire records.
 	measure 'Billionaire Count Target' = 3384
 		formatString: #,0
 		displayFolder: Core\Targets
+		lineageTag: 49303410-217c-425c-b7d2-3d36dbb45993
 
 	/// Actual billionaire count minus its approved target.
 	measure 'Billionaire Count Variance' = [Billionaire Count] - [Billionaire Count Target]
 		formatString: #,0;(#,0);-
 		displayFolder: Core\Targets
+		lineageTag: ce17abe8-6181-406f-9b75-ca075de9b296
 
 	/// Target status for billionaire count: 1 meets or exceeds target, 0 equals target, -1 misses.
 	measure 'Billionaire Count Status' = SWITCH(TRUE(), [Billionaire Count Variance] = 0, 0, [Billionaire Count Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Core\Targets
+		lineageTag: 20e11d6b-0ab1-4607-b2bd-5495aea2e809
 
 	/// User-approved benchmark of USD 19.64 trillion.
 	measure 'Total Wealth (USD T) Target' = 19.64
-		formatString: "USD"#,0.00T
+		formatString: """USD ""#,0.00""T"""
 		displayFolder: Core\Targets
+		lineageTag: 6e0c9b2a-b9bb-4923-9d60-7d32961eeb40
 
 	/// Actual total wealth in trillions minus its approved target.
 	measure 'Total Wealth (USD T) Variance' = [Total Wealth (USD T)] - [Total Wealth (USD T) Target]
-		formatString: "USD"#,0.000T;("USD"#,0.000T);-
+		formatString: "USD "#,0.000"T";("USD "#,0.000"T");-
 		displayFolder: Core\Targets
+		lineageTag: 217b3cdf-a968-4636-ab22-bcef892b6a18
 
 	/// Target status using the two-decimal precision of the approved trillion-dollar benchmark.
 	measure 'Total Wealth (USD T) Status' = SWITCH(TRUE(), ROUND([Total Wealth (USD T)], 2) = [Total Wealth (USD T) Target], 0, ROUND([Total Wealth (USD T)], 2) > [Total Wealth (USD T) Target], 1, -1)
 		formatString: #,0
 		displayFolder: Core\Targets
+		lineageTag: 8ba59fd9-6d1b-4ffd-92b8-18fbb811f222
 
 	/// User-approved self-made ratio benchmark of 66.6%.
 	measure 'Self-Made Ratio % Target' = 0.666
 		formatString: 0.0%
 		displayFolder: Demographics\Targets
+		lineageTag: 8b27a5dd-396a-4b69-9955-2bcf6a32b015
 
 	/// Actual self-made share minus its approved target.
 	measure 'Self-Made Ratio % Variance' = [Self-Made Ratio %] - [Self-Made Ratio % Target]
 		formatString: 0.0%;(0.0%);-
 		displayFolder: Demographics\Targets
+		lineageTag: 1d3c588f-4d9e-4160-8d77-098371c1709b
 
 	/// Target status using the one-decimal percentage precision of the approved benchmark.
 	measure 'Self-Made Ratio % Status' = SWITCH(TRUE(), ROUND([Self-Made Ratio %], 3) = [Self-Made Ratio % Target], 0, ROUND([Self-Made Ratio %], 3) > [Self-Made Ratio % Target], 1, -1)
 		formatString: #,0
 		displayFolder: Demographics\Targets
+		lineageTag: 6d0c56b3-0b22-4b0d-be7c-2282c7b96593
 
 	/// Snapshot benchmark of 42.5% global billionaire wealth held by the top country (United States).
 	measure 'Top Country Share % Target' = 0.425
 		formatString: 0.0%
 		displayFolder: Concentration\Targets
+		lineageTag: 040e6c63-e084-4d5f-ad35-918f3fb789b8
 
 	/// Top country's share of selected global billionaire wealth minus the snapshot benchmark.
 	measure 'Top Country Share % Variance' = [Top Country Share %] - [Top Country Share % Target]
 		formatString: 0.00%;(0.00%);-
 		displayFolder: Concentration\Targets
+		lineageTag: cd2b9c48-abde-4cab-8f3e-4a6dc33af2d4
 
-	/// Target status; a lower top-country share of selected global wealth is favorable.
+	/// Target status; a lower top-country share of selected global wealth is favorable. Compares values rounded to 0.1 percentage point, so differences smaller than 0.05 pp (e.g. 42.48% actual vs 42.5% target) read as 0 (at target), not as better.
 	measure 'Top Country Share % Status' = SWITCH(TRUE(), ROUND([Top Country Share %] * 100, 1) = ROUND([Top Country Share % Target] * 100, 1), 0, ROUND([Top Country Share %] * 100, 1) < ROUND([Top Country Share % Target] * 100, 1), 1, -1)
 		formatString: #,0
 		displayFolder: Concentration\Targets
+		lineageTag: 2407aac4-9462-4fe1-af60-239f3d7907bd
 
 	/// Snapshot benchmark at the 10% Moderate/High wealth-to-GDP tier boundary, not a goal.
 	measure 'Wealth to GDP % Target' = 0.10
 		formatString: 0.0%
 		displayFolder: Concentration\Targets
+		lineageTag: 0b6568ae-afd2-4f9c-96b7-ea6e724ea08a
 
 	/// Aggregate wealth-to-GDP ratio minus the 10% tier-boundary snapshot benchmark.
 	measure 'Wealth to GDP % Variance' = [Wealth to GDP %] - [Wealth to GDP % Target]
 		formatString: 0.0%;(0.0%);-
 		displayFolder: Concentration\Targets
+		lineageTag: f23d0fb9-f37e-4fa0-a1e3-f5713c28afb3
 
-	/// Benchmark status; a lower aggregate wealth-to-GDP ratio represents lower concentration.
-	measure 'Wealth to GDP % Status' = SWITCH(TRUE(), [Wealth to GDP % Variance] = 0, 0, [Wealth to GDP % Variance] < 0, 1, -1)
+	/// Target status; a lower wealth-to-GDP ratio is favorable. BLANK where the ratio is BLANK (industry-filtered context).
+	measure 'Wealth to GDP % Status' =
+			IF(
+				ISBLANK([Wealth to GDP %]),
+				BLANK(),
+				SWITCH(TRUE(), [Wealth to GDP % Variance] = 0, 0, [Wealth to GDP % Variance] < 0, 1, -1)
+			)
 		formatString: #,0
 		displayFolder: Concentration\Targets
+		lineageTag: afc9b99a-9274-4b06-93d4-50a0660698a2
 
 	/// User-approved benchmark of five countries above 100% wealth-to-GDP.
 	measure 'Countries Above 100% Wealth/GDP Target' = 5
 		formatString: #,0
 		displayFolder: Concentration\Targets
+		lineageTag: 67980a2e-a707-46f0-b405-d3124a2df24c
 
 	/// Actual country count above 100% wealth-to-GDP minus its target.
 	measure 'Countries Above 100% Wealth/GDP Variance' = [Countries Above 100% Wealth/GDP] - [Countries Above 100% Wealth/GDP Target]
 		formatString: #,0;(#,0);-
 		displayFolder: Concentration\Targets
+		lineageTag: 8fccaaf7-fa02-43c7-91ab-7e28e61cf8f0
 
 	/// Target status; fewer countries above 100% wealth-to-GDP is favorable.
 	measure 'Countries Above 100% Wealth/GDP Status' = SWITCH(TRUE(), [Countries Above 100% Wealth/GDP Variance] = 0, 0, [Countries Above 100% Wealth/GDP Variance] < 0, 1, -1)
 		formatString: #,0
 		displayFolder: Concentration\Targets
+		lineageTag: 79cb57ef-29c2-4a2c-95dd-373984895353
 
 	/// Full-population snapshot average net worth, used as the approved baseline target.
 	measure 'Avg Net Worth Target' = 5803649449.172577
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core\Targets
+		lineageTag: 07e43983-08b4-469c-ac92-92a865e05eb6
 
-	/// Actual average net worth minus the snapshot baseline.
-	measure 'Avg Net Worth Variance' = [Avg Net Worth] - [Avg Net Worth Target]
-		formatString: "USD"#,0;("USD"#,0);-
+	/// Actual average net worth minus the snapshot baseline, both rounded to display precision (whole USD) so floating-point noise cannot register as a variance.
+	measure 'Avg Net Worth Variance' = ROUND(ROUND([Avg Net Worth], 0) - ROUND([Avg Net Worth Target], 0), 0)
+		formatString: "USD "#,0;("USD "#,0);-
 		displayFolder: Core\Targets
+		lineageTag: 61f1810d-215f-4a1d-97b4-b0750b61254a
 
 	/// Baseline status; higher average net worth is favorable.
 	measure 'Avg Net Worth Status' = SWITCH(TRUE(), [Avg Net Worth Variance] = 0, 0, [Avg Net Worth Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Core\Targets
+		lineageTag: 7ca9fb02-0a0d-45c4-9d1b-8bbd507e9b30
 
 	/// Full-population snapshot median net worth, used as the approved baseline target.
 	measure 'Median Net Worth Target' = 2446150000
-		formatString: "USD"#,0
+		formatString: "USD "#,0
 		displayFolder: Core\Targets
+		lineageTag: bc04ff61-5a05-415b-a62a-c8f2e33e27af
 
 	/// Actual median net worth minus the snapshot baseline.
 	measure 'Median Net Worth Variance' = [Median Net Worth] - [Median Net Worth Target]
-		formatString: "USD"#,0;("USD"#,0);-
+		formatString: "USD "#,0;("USD "#,0);-
 		displayFolder: Core\Targets
+		lineageTag: 7b6fcd3d-4c23-4bb8-adfc-0440d891e5e4
 
 	/// Baseline status; higher median net worth is favorable.
 	measure 'Median Net Worth Status' = SWITCH(TRUE(), [Median Net Worth Variance] = 0, 0, [Median Net Worth Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Core\Targets
+		lineageTag: bcf55690-e743-4631-a877-50833e95c850
 
 	/// Full-population snapshot top-ten wealth share, used as the approved baseline target.
 	measure 'Top 10 Share % Target' = 0.13059384036176
 		formatString: 0.0%
 		displayFolder: Concentration\Targets
+		lineageTag: 19656fdd-aa88-4b46-a745-4cb2d76dd0ee
 
-	/// Actual top-ten wealth share minus the snapshot baseline.
-	measure 'Top 10 Share % Variance' = [Top 10 Share %] - [Top 10 Share % Target]
+	/// Actual top-ten wealth share minus the snapshot baseline, both rounded to display precision (0.1 percentage point) so floating-point noise cannot register as a variance.
+	measure 'Top 10 Share % Variance' = ROUND(ROUND([Top 10 Share %], 3) - ROUND([Top 10 Share % Target], 3), 3)
 		formatString: 0.0%;(0.0%);-
 		displayFolder: Concentration\Targets
+		lineageTag: 712b6c21-6409-468e-9e35-d41126c518ac
 
 	/// Baseline status; a lower top-ten wealth share is favorable.
 	measure 'Top 10 Share % Status' = SWITCH(TRUE(), [Top 10 Share % Variance] = 0, 0, [Top 10 Share % Variance] < 0, 1, -1)
 		formatString: #,0
 		displayFolder: Concentration\Targets
+		lineageTag: 2dd94b37-033c-4e75-9082-de599c92295a
 
 	/// Full-population snapshot female share, used as the approved baseline target.
 	measure 'Female Share % Target' = 0.14007092198582
 		formatString: 0.0%
 		displayFolder: Demographics\Targets
+		lineageTag: df685926-9731-465d-8e12-a6fa85e21591
 
-	/// Actual female share minus the snapshot baseline.
-	measure 'Female Share % Variance' = [Female Share %] - [Female Share % Target]
+	/// Actual female share minus the snapshot baseline, both rounded to display precision (0.1 percentage point) so floating-point noise cannot register as a variance.
+	measure 'Female Share % Variance' = ROUND(ROUND([Female Share %], 3) - ROUND([Female Share % Target], 3), 3)
 		formatString: 0.0%;(0.0%);-
 		displayFolder: Demographics\Targets
+		lineageTag: 63376a66-173f-4dd0-b862-770cd8c1c43a
 
 	/// Baseline status; a higher female share is favorable.
 	measure 'Female Share % Status' = SWITCH(TRUE(), [Female Share % Variance] = 0, 0, [Female Share % Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Demographics\Targets
+		lineageTag: e65ec9d4-00e7-4484-9c23-4b5b776376a4
 
 	/// Full-population snapshot mean of disclosed ages, used as the approved baseline target.
 	measure 'Avg Age Target' = 65.288069544365
 		formatString: 0.0
 		displayFolder: Demographics\Targets
+		lineageTag: e30d061f-15b6-47c9-a29e-930932dde63b
 
-	/// Actual average age minus the snapshot baseline.
-	measure 'Avg Age Variance' = [Avg Age] - [Avg Age Target]
+	/// Actual average age minus the snapshot baseline, both rounded to display precision (0.1 year) so floating-point noise cannot register as a variance.
+	measure 'Avg Age Variance' = ROUND(ROUND([Avg Age], 1) - ROUND([Avg Age Target], 1), 1)
 		formatString: 0.0;(0.0);-
 		displayFolder: Demographics\Targets
+		lineageTag: 1beb6271-05a3-4607-b982-f988fbd54a72
 
 	/// Descriptive status: 1 above, 0 at, or -1 below the snapshot average-age benchmark; no favorable direction is implied.
 	measure 'Avg Age Status' = SWITCH(TRUE(), [Avg Age Variance] = 0, 0, [Avg Age Variance] > 0, 1, -1)
 		formatString: #,0
 		displayFolder: Demographics\Targets
+		lineageTag: a7c53b9b-d250-4462-9746-50eda3361327
 
