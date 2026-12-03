@@ -70,20 +70,32 @@ table _Measures
 		displayFolder: Concentration
 		lineageTag: f4ac25b8-f3f7-4bf7-bee2-a6739993e857
 
-	/// Selected billionaire wealth divided by the sum of GDP once per represented country. Stored and displayed as a ratio. Returns BLANK when DimIndustry (or FactBillionaire[industry]) is filtered, because a country GDP denominator is not meaningful for a single industry's wealth.
+	/// Selected billionaire wealth divided by the sum of GDP once per represented country. Stored and displayed as a ratio. Only meaningful at global and country grain: returns BLANK whenever any FactBillionaire attribute other than country/iso3 is filtered (industry, wealth tier, age band, gender, self-made, state, city, person, etc.), because a slice of wealth divided by whole-country GDP is not a valid ratio.
 	measure 'Wealth to GDP %' =
-			IF(
-				ISFILTERED(DimIndustry) || ISFILTERED(FactBillionaire[industry]),
-				BLANK(),
-				VAR CountryKeys = VALUES(FactBillionaire[iso3])
-				VAR SelectedGDP =
-					SUMX(
-						CountryKeys,
-						VAR CountryISO3 = FactBillionaire[iso3]
-						RETURN CALCULATE(MAX(FactCountrySnapshot[gdp_usd]), TREATAS({CountryISO3}, DimCountry[iso3]))
-					)
-				RETURN DIVIDE([Total Billionaire Wealth USD], SelectedGDP, BLANK())
-			)
+			VAR KeepIso3 = VALUES(FactBillionaire[iso3])
+			VAR KeepCountry = VALUES(FactBillionaire[country])
+			VAR RowsInContext = COUNTROWS(FactBillionaire)
+			VAR RowsCountryOnly =
+				CALCULATE(
+					COUNTROWS(FactBillionaire),
+					REMOVEFILTERS(FactBillionaire),
+					KeepIso3,
+					KeepCountry
+				)
+			VAR HasNonCountryFilter = RowsInContext <> RowsCountryOnly
+			RETURN
+				IF(
+					HasNonCountryFilter,
+					BLANK(),
+					VAR CountryKeys = VALUES(FactBillionaire[iso3])
+					VAR SelectedGDP =
+						SUMX(
+							CountryKeys,
+							VAR CountryISO3 = FactBillionaire[iso3]
+							RETURN CALCULATE(MAX(FactCountrySnapshot[gdp_usd]), TREATAS({CountryISO3}, DimCountry[iso3]))
+						)
+					RETURN DIVIDE([Total Billionaire Wealth USD], SelectedGDP, BLANK())
+				)
 		formatString: 0.0%
 		displayFolder: Concentration
 		lineageTag: 1560c9ec-e068-4e45-9719-b6422c194f59
@@ -208,8 +220,8 @@ table _Measures
 		displayFolder: Industry
 		lineageTag: c34ffa9b-9b06-4347-913d-5a64388946be
 
-	/// Dense rank of each industry by billionaire wealth within the selected industries.
-	measure 'Rank by Industry' = RANKX(ALLSELECTED(DimIndustry[industry]), [Wealth by Industry], , DESC, DENSE)
+	/// Dense rank of the industry's wealth among the selected industries (1 = largest). Returns BLANK on total rows or any context that is not exactly one industry.
+	measure 'Rank by Industry' = IF(HASONEVALUE(DimIndustry[industry]), RANKX(ALLSELECTED(DimIndustry[industry]), [Wealth by Industry], , DESC, DENSE), BLANK())
 		formatString: #,0
 		displayFolder: Industry
 		lineageTag: faf76864-5dee-4fec-ae50-951c131dc1fe
@@ -343,7 +355,7 @@ table _Measures
 		displayFolder: Concentration\Targets
 		lineageTag: f23d0fb9-f37e-4fa0-a1e3-f5713c28afb3
 
-	/// Target status; a lower wealth-to-GDP ratio is favorable. BLANK where the ratio is BLANK (industry-filtered context).
+	/// Target status; a lower wealth-to-GDP ratio is favorable. BLANK wherever Wealth to GDP % is BLANK (any non-country filter), so it is only meaningful at global and country grain.
 	measure 'Wealth to GDP % Status' =
 			IF(
 				ISBLANK([Wealth to GDP %]),

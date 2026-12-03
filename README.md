@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Global Billionaire Wealth to GDP (2026)
+# ⚡️ Global Billionaire Wealth to GDP (2026)
 
 ### *High-Performance Macroeconomic Analytics & Capital Concentration Intelligence*
 
@@ -33,17 +33,16 @@
 
 ---
 
-## ⚡ At a Glance
+## ⚡️ At a Glance
 
 <div align="center">
 
-| 💰 Cumulative Wealth | 👥 Total Fortunes | 🌍 Sovereign States | 🚀 Self-Made Ratio | 💻 Dominant Sector | 🏛️ Top Sovereign Concentration |
+| 💰 Cumulative Wealth | 👥 Total Fortunes | 🌍 Sovereign States | 🚀 Self-Made Ratio | 💻 Dominant Sector | 🏛 Top Sovereign Concentration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **$19.64T** | **3,384** | **80** | **66.6%** | **Technology ($4.75T)** | **USA (29.0% GDP)** |
 
 </div>
 
-```
 Global Capital Distribution by Top 5 Economic Powers
 ────────────────────────────────────────────────────────────────────────────────
 🇺🇸 United States │ ████████████████████████████████████████  $8.34T  (978 Titans)
@@ -52,7 +51,6 @@ Global Capital Distribution by Top 5 Economic Powers
 🇩🇪 Germany       │ █████                                     $0.99T  (212 Titans)
 🇷🇺 Russia        │ ███                                       $0.65T  (149 Titans)
 ────────────────────────────────────────────────────────────────────────────────
-```
 
 ---
 
@@ -87,9 +85,9 @@ The **Global Billionaire Wealth to GDP (2026)** analytics suite provides an exec
 
 ---
 
-## 🏛️ Dimensional Semantic Model & Schema
+## 🏛 Dimensional Semantic Model & Schema
 
-The Power BI Semantic Model implements a star/snowflake dimensional model authored in TMDL. The architecture separates clean descriptive dimensions (`DimCountry`, `DimIndustry`) from granular individual and national facts (`FactBillionaire`, `FactCountrySnapshot`).
+The Power BI Semantic Model implements a star/snowflake dimensional model authored in TMDL. The architecture separates clean descriptive dimensions (DimCountry, DimIndustry) from granular individual and national facts (FactBillionaire, FactCountrySnapshot).
 
 <div align="center">
 
@@ -111,17 +109,32 @@ The Power BI Semantic Model implements a star/snowflake dimensional model author
 
 | Table Name | Role | Grain / Identifier | Foreign Keys | Columns | Record Count | Description & Key Attributes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`DimCountry`** | Conformed Dimension | `iso3` | — | 5 | 80 | Standardized sovereign entities (`iso3`, `country`, `wb_country_name`), enriched with composite display labels (`country_display_label`) and cross-system alignment flags (`country_name_alignment`). |
-| **`DimIndustry`** | Natural Dimension | `industry` | — | 1 | 18 | Standardized global economic industry classifications deduplicated and cleaned via `fn_CleanText`. |
-| **`FactBillionaire`** | Individual Fact | One row per billionaire; `forbes_uri` + `snapshot_date` is unique in this snapshot (`rank` is not unique) | `iso3` (Many-to-1) | 24 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, plus derived cohorts: `wealth_tier` ($100B+ down to Below $1B with sort key), `age_band` (7 demographic brackets plus undisclosed), and `self_made_label`. A hidden country display copy supports the requested Country > State > City hierarchy. |
-| **`FactCountrySnapshot`** | Macro Fact | `iso3` | `iso3` (Many-to-1) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: `gdp_vintage_status`, `wealth_gdp_comparison` ($\ge 100\%$), and `wealth_concentration_sort`. |
-| **`_Measures`** | Measure Container | — | — | — | — | Measure-only table with 62 documented DAX measures in Core, Concentration, Demographics, Industry, and Data Quality folders, including targets, variances, and status indicators. |
+| **`DimCountry`** | Conformed Dimension | iso3 | — | 5 | 80 | Standardized sovereign entities (iso3, country, wb_country_name), enriched with composite display labels (country_display_label) and cross-system alignment flags (country_name_alignment). |
+| **`DimIndustry`** | Natural Dimension | industry | — | 1 | 18 | Standardized global economic industry classifications deduplicated and cleaned via fn_CleanText. |
+| **`FactBillionaire`** | Individual Fact | One row per billionaire; forbes_uri + snapshot_date is unique in this snapshot (rank is not unique) | iso3 (Many-to-1) | 25 | 3,384 | Granular micro fortunes with net worth, demographics, geography, self-made classification, Forbes portrait image_url (442 portraits; shared placeholder URLs nulled), plus derived cohorts: wealth_tier ($100B+ down to Below $1B with sort key), age_band (7 demographic brackets plus undisclosed), and self_made_label. A hidden country display copy supports the requested Country > State > City hierarchy. |
+| **`FactCountrySnapshot`** | Macro Fact | iso3 | iso3 (Many-to-1) | 25 | 80 | Macroeconomic sovereign metrics: GDP, population, total wealth, mean/median wealth, density, dominance scores, plus derived attributes: gdp_vintage_status, wealth_gdp_comparison ($\ge 100\%$), and wealth_concentration_sort. |
+| **`_Measures`** | Measure Container | — | — | — | — | Measure-only table with 62 documented DAX measures in Core, Concentration, Demographics, Industry, and Data Quality folders, including targets, variances, and status indicators, plus 7 report-shell measures (HTML/CSS and logo) in the `HTML Visuals` and `Metadata` folders (69 in total). |
 
 #### 🔗 Model Relationships & Cardinality
-- **`FactBillionaire` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`.
-- **`FactCountrySnapshot` $\to$ `DimCountry`**: Many-to-One (`* : 1`) single-directional relationship on `iso3`; country filters flow from the dimension to the macro fact.
+- **`FactBillionaire` $\to$ `DimCountry`**: Many-to-One (* : 1) single-directional relationship on iso3.
+- **`FactCountrySnapshot` $\to$ `DimCountry`**: Many-to-One (* : 1) single-directional relationship on iso3; country filters flow from the dimension to the macro fact.
 
-The fact tables retain separate grains: individual fortunes in `FactBillionaire` and one country snapshot per `iso3` in `FactCountrySnapshot`. Both local CSV connectors use the `p_DataFolderPath` Power Query parameter. It currently stores this workstation's absolute `data\raw` path; when moving the repository, update that parameter once in Power Query.
+The fact tables retain separate grains: individual fortunes in FactBillionaire and one country snapshot per iso3 in FactCountrySnapshot.
+
+### Data sources and refresh
+
+The model reads its three repo-hosted CSVs (`data/raw/billionaire_individual_2026.csv`, `data/raw/billionaire_country_aggregate_2026.csv`, `data/enriched/forbes_images.csv`) directly from GitHub with `Web.Contents` (fixed base URL `https://raw.githubusercontent.com` plus a `RelativePath`). There are no local file paths and no `File.Contents` calls on `main`, so refresh works in Power BI Desktop and in the Power BI Service without a gateway.
+
+| Parameter | Default | Purpose |
+| :--- | :--- | :--- |
+| `p_GitHubRef` | `main` | Git ref (branch, tag or commit) the CSVs are read from. Point it at a tag or commit to refresh against a frozen version of the data. |
+| `p_SnapshotDate` | `2026-04-10` | Snapshot date stamped on the facts. |
+
+**Failure behavior.** An HTTP error (for example a 404 for a wrong ref or a missing file) makes the refresh fail loudly. Nothing is silently loaded as empty data.
+
+**Credentials and privacy levels.** In Desktop open File > Options and settings > Data source settings, select `https://raw.githubusercontent.com`, choose Edit Permissions, then set Credentials to Anonymous and Privacy Level to Public. In the Service set the same (Anonymous, Public) in the semantic model's data source credentials. This stops a `Formula.Firewall` error when the staged image lookup is merged into `FactBillionaire`.
+
+**Local development.** A Local mode (`p_SourceMode`, `p_DataFolderPath`, `p_EnrichedFolderPath`) is kept off `main`, on a dev branch, so the published model has no local file dependency. See `docs/dev-local-source-switch.md` for the queries to apply on that branch. Do not merge it into `main`.
 
 ---
 
@@ -137,7 +150,7 @@ To ensure high data integrity and prevent many-to-many Cartesian explosion, the 
   <img src="assets/industry-diagram.png" alt="Industry Bridge & Normalization Flow" width="380" />
 </p>
 
-### 🛡️ Country Key & Referential Integrity Verification
+### 🛡 Country Key & Referential Integrity Verification
 
 <p align="center">
   <img src="assets/relationships-diagram.png" alt="Country Key ISO3 Validation Flow" width="650" />
@@ -149,23 +162,24 @@ To ensure high data integrity and prevent many-to-many Cartesian explosion, the 
 
 ## 🔍 Power Query Engineering & QA Audit Framework
 
-The Power BI project incorporates a structured Power Query ETL pipeline authored across 9 organized query groups with 84 named expressions. Only the four dimension/fact tables are partitioned and loaded; staging, intermediate, QA, archive, and remote-source expressions remain unloaded:
+The Power BI project incorporates a structured Power Query ETL pipeline authored across 9 organized query groups with 88 named expressions. Only the four dimension/fact tables are partitioned and loaded; staging, intermediate, QA, archive, and remote-source expressions remain unloaded:
 
-- **`00_Parameters & Functions`**: 
-  - Dynamic parameters: `p_DataFolderPath` and `p_SnapshotDate` (`2026-04-10`).
-  - Production M function library: `fn_CleanText` (whitespace trimming & non-printable character removal), `fn_NormalizeISO3` (null-safe 3-character uppercase ISO standardization), `fn_SafeDivide` (division-by-zero protection), `fn_StandardizeCountry`, and `fn_ParseIndustries`.
-- **`01_Source`**: Parameterized raw CSV connectors (`src_BillionaireIndividual`, `src_BillionaireCountry`).
-- **`02_Staging`**: Type-coerced, null-sanitized staging queries enforcing strict schema contracts (`stg_BillionaireIndividual`, `stg_BillionaireCountry`).
-- **`03_Transformations`**: Industry bridge table generation and deduplicated industry lookup (`int_BillionaireIndustryBridge`, `int_IndustryLookup`).
-- **`04_DataModel`**: Production dimensions (`DimCountry`, `DimIndustry`) and facts (`FactBillionaire`, `FactCountrySnapshot`).
+- **`00_Parameters & Functions`**:
+  - Dynamic parameters: p_GitHubRef (main) and p_SnapshotDate (2026-04-10).
+  - Production M function library: fn_CleanText (whitespace trimming & non-printable character removal), fn_NormalizeISO3 (null-safe 3-character uppercase ISO standardization), fn_SafeDivide (division-by-zero protection), fn_StandardizeCountry, and fn_ParseIndustries.
+- **`01_Source`**: Web-only CSV connectors (src_BillionaireIndividual, src_BillionaireCountry, src_ForbesImages), each the single read point for its file, plus src_SourceFreshness (row count, latest scrape timestamp, git ref and UTC load time per source; load disabled) and the Forbes live/index and ISO connectors used only by QA.
+- **`02_Staging`**: Type-coerced, null-sanitized staging queries enforcing strict schema contracts (stg_BillionaireIndividual, stg_BillionaireCountry).
+- **`03_Transformations`**: Industry bridge table generation and deduplicated industry lookup (int_BillionaireIndustryBridge, int_IndustryLookup).
+- **`04_DataModel`**: Production dimensions (DimCountry, DimIndustry) and facts (FactBillionaire, FactCountrySnapshot).
 - **`05_QA & Reconciliation`**: Automated continuous audit suite:
-  - `tmp_SourceSchemaContract`: Schema invariant checks ensuring column names and types match specifications.
-  - `tmp_SnapshotProvenanceValidation` & `tmp_SnapshotProvenanceDetail`: Cross-table snapshot date and timestamp verification.
-  - `tmp_GDPVintageExceptionDetail`: Audits historical reference years, explicitly documenting Liechtenstein 2022 GDP observation.
-  - `tmp_FinalFactGrainValidation`: Checks unique `forbes_uri` + `snapshot_date` and `iso3` + `snapshot_date` composite keys; rank ties are valid source data.
-  - `tmp_FunctionLibraryValidation`: Automated test harness for M transformation functions.
-  - `tmp_DimCountryEnrichmentValidation`: Audits composite display labels and nomenclature alignment flags.
-  - `tmp_GalaxyFactReconciliation` & `qa_CountryReconciliation`: Verifies 100% referential integrity and exact balance sheet parity ($19.64 Trillion exact match across micro and macro grains).
+  - tmp_SourceSchemaContract: Schema invariant checks ensuring column names and types match specifications.
+  - tmp_SnapshotProvenanceValidation & tmp_SnapshotProvenanceDetail: Cross-table snapshot date and timestamp verification.
+  - tmp_GDPVintageExceptionDetail: Audits historical reference years, explicitly documenting Liechtenstein 2022 GDP observation.
+  - tmp_FinalFactGrainValidation: Checks unique forbes_uri + snapshot_date and iso3 + snapshot_date composite keys; rank ties are valid source data.
+  - tmp_FunctionLibraryValidation: Automated test harness for M transformation functions.
+  - tmp_DimCountryEnrichmentValidation: Audits composite display labels and nomenclature alignment flags.
+  - tmp_GalaxyFactReconciliation & qa_CountryReconciliation: Verifies 100% referential integrity and exact balance sheet parity ($19.64 Trillion exact match across micro and macro grains).
+  - qa_ReconciliationGate: Compares the staged individual and country sources to the validated April 2026 baseline (3,384 fortunes, 80 countries, USD 19,639,549,736,000). Reports `ETL ERROR` when the two sources disagree with each other, `DATA CHANGE: old -> new` when they agree but differ from the baseline, otherwise `OK`. Load disabled; inspect in Power Query.
 - **`99_Archive`**: Legacy connectors and staging archive queries.
 
 The Forbes live/index and ISO web queries are not upstream of the four loaded tables. A model refresh therefore does not depend on network availability for those QA-only expressions; manually refreshing a remote QA query still requires network access.
@@ -182,7 +196,7 @@ Sovereign states are categorized across five distinct wealth-to-GDP tiers, illus
 | :--- | :---: | :---: | :--- | :--- |
 | 🚨 **Extreme** | $\ge 40\%$ | 9 | St. Kitts & Nevis (860.7%), Cyprus (148.7%), HK (103.9%), Israel (42.4%) | Capital sanctuaries, financial hubs, and citizenship-by-investment states. |
 | 🔥 **Very High** | $20\%\text{ to }<40\%$ | 12 | United States (29.0%), Russia (30.1%), India (25.3%), Germany (21.0%) | Major industrial superpowers with massive domestic billionaire conglomerates. |
-| ⚡ **High** | $10\%\text{ to }<20\%$ | 21 | China (11.4%), France (18.7%), Canada (19.8%), Brazil (12.1%) | Diversified large economies with balanced corporate distributions. |
+| ⚡️ **High** | $10\%\text{ to }<20\%$ | 21 | China (11.4%), France (18.7%), Canada (19.8%), Brazil (12.1%) | Diversified large economies with balanced corporate distributions. |
 | 🌿 **Moderate** | $3\%\text{ to }<10\%$ | 29 | United Kingdom (7.3%), Japan (5.4%), South Korea (8.7%), Turkey (8.4%) | Advanced OECD economies with distributed corporate equity ownership. |
 | 💧 **Low** | $< 3\%$ | 9 | Netherlands (2.9%), Saudi Arabia (2.1%), Poland (1.6%), South Africa (1.9%) | Resource economies with sovereign wealth funds or emerging corporate sectors. |
 
@@ -196,13 +210,13 @@ Key analytical formulas implemented in the semantic layer:
 
 ### 1. Total Filtered Billionaire Count
 ```dax
-Billionaire Count = 
+Billionaire Count =
 COUNTROWS(FactBillionaire)
 ```
 
 ### 2. Cumulative Billionaire Net Worth ($ USD)
 ```dax
-Total Billionaire Wealth USD = 
+Total Billionaire Wealth USD =
 SUM(FactBillionaire[net_worth_usd])
 ```
 
@@ -226,7 +240,7 @@ RETURN
 
 ### 4. Self-Made Entrepreneurial Share
 ```dax
-Self-Made Ratio % = 
+Self-Made Ratio % =
 DIVIDE(
     CALCULATE([Billionaire Count], FactBillionaire[self_made] = TRUE()),
     [Billionaire Count],
@@ -238,7 +252,7 @@ The measure returns a ratio (0–1) and uses a percentage format string; it does
 
 ### 5. Weighted Billionaire Density
 ```dax
-Billionaires Per Million Pop = 
+Billionaires Per Million Pop =
 VAR CountryKeys = VALUES(FactBillionaire[iso3])
 VAR SelectedPopulation =
     SUMX(
@@ -254,14 +268,15 @@ RETURN
     DIVIDE([Billionaire Count] * 1000000, SelectedPopulation, BLANK())
 ```
 
-The full measure catalog and descriptions are stored in `_Measures`; the top-ten share respects current country, industry, and wealth-tier filters.
-`Top Country Share %` measures the top country's share of selected global billionaire wealth (USA snapshot benchmark: 42.5%), distinct from the USA wealth-to-GDP ratio (29.0%). The 10% wealth-to-GDP benchmark is the Moderate/High tier boundary, not a target for growth.
+The full measure catalog and descriptions are stored in _Measures; the top-ten share respects current country, industry, and wealth-tier filters.
+Top Country Share % measures the top country's share of selected global billionaire wealth (USA snapshot benchmark: 42.5%), distinct from the USA wealth-to-GDP ratio (29.0%). The 10% wealth-to-GDP benchmark is the Moderate/High tier boundary, not a target for growth.
+
+`Wealth to GDP %` is only meaningful at global and country grain. It returns BLANK whenever any `FactBillionaire` attribute other than country or `iso3` is filtered (industry, wealth tier, age band, gender, self-made, state, city), because a slice of wealth divided by whole-country GDP is not a valid ratio; its Status measure is BLANK in the same contexts. `Rank by Industry` returns BLANK on total rows (exactly one industry must be in context). `Sector Dominance %` is only meaningful at total or slicer-selection level, and `Top Country Share %` is relative to the current selection (100% when a single country is selected).
 
 ---
 
 ## 📂 Repository Map
 
-```
 Global-Billionaire-Wealth-2026/
 ├── .github/                                # GitHub automation & templates
 │   ├── ISSUE_TEMPLATE/                     # Structured issue templates
@@ -273,19 +288,25 @@ Global-Billionaire-Wealth-2026/
 │   │   └── ci.yml                          # Automated data integrity & model test
 │   └── pull_request_template.md            # PR review checklist
 ├── assets/                                 # Architectural & schema diagram renders
+│   ├── forbes_logo.svg                     # Forbes brand logo (report header)
+│   ├── icons/                              # Solid nav icons (default/active pairs, no stroke)
 │   ├── datamodeling-diagram.png            # Dimensional model layout (Dim -> Fact)
 │   ├── erd-diagram.png                     # Full semantic entity-relationship diagram
 │   ├── industry-diagram.png                # Industry normalization bridge flow
 │   ├── mermaid-diagram.png                 # Canonical ERD schema capture
 │   └── relationships-diagram.png           # Country key validation & reconciliation
 ├── data/                                   # Data assets
-│   └── raw/                                # Raw immutable datasets
-│       ├── billionaire_country_aggregate_2026.csv  # 80 countries aggregate data
-│       └── billionaire_individual_2026.csv         # 3,384 individuals data
+│   ├── raw/                                # Raw immutable datasets
+│   │   ├── billionaire_country_aggregate_2026.csv  # 80 countries aggregate data
+│   │   └── billionaire_individual_2026.csv         # 3,384 individuals data
+│   └── enriched/                           # Derived datasets
+│       └── forbes_images.csv               # 453 Forbes portrait URLs (11 placeholders nulled)
 ├── docs/                                   # Deep documentation suite
 │   ├── business_questions.md               # 8+ macroeconomic research questions
+│   ├── changelog_etl_and_measures.md       # ETL & measure changelog with verification table
 │   ├── data_dictionary.md                  # Complete dimensional schema dictionary
 │   ├── data_quality_log.md                 # Audit logs & Power Query QA checks
+│   ├── dev-local-source-switch.md          # Local-mode recipe (dev branch only, never merge)
 │   └── methodology_and_limitations.md      # Valuation & macro limitations
 ├── exports/                                # Presentation exports & captures
 │   ├── published_assets/                   # PDF/PPT deck outputs
@@ -302,6 +323,8 @@ Global-Billionaire-Wealth-2026/
 │           ├── model.tmdl                  # Query groups & model metadata
 │           └── relationships.tmdl          # Star-schema relationships
 ├── scripts/                                # Automation & validation scripts
+│   ├── fetch_forbes_images.py              # Forbes portrait URL harvester
+│   ├── make_icons.py                       # Nav icon SVG generator (solid, no stroke)
 │   └── validate_data.py                    # Cross-platform data & PBIP integrity suite
 ├── .gitattributes                          # Git LF normalization & TMDL rules
 ├── .gitignore                              # PBIP, Python, and OS ignore rules
@@ -310,7 +333,6 @@ Global-Billionaire-Wealth-2026/
 ├── requirements-dev.txt                    # CI & Python test dependencies
 ├── README.md                               # Project homepage
 └── SECURITY.md                             # Security & vulnerability reporting
-```
 
 ---
 
@@ -323,7 +345,6 @@ Global-Billionaire-Wealth-2026/
 
 ### 3-Step Setup
 
-```bash
 # 1. Clone the repository
 git clone https://github.com/<your-username>/Global-Billionaire-Wealth-2026.git
 cd Global-Billionaire-Wealth-2026
@@ -333,20 +354,21 @@ python scripts/validate_data.py
 
 # 3. Launch Power BI Developer Project
 # Open 'powerbi/Global_Billionaire_Wealth_2026.pbip' in Power BI Desktop
-```
 
 ---
 
 ## 📖 Documentation Suite
 
-Deep-dive documentation available in [`docs/`](docs/):
+Deep-dive documentation available in [docs/](docs/):
 
 | Resource | Scope & Purpose |
 | :--- | :--- |
-| 📘 [Data Dictionary](docs/data_dictionary.md) | Full dimensional schema dictionary (`DimCountry`, `DimIndustry`, `FactBillionaire`, `FactCountrySnapshot`). |
+| 📘 [Data Dictionary](docs/data_dictionary.md) | Full dimensional schema dictionary (DimCountry, DimIndustry, FactBillionaire, FactCountrySnapshot). |
 | ❓ [Business Questions](docs/business_questions.md) | Detailed analysis of 11 core macroeconomic and demographic research questions with DAX formulations. |
-| 🛡️ [Data Quality Log](docs/data_quality_log.md) | Audit logs, Power Query QA queries, fallen billionaire handling, and outlier registry. |
+| 🛡 [Data Quality Log](docs/data_quality_log.md) | Audit logs, Power Query QA queries, fallen billionaire handling, and outlier registry. |
 | 🔬 [Methodology & Limitations](docs/methodology_and_limitations.md) | Economic stock vs. flow analysis, residency distortions, and valuation constraints. |
+| 🔄 [ETL & Measures Changelog](docs/changelog_etl_and_measures.md) | Every ETL and measure change with reasons, verification results, and open decisions. |
+| 🛠 [Dev Local Source Switch](docs/dev-local-source-switch.md) | Local CSV mode for a dev branch (placeholder paths; never merge into main). |
 
 ---
 
@@ -368,3 +390,4 @@ Deep-dive documentation available in [`docs/`](docs/):
 *Crafted for Data Analysts, BI Engineers, and Macroeconomists.*
 
 </div>
+
